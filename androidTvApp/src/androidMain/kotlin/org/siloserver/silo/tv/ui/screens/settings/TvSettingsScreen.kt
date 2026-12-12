@@ -690,12 +690,6 @@ private fun SettingsRail(
             destructive = true,
             onFocused = { railActionHasFocus = true },
         )
-        Text(
-            text = "Silhouette ${clientVersionLabel(BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)}", // i18n-ignore
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp, lineHeight = 18.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            modifier = Modifier.padding(start = 12.dp, top = 6.dp),
-        )
     }
 }
 
