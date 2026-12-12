@@ -185,6 +185,16 @@ interface PlayerSettingsStore {
      */
     val deviceOverrideKeysFlow: Flow<Set<String>>
         get() = flowOf(emptySet())
+    /**
+     * Whether the Lower Third position also moves the bottom dialogue of ASS
+     * subtitles. Stored on this device only and off by default: ASS otherwise
+     * keeps the script's own placement.
+     */
+    val assFollowsPositionFlow: Flow<Boolean>
+        get() = flowOf(false)
+
+    suspend fun setAssFollowsPosition(enabled: Boolean) {}
+
     /** [subtitleAppearanceFlow] with the match-device override applied. */
     val effectiveSubtitleAppearanceFlow: Flow<org.siloserver.silo.model.settings.SubtitleAppearance>
 

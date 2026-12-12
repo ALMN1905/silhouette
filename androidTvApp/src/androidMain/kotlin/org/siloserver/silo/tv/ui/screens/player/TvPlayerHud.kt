@@ -1,5 +1,8 @@
 package org.siloserver.silo.tv.ui.screens.player
 
+import org.siloserver.silo.common.settings.PlayerSettingsStore
+import org.koin.compose.koinInject
+import androidx.compose.runtime.collectAsState
 import org.siloserver.silo.common.i18n.UiText
 import org.siloserver.silo.common.i18n.displayUppercase
 import org.siloserver.silo.common.i18n.text
@@ -1995,6 +1998,19 @@ private fun HudSubtitlesPane(
                                     },
                                 ),
                             )
+                        },
+                    )
+                    val settingsStore: PlayerSettingsStore = koinInject()
+                    val assFollowsPosition by settingsStore.assFollowsPositionFlow.collectAsState(false)
+                    val settingsScope = rememberCoroutineScope()
+                    HudFocusedSettingRow(
+                        label = stringResource(CommonR.string.player_subtitles_assFollowsPosition),
+                        value = onOffLabel(assFollowsPosition),
+                        enabled = geometryEnabled,
+                        showsChevron = false,
+                        modifier = Modifier.trackPageFocus("page:assPosition"),
+                        onActivate = {
+                            settingsScope.launch { settingsStore.setAssFollowsPosition(!assFollowsPosition) }
                         },
                     )
                     applicability.note?.let { note -> HudNote(stringResource(note)) }

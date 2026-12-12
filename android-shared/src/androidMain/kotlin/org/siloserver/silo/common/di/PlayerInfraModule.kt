@@ -8,7 +8,6 @@ import org.siloserver.silo.common.pip.SiloPictureInPictureCoordinator
 import org.siloserver.silo.common.player.ActivePlayerHolder
 import org.siloserver.silo.common.player.LEGACY_PLAYER_SEEK_INTERVALS
 import org.siloserver.silo.common.player.AudiobookSettingsStore
-import org.siloserver.silo.common.player.assDialogueLift
 import org.siloserver.silo.common.player.FinalPlaybackPositionWriter
 import org.siloserver.silo.common.player.PlaybackSessionLifecycle
 import org.siloserver.silo.common.diagnostics.DiagnosticsPlaybackSessionTracker
@@ -128,15 +127,6 @@ val playerInfraModule = module {
     // The video player and its session manager, the same on phone and TV: the
     // subtitle manager each app registers carries the form factor's policy.
     single {
-        // ASS dialogue follows the Lower Third position; libass reads the
-        // script's own margins, so the bridge rewrites them as tracks load.
-        val libassBridge = get<org.siloserver.silo.libass.LibassBridge>()
-        val appearance = get<PlayerSettingsStore>().effectiveSubtitleAppearanceFlow
-        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
-            appearance.map { it.position }.distinctUntilChanged().collect { position ->
-                libassBridge.setDialogueLift(assDialogueLift(position))
-            }
-        }
         org.siloserver.silo.common.player.SiloPlayerFactory(
             context = androidContext(),
             tokenManager = get(),
@@ -148,7 +138,7 @@ val playerInfraModule = module {
             centerBoostProcessor = get(),
             passthroughPreference = get(),
             subtitleOffsetHolder = get(),
-            libassBridge = libassBridge,
+            libassBridge = get(),
             playbackAnalytics = get(),
             throughputMeter = get(),
             sidecarSubtitleHttpDataSourceFactory = get(PLAYER_SIDECAR_SUBTITLE_HTTP_DATA_SOURCE_FACTORY_QUALIFIER),
