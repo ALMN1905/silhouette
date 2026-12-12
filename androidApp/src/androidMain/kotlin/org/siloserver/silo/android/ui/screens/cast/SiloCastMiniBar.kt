@@ -225,4 +225,4 @@ val SiloCastControllerState.showsMiniBar: Boolean
     get() = (hasActiveSession && !isAutoResuming) || isReconnecting
 
 /** The name a TV goes by before it reports its own; a product name, not translated. */
-internal const val SILO_TV_NAME = "Silo TV"
+internal const val SILO_TV_NAME = "Silhouette TV"
