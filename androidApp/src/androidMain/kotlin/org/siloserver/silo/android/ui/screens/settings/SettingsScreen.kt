@@ -1,5 +1,8 @@
 package org.siloserver.silo.android.ui.screens.settings
 
+import androidx.compose.ui.platform.LocalContext
+import org.siloserver.silo.common.update.AppUpdate
+import androidx.compose.material.icons.filled.SystemUpdate
 import org.siloserver.silo.common.i18n.text
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -389,6 +392,12 @@ fun SettingsScreen(
                             label = stringResource(CommonR.string.settings_about_version),
                             icon = Icons.Filled.Info,
                             value = versionLabel,
+                        )
+                        val updateContext = LocalContext.current
+                        SettingsNavigationRow(
+                            label = stringResource(CommonR.string.update_checkAction),
+                            icon = Icons.Filled.SystemUpdate,
+                            onClick = { AppUpdate.check(updateContext, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER) },
                         )
                         SettingsNavigationRow(
                             label = stringResource(CommonR.string.settings_about_privacyPolicy),

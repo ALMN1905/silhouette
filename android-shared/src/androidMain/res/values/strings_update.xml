@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Silhouette fork: in-app update. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="update_title">Silhouette update</string>
+    <string name="update_checkAction">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_available">Version %1$s is available.</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_installing">Installing…</string>
+    <string name="update_upToDate">You have the latest version, %1$s.</string>
+    <string name="update_checkFailed">Couldn\'t check for updates. Try again later.</string>
+    <string name="update_failed">The update didn\'t install. Try again later.</string>
+</resources>

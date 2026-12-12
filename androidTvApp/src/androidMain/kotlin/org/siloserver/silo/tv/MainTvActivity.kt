@@ -1,5 +1,6 @@
 package org.siloserver.silo.tv
 
+import org.siloserver.silo.common.update.AppUpdate
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -132,6 +133,9 @@ class MainTvActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            AppUpdate.checkDaily(this, lifecycleScope, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+        }
 
         // Own our window insets so WindowInsets.ime is dispatched to Compose.
         // The login/server-setup screens already use imePadding()+bringIntoView

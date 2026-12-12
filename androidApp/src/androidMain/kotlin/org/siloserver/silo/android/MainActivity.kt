@@ -1,5 +1,6 @@
 package org.siloserver.silo.android
 
+import org.siloserver.silo.common.update.AppUpdate
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -173,6 +174,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            AppUpdate.checkDaily(this, lifecycleScope, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER)
+        }
         consumedExternalRoute = savedInstanceState?.getString(STATE_CONSUMED_EXTERNAL_ROUTE)
         enableEdgeToEdge()
         maybeRequestNotificationPermission()

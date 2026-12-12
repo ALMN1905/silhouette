@@ -1,5 +1,7 @@
 package org.siloserver.silo.tv.ui.screens.settings
 
+import org.siloserver.silo.common.update.AppUpdate
+import androidx.compose.material.icons.filled.SystemUpdate
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -674,6 +676,13 @@ private fun SettingsRail(
             )
         }
         Spacer(modifier = Modifier.weight(1f))
+        val updateContext = LocalContext.current
+        SettingsRailActionRow(
+            label = stringResource(CommonR.string.update_checkAction),
+            icon = Icons.Filled.SystemUpdate,
+            onClick = { AppUpdate.check(updateContext, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER) },
+            onFocused = { railActionHasFocus = true },
+        )
         SettingsRailActionRow(
             label = stringResource(CommonR.string.settings_signOut),
             icon = Icons.AutoMirrored.Filled.Logout,
