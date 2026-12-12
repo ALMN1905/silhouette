@@ -28,11 +28,13 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener;
 import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorsFactory;
 import androidx.media3.extractor.mkv.MatroskaExtractor;
+import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.DefaultSubtitleParserFactory;
 import androidx.media3.extractor.text.SubtitleParser;
 import androidx.media3.ui.SubtitleView;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -77,6 +79,8 @@ public final class LibassBridge {
     private ExoPlayer initializedPlayer;
     private Player.Listener activeMediaLifecycleListener;
     private AssHandler activeAssListener;
+    /** Share of the script height that bottom dialogue is raised to; 0 keeps the authored margins. */
+    private volatile float dialogueLift;
     /** Colour scale for the overlay, 0.1..1; kept so a later overlay starts dimmed. */
     private float brightness = 1f;
     /** The colour filter for {@link #brightness}; null at full brightness. */
@@ -186,7 +190,7 @@ public final class LibassBridge {
                     return media3Factory.create(format);
                 }
                 try {
-                    return current.assFactory.create(format);
+                    return createAssParser(current, format);
                 } catch (IllegalStateException retiredRace) {
                     if (current.isRetired()) {
                         return media3Factory.create(format);
@@ -220,6 +224,48 @@ public final class LibassBridge {
                 return unsupportedEmbeddedAss
                         ? media3Factory.create(format)
                         : currentAssFactory.create(format);
+            }
+        };
+    }
+
+    /**
+     * The native track takes its styles from the format's header (embedded
+     * tracks) or from the file the parser reads (sidecar files), so the
+     * dialogue position is applied to both.
+     */
+    private SubtitleParser createAssParser(ManagedHandler current, Format format) {
+        float lift = dialogueLift;
+        if (lift <= 0f || !MimeTypes.TEXT_SSA.equals(format.sampleMimeType)) {
+            return current.assFactory.create(format);
+        }
+        List<byte[]> header = new ArrayList<>();
+        for (byte[] part : format.initializationData) {
+            header.add(AssDialoguePosition.raise(part, lift));
+        }
+        SubtitleParser parser = current.assFactory.create(
+                format.buildUpon().setInitializationData(header).build());
+        return new SubtitleParser() {
+            @Override
+            public void parse(
+                    byte[] data,
+                    int offset,
+                    int length,
+                    OutputOptions outputOptions,
+                    androidx.media3.common.util.Consumer<CuesWithTiming> output
+            ) {
+                byte[] part = Arrays.copyOfRange(data, offset, offset + length);
+                byte[] raised = AssDialoguePosition.raise(part, lift);
+                parser.parse(raised, 0, raised.length, outputOptions, output);
+            }
+
+            @Override
+            public int getCueReplacementBehavior() {
+                return parser.getCueReplacementBehavior();
+            }
+
+            @Override
+            public void reset() {
+                parser.reset();
             }
         };
     }
@@ -341,6 +387,15 @@ public final class LibassBridge {
         if (!renderingSupported || initializedPlayer == null || initializedPlayer != player) return;
         detachInitializedPlayer();
         handlerSlot.releaseActivePlayer();
+    }
+
+    /**
+     * Raises the dialogue of ASS tracks loaded from now on to {@code fraction}
+     * of the picture height; 0 keeps the script as authored. See
+     * {@link AssDialoguePosition}.
+     */
+    public void setDialogueLift(float fraction) {
+        dialogueLift = fraction;
     }
 
     /**
