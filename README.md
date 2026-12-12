@@ -1,11 +1,5 @@
 # Silo Android
 
-> **Silhouette** is an unofficial, community fork of [Silo Android](https://github.com/Silo-Server/silo-android),
-> not affiliated with or endorsed by Silo Media L.L.C. It has its own name and icon, as `TRADEMARK.md` asks of
-> forks, and is built from this source under the AGPL-3.0-or-later. Releases of this fork are listed under
-> its GitHub Releases; each one names the branch and commit it was built from.
-
-
 Android **phone** and **Android TV** clients for the [Silo](https://github.com/Silo-Server/silo-server) self-hosted media server — stream and download your movies, shows, music, audiobooks, and ebooks, with quality-aware playback and multi-server/multi-profile support.
 
 Built as a Kotlin Multiplatform project: one shared business-logic core, two Jetpack Compose apps (touch + 10-foot TV). This branch uses the full Silo namespace cut: Kotlin packages live under `org.siloserver.silo`, and both apps share a single application ID `org.siloserver.silo` so they publish as one Google Play listing (Play routes each build by manifest feature filtering). Installs under legacy IDs do not upgrade in place; users should expect a fresh app install, sign-in, and offline media download.
@@ -37,7 +31,7 @@ Built as a Kotlin Multiplatform project: one shared business-logic core, two Jet
 | | |
 |---|---|
 | **Apps** | Android phone · Android TV |
-| **Application ID** | `io.github.almn1905.silhouette.android` (phone) and `io.github.almn1905.silhouette.android_tv` (TV) in this fork; upstream uses `org.siloserver.silo` for both |
+| **Application ID** | `org.siloserver.silo` (shared by phone + TV — one Play listing) |
 | **Language / UI** | Kotlin 2.1.20 · Jetpack Compose (Material 3) · Compose for TV (`androidx.tv`) |
 | **Playback** | AndroidX **Media3 / ExoPlayer** 1.11.0 with a pinned FFmpeg audio fallback extension |
 | **Networking** | **Ktor** 3.1.2 client · kotlinx.serialization · WebSockets for realtime |
