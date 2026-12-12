@@ -18,6 +18,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -260,7 +261,7 @@ class SiloPlaybackService : MediaSessionService() {
             },
             onReprepare = { offsetMs ->
                 activePlayer?.let { p ->
-                    reparseCurrentMediaItemAtCurrentPosition(p, offsetMs)
+                    reparseCurrentMediaItemAtCurrentPosition(p, "subtitle sync: ${offsetMs}ms")
                 }
             },
         ).also {
@@ -287,6 +288,21 @@ class SiloPlaybackService : MediaSessionService() {
         player.addListener(syncListener)
 
         subtitleSyncJob = scope.launch {
+            // ASS keeps its own margins, so the Lower Third switch rewrites them as
+            // a track loads; a change while one is rendering reloads it in place.
+            launch {
+                combine(
+                    playerSettingsStore.effectiveSubtitleAppearanceFlow,
+                    playerSettingsStore.assFollowsPositionFlow,
+                ) { appearance, follows -> if (follows) assDialogueLift(appearance.position) else 0f }
+                    .distinctUntilChanged()
+                    .collect { lift ->
+                        if (libassBridge.setDialogueLift(lift) && libassBridge.isRenderingSelectedTrack()) {
+                            activePlayer?.let { reparseCurrentMediaItemAtCurrentPosition(it, "ASS dialogue position") }
+                        }
+                    }
+            }
+
             playerSettingsStore.subtitleSyncMsFlow
                 .distinctUntilChanged()
                 .collect { offsetMs ->
@@ -296,7 +312,7 @@ class SiloPlaybackService : MediaSessionService() {
         }
     }
 
-    private fun reparseCurrentMediaItemAtCurrentPosition(player: Player, offsetMs: Int) {
+    private fun reparseCurrentMediaItemAtCurrentPosition(player: Player, reason: String) {
         if (player.mediaItemCount == 0) return
         if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) return
 
@@ -310,7 +326,7 @@ class SiloPlaybackService : MediaSessionService() {
         player.setMediaItems(mediaItems, currentIndex, positionMs)
         player.prepare()
         player.playWhenReady = playWhenReady
-        android.util.Log.i(TAG, "Reprepared media item to apply subtitle sync: ${offsetMs}ms")
+        android.util.Log.i(TAG, "Reprepared media item to apply $reason")
     }
 
     private fun createPlaybackPlayer(): Player =

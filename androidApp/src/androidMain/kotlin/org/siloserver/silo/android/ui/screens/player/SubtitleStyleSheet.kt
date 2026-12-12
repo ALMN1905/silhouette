@@ -1,5 +1,10 @@
 package org.siloserver.silo.android.ui.screens.player
 
+import org.siloserver.silo.common.settings.PlayerSettingsStore
+import org.koin.compose.koinInject
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -210,6 +215,19 @@ fun SubtitleStyleSheet(
                 selectedIndex = positionIndex,
                 onSelect = { index -> onUpdate { it.copy(position = POSITIONS[index].first).sanitized() } },
             )
+            val settingsStore: PlayerSettingsStore = koinInject()
+            val assFollowsPosition by settingsStore.assFollowsPositionFlow.collectAsState(false)
+            val settingsScope = rememberCoroutineScope()
+            Spacer(Modifier.height(14.dp))
+            PlayerGroup {
+                PlayerSwitchRow(
+                    label = stringResource(CommonR.string.player_subtitles_assFollowsPosition),
+                    checked = assFollowsPosition,
+                    onCheckedChange = { checked ->
+                        settingsScope.launch { settingsStore.setAssFollowsPosition(checked) }
+                    },
+                )
+            }
             Spacer(Modifier.height(16.dp))
         }
     }

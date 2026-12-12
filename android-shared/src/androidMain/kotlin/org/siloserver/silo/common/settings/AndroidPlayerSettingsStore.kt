@@ -470,6 +470,11 @@ class AndroidPlayerSettingsStore(
     override val subtitleMatchesDeviceFlow: Flow<Boolean> =
         profileScopedFlow(false) { p, s -> p.boolFor(s, PlaybackSettingsKeys.SubtitleMatchesDevice, false) }
 
+    override val assFollowsPositionFlow: Flow<Boolean> =
+        profileScopedFlow(false) { p, s -> p.boolFor(s, ASS_FOLLOWS_POSITION, false) }
+
+    override suspend fun setAssFollowsPosition(enabled: Boolean) = writeBoolLocal(ASS_FOLLOWS_POSITION, enabled)
+
     override val deviceOverrideKeysFlow: Flow<Set<String>> =
         profileScopedFlow(emptySet()) { p, s -> p[deviceOverridesKey(s)].orEmpty() }
 
@@ -1565,6 +1570,7 @@ class AndroidPlayerSettingsStore(
 
     private companion object {
         const val SAVED_CUSTOM_SUBTITLE_APPEARANCE = "subtitle_appearance.saved_custom"
+        const val ASS_FOLLOWS_POSITION = "subtitle.ass_follows_position"
         /**
          * Local-only: the server-stored keys this device holds its own value
          * for. Set by every write from here and corrected by every refresh,

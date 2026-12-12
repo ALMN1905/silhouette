@@ -392,10 +392,13 @@ public final class LibassBridge {
     /**
      * Raises the dialogue of ASS tracks loaded from now on to {@code fraction}
      * of the picture height; 0 keeps the script as authored. See
-     * {@link AssDialoguePosition}.
+     * {@link AssDialoguePosition}. Returns whether the value changed, so the
+     * caller can reload a track that is already rendering.
      */
-    public void setDialogueLift(float fraction) {
+    public boolean setDialogueLift(float fraction) {
+        if (fraction == dialogueLift) return false;
         dialogueLift = fraction;
+        return true;
     }
 
     /**
