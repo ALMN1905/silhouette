@@ -167,10 +167,10 @@ private sealed class TvTopMenuFocus {
  * - When `isFocusSuppressed` is true the bar drops any current focus so D-pad
  *   navigation in the content area below cannot pull focus back into the menu.
  */
-@OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 /** How far below the bar its shade fades out, in bar heights. */
 private const val TOP_BAR_SHADE_REACH = 1.7f
 
+@OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun TvTopMenuBar(
     selectedRoot: TvRootDestination?,
