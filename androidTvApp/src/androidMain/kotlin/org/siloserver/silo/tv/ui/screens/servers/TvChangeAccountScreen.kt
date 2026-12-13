@@ -1,5 +1,11 @@
 package org.siloserver.silo.tv.ui.screens.servers
 
+import org.siloserver.silo.tv.ui.components.marquee.TvMarqueeButtonKind
+import org.siloserver.silo.tv.ui.components.marquee.TvMarqueeButton
+import org.siloserver.silo.tv.ui.components.TvDialogActionStyle
+import org.siloserver.silo.tv.ui.components.TvDialogAction
+import org.siloserver.silo.tv.ui.components.TvDialog
+import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
@@ -150,6 +156,8 @@ fun TvChangeAccountScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val groups = state.groups
+    // Removing only makes sense with several accounts saved.
+    val canManage = groups.sumOf { it.accounts.size } >= 2
 
     LaunchedEffect(Unit) { MarqueeScene.focus = MarqueeScene.Focus.Account }
 
@@ -288,6 +296,7 @@ fun TvChangeAccountScreen(
                             val key = card.key()
                             AccountCardRow(
                                 card = card,
+                                removing = state.isManageMode,
                                 modifier = Modifier
                                     .focusRequester(paneRequester(key))
                                     .focusProperties {
@@ -295,7 +304,13 @@ fun TvChangeAccountScreen(
                                         right = FocusRequester.Cancel
                                     }
                                     .onFocusChanged { if (it.isFocused) focusedKey = key },
-                                onClick = { viewModel.onAccountChosen(card, noProfileOpen = isRoot) },
+                                onClick = {
+                                    if (state.isManageMode) {
+                                        viewModel.onRemoveRequested(card)
+                                    } else {
+                                        viewModel.onAccountChosen(card, noProfileOpen = isRoot)
+                                    }
+                                },
                             )
                         }
                         val addKey = addAccountKey(group.server.id)
@@ -321,7 +336,42 @@ fun TvChangeAccountScreen(
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
+            // Where Who's watching has it: at the foot, full width so Down
+            // from either column finds it.
+            if (canManage || state.isManageMode) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().focusGroup().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    TvMarqueeButton(
+                        text = stringResource(if (state.isManageMode) CommonR.string.common_done else CommonR.string.profiles_manage),
+                        onClick = viewModel::onToggleManage,
+                        kind = TvMarqueeButtonKind.Glass,
+                        compact = true,
+                        icon = if (state.isManageMode) null else Icons.Outlined.ManageAccounts,
+                    )
+                }
+            }
         }
+    }
+
+    state.removeCandidate?.let { card ->
+        TvDialog(
+            title = stringResourceWithNames(
+                CommonR.string.changeAccount_remove_title,
+                card.account.username?.takeIf { it.isNotBlank() } ?: stringResource(CommonR.string.servers_thisAccount),
+            ),
+            message = stringResource(CommonR.string.changeAccount_remove_message),
+            onDismissRequest = viewModel::onRemoveDismissed,
+            actions = listOf(
+                TvDialogAction(label = stringResource(CommonR.string.common_cancel), onClick = viewModel::onRemoveDismissed),
+                TvDialogAction(
+                    label = stringResource(CommonR.string.changeAccount_remove_action),
+                    onClick = viewModel::onRemoveConfirmed,
+                    style = TvDialogActionStyle.Destructive,
+                ),
+            ),
+        )
     }
 }
 
@@ -431,16 +481,21 @@ private fun RailRow(
     }
 }
 
-/** One account: its initial, username, profile count, and CURRENT or SIGN IN AGAIN. */
+/**
+ * One account: its initial, username, profile count, and CURRENT or SIGN IN
+ * AGAIN. [removing]: the badge says choosing it removes it.
+ */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun AccountCardRow(
     card: AccountCard,
+    removing: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val name = card.account.username?.takeIf { it.isNotBlank() } ?: stringResource(CommonR.string.settings_accounts_account)
     val badge = when {
+        removing -> stringResource(CommonR.string.changeAccount_remove_action)
         card.account.needsSignIn -> stringResource(CommonR.string.account_signInAgain)
         card.isCurrent -> stringResource(CommonR.string.changeAccount_current)
         else -> null
@@ -455,7 +510,7 @@ private fun AccountCardRow(
         onClick = onClick,
         modifier = modifier,
     ) { focused ->
-        if (badge != null) Badge(badge, warning = card.account.needsSignIn, focused = focused)
+        if (badge != null) Badge(badge, warning = removing || card.account.needsSignIn, focused = focused)
     }
 }
 

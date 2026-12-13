@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="changeAccount_remove_title">Remove %1$s from this TV?</string>
+    <string name="changeAccount_remove_message">Its saved sign-in and settings leave this TV. Nothing changes on the server.</string>
+    <string name="changeAccount_remove_action">Remove</string>
+</resources>

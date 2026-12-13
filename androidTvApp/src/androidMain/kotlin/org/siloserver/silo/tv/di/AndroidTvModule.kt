@@ -515,6 +515,8 @@ val androidTvModule = module {
             authRepository = get(),
             profileReset = get(),
             profilesRefresher = get(),
+            tvSignOut = get(),
+            tokenManager = get(),
         )
     }
     single {
