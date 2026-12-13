@@ -5,6 +5,7 @@ import org.siloserver.silo.tv.ui.components.marquee.TvMarqueeButton
 import org.siloserver.silo.tv.ui.components.TvDialogActionStyle
 import org.siloserver.silo.tv.ui.components.TvDialogAction
 import org.siloserver.silo.tv.ui.components.TvDialog
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
@@ -108,6 +109,7 @@ private val RailTextGap = 9.dp
 private val AddServerGap = 8.dp
 private val PaneGap = 20.dp
 private val PaneWidth = 380.dp
+private val RemoveWidth = 130.dp
 private val CardHeight = 64.dp
 private val CardGap = 8.dp
 private val CardPadding = 12.dp
@@ -156,8 +158,7 @@ fun TvChangeAccountScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val groups = state.groups
-    // Removing only makes sense with several accounts saved.
-    val canManage = groups.sumOf { it.accounts.size } >= 2
+    val canManage = groups.any { it.accounts.isNotEmpty() }
 
     LaunchedEffect(Unit) { MarqueeScene.focus = MarqueeScene.Focus.Account }
 
@@ -211,11 +212,15 @@ fun TvChangeAccountScreen(
         anchored = true
     }
 
+    // Manage is a mode of this screen: Back leaves it first.
+    val manageBack = state.isManageMode
+
     // On the root screen there is nothing behind it: Back steps from the
     // accounts to the rail first (Roku), and leaves Silo from the rail.
     BackHandler(enabled = isRoot && paneFocused && shown != null) {
         shown?.let { railRequester(railKey(it.server.id)).requestFocus() }
     }
+    BackHandler(enabled = manageBack, onBack = viewModel::onToggleManage)
 
     Box(Modifier.fillMaxSize()) {
         MarqueeScrim(MarqueeScrimStyle.Ambient)
@@ -288,35 +293,48 @@ fun TvChangeAccountScreen(
                 if (group != null) {
                     val serverRailKey = railKey(group.server.id)
                     ScrollingColumn(
-                        width = PaneWidth,
+                        // In Manage each account has its Remove button beside it.
+                        width = if (state.isManageMode) PaneWidth + CardGap + RemoveWidth else PaneWidth,
                         spacing = CardGap,
                         scrollKey = group.server.id,
                     ) {
                         group.accounts.forEach { card ->
                             val key = card.key()
-                            AccountCardRow(
-                                card = card,
-                                removing = state.isManageMode,
-                                modifier = Modifier
-                                    .focusRequester(paneRequester(key))
-                                    .focusProperties {
-                                        left = railRequester(serverRailKey)
-                                        right = FocusRequester.Cancel
-                                    }
-                                    .onFocusChanged { if (it.isFocused) focusedKey = key },
-                                onClick = {
-                                    if (state.isManageMode) {
-                                        viewModel.onRemoveRequested(card)
-                                    } else {
-                                        viewModel.onAccountChosen(card, noProfileOpen = isRoot)
-                                    }
-                                },
-                            )
+                            val focus = Modifier
+                                .focusRequester(paneRequester(key))
+                                .focusProperties {
+                                    left = railRequester(serverRailKey)
+                                    right = FocusRequester.Cancel
+                                }
+                                .onFocusChanged { if (it.isFocused) focusedKey = key }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // In Manage the card is only a label; its button takes the focus.
+                                AccountCardRow(
+                                    card = card,
+                                    enabled = !state.isManageMode,
+                                    modifier = Modifier
+                                        .width(PaneWidth)
+                                        .then(if (state.isManageMode) Modifier else focus),
+                                    onClick = { viewModel.onAccountChosen(card, noProfileOpen = isRoot) },
+                                )
+                                if (state.isManageMode) {
+                                    Spacer(Modifier.width(CardGap))
+                                    TvMarqueeButton(
+                                        text = stringResource(CommonR.string.changeAccount_remove_action),
+                                        onClick = { viewModel.onRemoveRequested(card) },
+                                        kind = TvMarqueeButtonKind.Glass,
+                                        compact = true,
+                                        icon = Icons.Outlined.Delete,
+                                        modifier = focus,
+                                    )
+                                }
+                            }
                         }
                         val addKey = addAccountKey(group.server.id)
                         AddAccountCardRow(
                             serverName = group.server.displayName,
                             modifier = Modifier
+                                .width(PaneWidth)
                                 .focusRequester(paneRequester(addKey))
                                 .focusProperties {
                                     left = railRequester(serverRailKey)
@@ -483,19 +501,18 @@ private fun RailRow(
 
 /**
  * One account: its initial, username, profile count, and CURRENT or SIGN IN
- * AGAIN. [removing]: the badge says choosing it removes it.
+ * AGAIN.
  */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun AccountCardRow(
     card: AccountCard,
-    removing: Boolean,
+    enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val name = card.account.username?.takeIf { it.isNotBlank() } ?: stringResource(CommonR.string.settings_accounts_account)
     val badge = when {
-        removing -> stringResource(CommonR.string.changeAccount_remove_action)
         card.account.needsSignIn -> stringResource(CommonR.string.account_signInAgain)
         card.isCurrent -> stringResource(CommonR.string.changeAccount_current)
         else -> null
@@ -509,8 +526,9 @@ private fun AccountCardRow(
         initial = name.trim().first().uppercase(),
         onClick = onClick,
         modifier = modifier,
+        enabled = enabled,
     ) { focused ->
-        if (badge != null) Badge(badge, warning = removing || card.account.needsSignIn, focused = focused)
+        if (badge != null) Badge(badge, warning = card.account.needsSignIn, focused = focused)
     }
 }
 
@@ -538,6 +556,7 @@ private fun ServerCardSurface(
     initial: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     trailing: @Composable RowScope.(focused: Boolean) -> Unit = {},
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -554,7 +573,13 @@ private fun ServerCardSurface(
             .clip(CardShape)
             .background(if (focused) FocusFill else Color.White.copy(alpha = 0.07f))
             .then(if (focused) Modifier else Modifier.border(1.dp, MarqueeColors.Hairline, CardShape))
-            .clickable(interactionSource = interactionSource, indication = null, role = Role.Button, onClick = onClick)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick,
+            )
             .padding(horizontal = CardPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
