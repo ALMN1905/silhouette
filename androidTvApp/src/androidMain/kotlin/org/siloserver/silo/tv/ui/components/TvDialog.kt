@@ -33,6 +33,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -96,6 +101,13 @@ fun TvDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                // The card's focus boundary cancels a focus exit, and Compose reads
+                // Back as one and consumes it, so it never reaches the window.
+                .onPreviewKeyEvent { event ->
+                    if (event.key != Key.Back) return@onPreviewKeyEvent false
+                    if (event.type == KeyEventType.KeyUp) onDismissRequest()
+                    true
+                }
                 .background(TvDialogDefaults.Scrim),
             contentAlignment = Alignment.Center,
         ) {
