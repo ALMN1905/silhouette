@@ -472,15 +472,18 @@ fun TvTopMenuBar(
         modifier = modifier
             .fillMaxWidth()
             .height(TvSkyline.barTopInset + TvSkyline.barHeight)
-            // A soft shade so the labels read over bright artwork. It is drawn
+            // A soft shade so the labels read over bright artwork: darkest
+            // where the text sits, fading out above and below it. It is drawn
             // outside the layer below, so the focus dim doesn't fade it, and it
             // reaches past the bar so it ends without an edge.
             .drawBehind {
                 val reach = size.height * TOP_BAR_SHADE_REACH
+                // The labels are centred in the bar's row, below its top inset.
+                val textCentre = (size.height - TvSkyline.barHeight.toPx() / 2f) / reach
                 drawRect(
                     brush = Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.8f),
-                        0.5f to Color.Black.copy(alpha = 0.55f),
+                        0f to Color.Black.copy(alpha = 0.2f),
+                        textCentre to Color.Black.copy(alpha = 0.75f),
                         1f to Color.Transparent,
                         endY = reach,
                     ),
