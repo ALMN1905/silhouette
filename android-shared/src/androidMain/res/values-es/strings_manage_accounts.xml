@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="changeAccount_remove_title">¿Quitar %1$s de este televisor?</string>
+    <string name="changeAccount_remove_message">Su sesión guardada y sus ajustes se borran de este televisor. Nada cambia en el servidor.</string>
+    <string name="changeAccount_remove_action">Quitar</string>
+</resources>

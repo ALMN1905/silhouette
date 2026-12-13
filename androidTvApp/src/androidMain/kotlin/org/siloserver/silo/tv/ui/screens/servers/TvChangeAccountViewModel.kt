@@ -1,5 +1,7 @@
 package org.siloserver.silo.tv.ui.screens.servers
 
+import org.siloserver.silo.tv.auth.TvSignOut
+import org.siloserver.silo.network.TokenManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -43,6 +45,10 @@ data class TvChangeAccountUiState(
     val loaded: Boolean = false,
     /** Switching to the chosen account failed (Roku's accounts.error.change). */
     val changeFailed: Boolean = false,
+    /** Manage: choosing an account asks to remove it from this TV. */
+    val isManageMode: Boolean = false,
+    /** The account waiting for that answer. */
+    val removeCandidate: AccountCard? = null,
     val navigation: TvChangeAccountNavigation? = null,
 )
 
@@ -62,6 +68,8 @@ class TvChangeAccountViewModel(
     private val authRepository: AuthRepository,
     private val profileReset: TvActiveProfileReset,
     private val profilesRefresher: AccountProfilesRefresher,
+    private val tvSignOut: TvSignOut,
+    private val tokenManager: TokenManager,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TvChangeAccountUiState())
@@ -143,6 +151,46 @@ class TvChangeAccountViewModel(
     }
 
     fun onAddServer() = navigate(TvChangeAccountNavigation.AddServer)
+
+    fun onToggleManage() {
+        _uiState.update { it.copy(isManageMode = !it.isManageMode, removeCandidate = null, changeFailed = false) }
+    }
+
+    fun onRemoveRequested(card: AccountCard) {
+        _uiState.update { it.copy(removeCandidate = card) }
+    }
+
+    fun onRemoveDismissed() {
+        _uiState.update { it.copy(removeCandidate = null) }
+    }
+
+    /**
+     * Signs the chosen account out of this TV. Any other than the open one
+     * goes where it is, so the screen stays; the open one goes through the
+     * one TV sign-out, and one the server already refused is only forgotten.
+     */
+    fun onRemoveConfirmed() {
+        val account = _uiState.value.removeCandidate?.account ?: return
+        _uiState.update { it.copy(removeCandidate = null, changeFailed = false) }
+        change {
+            val removed = try {
+                when {
+                    !isActive(account.serverId, account.localAccountId) ->
+                        authRepository.signOutAccount(account.serverId, account.localAccountId)
+                    !account.needsSignIn -> tvSignOut.start(removeServer = false)
+                    else -> {
+                        tokenManager.signOutCurrentServer()
+                        true
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                false
+            }
+            if (!removed) _uiState.update { it.copy(changeFailed = true) }
+        }
+    }
 
     fun onNavigationConsumed() {
         _uiState.update { it.copy(navigation = null) }
