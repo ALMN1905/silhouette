@@ -2043,6 +2043,7 @@ private fun TvSubtitleSettingsPane(
                         value = TvSubtitleAppearanceOptions.positionLabel(appearance.position, appearanceLabels),
                         onClick = { activePicker = SubtitlePicker.Position },
                     )
+                    TvAssFollowsPositionRow()
                     SettingsActionRow(
                         label = stringResource(CommonR.string.settings_subtitles_resetAppearance),
                         onClick = { showResetConfirmation = true },
@@ -3353,4 +3354,17 @@ private fun TvAppLanguageSettingsGroup(store: AppLanguageStore) {
             onDismiss = { showPicker = false },
         )
     }
+}
+
+/** The same switch as under Position in the player's subtitle options. */
+@Composable
+private fun TvAssFollowsPositionRow() {
+    val store: PlayerSettingsStore = koinInject()
+    val checked by store.assFollowsPositionFlow.collectAsState(false)
+    val scope = rememberCoroutineScope()
+    SettingsToggleRow(
+        label = stringResource(CommonR.string.player_subtitles_assFollowsPosition),
+        checked = checked,
+        onCheckedChange = { value -> scope.launch { store.setAssFollowsPosition(value) } },
+    )
 }

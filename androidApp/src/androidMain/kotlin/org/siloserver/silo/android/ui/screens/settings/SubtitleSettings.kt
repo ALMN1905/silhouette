@@ -1,5 +1,11 @@
 package org.siloserver.silo.android.ui.screens.settings
 
+import org.siloserver.silo.common.settings.PlayerSettingsStore
+import org.koin.compose.koinInject
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import org.siloserver.silo.common.i18n.text
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -288,6 +294,15 @@ fun SubtitleLayoutSection(
             current = appearance.position,
             enabled = enabled,
             onSelected = { position -> onEdit { it.copy(position = position) } },
+        )
+        // The same switch as under Position in the player's subtitle options.
+        val store: PlayerSettingsStore = koinInject()
+        val assFollowsPosition by store.assFollowsPositionFlow.collectAsState(false)
+        val scope = rememberCoroutineScope()
+        SettingsSwitchRow(
+            label = stringResource(CommonR.string.player_subtitles_assFollowsPosition),
+            checked = assFollowsPosition,
+            onCheckedChange = { value -> scope.launch { store.setAssFollowsPosition(value) } },
         )
     }
 }
