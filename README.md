@@ -1,10 +1,16 @@
-# Silo Android
+# Silhouette
+
+> **Silhouette is an independent, rebranded fork of [Silo Android](https://github.com/Silo-Server/silo-android).**
+> It is not the official Silo app and is not affiliated with, endorsed by or sponsored by Silo Media L.L.C. or the Silo Server project.
+> It was renamed and given its own icons and artwork so it can be distributed under the [Silo Trademark & Brand Policy](TRADEMARK.md), which requires a distributed fork to use its own identity and allows it to state that it is a fork of Silo.
+> The code stays under the same license (`AGPL-3.0-or-later`, see [LICENSE](LICENSE)). *Silo* and the Silo logo are trademarks of Silo Media L.L.C.
+> For the official Silo apps, go to [github.com/Silo-Server](https://github.com/Silo-Server) or [siloserver.org](https://siloserver.org).
 
 Android **phone** and **Android TV** clients for the [Silo](https://github.com/Silo-Server/silo-server) self-hosted media server — stream and download your movies, shows, music, audiobooks, and ebooks, with quality-aware playback and multi-server/multi-profile support.
 
-Built as a Kotlin Multiplatform project: one shared business-logic core, two Jetpack Compose apps (touch + 10-foot TV). This branch uses the full Silo namespace cut: Kotlin packages live under `org.siloserver.silo`, and both apps share a single application ID `org.siloserver.silo` so they publish as one Google Play listing (Play routes each build by manifest feature filtering). Installs under legacy IDs do not upgrade in place; users should expect a fresh app install, sign-in, and offline media download.
+Built as a Kotlin Multiplatform project: one shared business-logic core, two Jetpack Compose apps (touch + 10-foot TV). Kotlin packages keep upstream's `org.siloserver.silo` namespace. The apps use their own application IDs, `io.github.almn1905.silhouette.android` (phone) and `io.github.almn1905.silhouette.android_tv` (TV), so they install next to the official Silo app and never replace it.
 
-> **Status:** WIP (`v0.3.x`). Silo Android is pre-1.0 and some areas remain under active development (see [Roadmap](#roadmap)).
+> **Status:** WIP. Silhouette follows Silo Android, which is pre-1.0 and some areas remain under active development (see [Roadmap](#roadmap)).
 >
 > **Current exposure note:** Requests is live on both Android surfaces, gated by the server's `requests_enabled` flag (`/api/v2/requests/status`), and reached from the profile menu and search on phone and TV — matching the Apple clients. Request administration (approve, decline, retry, limits, auto-approve) stays in web admin. Other admin surfaces and session management are not exposed in the Android clients. Watch Party is experimental, behind Settings → Experimental → Watch Party (on in debug builds, off in release builds).
 
@@ -31,7 +37,7 @@ Built as a Kotlin Multiplatform project: one shared business-logic core, two Jet
 | | |
 |---|---|
 | **Apps** | Android phone · Android TV |
-| **Application ID** | `org.siloserver.silo` (shared by phone + TV — one Play listing) |
+| **Application ID** | `io.github.almn1905.silhouette.android` (phone) · `io.github.almn1905.silhouette.android_tv` (TV) |
 | **Language / UI** | Kotlin 2.1.20 · Jetpack Compose (Material 3) · Compose for TV (`androidx.tv`) |
 | **Playback** | AndroidX **Media3 / ExoPlayer** 1.11.0 with a pinned FFmpeg audio fallback extension |
 | **Networking** | **Ktor** 3.1.2 client · kotlinx.serialization · WebSockets for realtime |
@@ -49,10 +55,14 @@ Android 7.0 and 7.1 (API 24/25) are supported on both phone and Android TV. Vide
 
 ## Install APKs
 
-Silo Android has no store release yet, so install the newest tester build. These links always serve it. See [docs/releasing.md](docs/releasing.md).
+Silhouette has no store release. Download the newest build from the [releases page](https://github.com/ALMN1905/silhouette/releases/latest) and allow installs from your browser or file manager when Android asks.
 
-| App | Downloader code | Downloader link | Direct APK |
-|---|---:|---|---|
+| App | Direct APK |
+|---|---|
+| Android | <https://github.com/ALMN1905/silhouette/releases/latest/download/io.github.almn1905.silhouette.android.apk> |
+| Android TV | <https://github.com/ALMN1905/silhouette/releases/latest/download/io.github.almn1905.silhouette.android_tv.apk> |
+
+---|---:|---|---|
 | Android | `2988950` | <http://aftv.news/2988950> | <https://github.com/Silo-Server/silo-android/releases/download/beta-latest/silo-android-latest-beta.apk> |
 | Android TV | `6033910` | <http://aftv.news/6033910> | <https://github.com/Silo-Server/silo-android/releases/download/beta-latest/silo-android-tv-latest-beta.apk> |
 
@@ -258,15 +268,17 @@ Known gaps the docs track: TV has no reader/ebooks and no downloads management b
 
 ## Notes
 
-- The Android phone and TV apps share one application ID, `org.siloserver.silo`, and publish as a single Google Play listing; Play delivers the right build per device via manifest feature filtering (phone requires a touchscreen, TV requires leanback).
+- The phone and TV apps have their own application IDs (`io.github.almn1905.silhouette.android` and `io.github.almn1905.silhouette.android_tv`); phone requires a touchscreen, TV requires leanback.
 - The Android modules target Java 21.
 - The server repo lives at [`Silo-Server/silo-server`](https://github.com/Silo-Server/silo-server).
 
 ## License & Trademarks
 
-Silo Android is licensed under `AGPL-3.0-or-later`, with an additional
+Silhouette, like Silo Android, is licensed under `AGPL-3.0-or-later`, with an additional
 permission to combine it with platform SDKs. See [LICENSE](LICENSE) and
 [PLATFORM-EXCEPTION.md](PLATFORM-EXCEPTION.md).
+
+Silhouette is an unofficial fork: it does not use the Silo name, logo, wordmark or app icons as its identity. See [TRADEMARK.md](TRADEMARK.md).
 
 The **Silo name, logo, and wordmark are trademarks of Silo Media L.L.C.** and
 are **not** covered by the AGPL. You're free to fork and redistribute the code,
