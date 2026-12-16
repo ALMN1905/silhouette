@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.SwitchAccount
@@ -45,7 +44,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -71,8 +69,6 @@ import org.siloserver.silo.model.settings.LanguageOptions
 import org.siloserver.silo.model.settings.QualityChoices
 import org.siloserver.silo.model.settings.SettingKeys
 
-/** Silo's privacy policy, linked from About and from Diagnostics. */
-internal const val SILO_PRIVACY_POLICY_URL = "https://siloserver.org/privacy"
 
 /**
  * The Settings overview, laid out like the Apple apps' (silo-apple
@@ -111,7 +107,6 @@ fun SettingsScreen(
     val state by viewModel.uiState.collectAsState()
     val signInState by signInViewModel.uiState.collectAsState()
     val diagnosticsState by diagnosticsViewModel.state.collectAsState()
-    val uriHandler = LocalUriHandler.current
     var query by rememberSaveable { mutableStateOf("") }
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
@@ -398,11 +393,6 @@ fun SettingsScreen(
                             label = stringResource(CommonR.string.update_checkAction),
                             icon = Icons.Filled.SystemUpdate,
                             onClick = { AppUpdate.check(updateContext, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER) },
-                        )
-                        SettingsNavigationRow(
-                            label = stringResource(CommonR.string.settings_about_privacyPolicy),
-                            icon = Icons.Filled.PanTool,
-                            onClick = { uriHandler.openUri(SILO_PRIVACY_POLICY_URL) },
                         )
                     }
                 }

@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import org.siloserver.silo.common.diagnostics.DiagnosticsAvailabilityUi
 import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
+import org.siloserver.silo.common.diagnostics.SELECTABLE_DIAGNOSTICS_DESTINATIONS
 import org.siloserver.silo.common.diagnostics.DiagnosticsPrompt
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
 import org.siloserver.silo.common.diagnostics.diagnosticsAvailabilityTitle
@@ -63,11 +64,11 @@ fun tvDiagnosticsScreenModel(state: DiagnosticsUiState): TvDiagnosticsScreenMode
 internal fun tvDiagnosticsStatusTitle(availability: DiagnosticsAvailabilityUi): Int =
     diagnosticsAvailabilityTitle(availability)
 
-/** The two destinations, in the order the picker offers them. */
+/** The destinations the picker offers, in order (Silo's hosted collector is off in this fork). */
 internal val TvDiagnosticsDestinations: List<DiagnosticsDestinationKind> = listOf(
     DiagnosticsDestinationKind.HOSTED,
     DiagnosticsDestinationKind.SELF_HOSTED,
-)
+).filter { it in SELECTABLE_DIAGNOSTICS_DESTINATIONS }
 
 @StringRes
 internal fun tvDiagnosticsDestinationTitle(kind: DiagnosticsDestinationKind): Int = when (kind) {

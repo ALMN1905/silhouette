@@ -6,6 +6,7 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.timeout
+import io.ktor.client.request.HttpRequestPipeline
 import io.ktor.client.request.accept
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.delete
@@ -34,6 +35,13 @@ import org.siloserver.silo.network.httpOrigin
 const val DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL = "https://diagnostics.siloserver.org"
 
 /**
+ * Silhouette fork: Silo's hosted diagnostics collector belongs to Silo Media, so a Silhouette
+ * build never talks to it. Reports can only go to the user's own server. When false, the hosted
+ * client refuses every request before it reaches the network.
+ */
+const val HOSTED_DIAGNOSTICS_ENABLED = false
+
+/**
  * Builds the public collector transport without installing SiloAuthPlugin, cookies,
  * profile headers, or any source-server default request state. It sends only the
  * product name as its User-Agent: capability lookups run before upload consent.
@@ -41,9 +49,10 @@ const val DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL = "https://diagnostics.siloserver.
 fun createHostedDiagnosticsClient(
     baseUrl: String = DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL,
     platformClient: HttpClient = createPlatformHttpClient(),
+    enabled: Boolean = true,
 ): HttpClient {
     val normalizedBaseUrl = validateHostedDiagnosticsBaseUrl(baseUrl)
-    return platformClient.config {
+    val client = platformClient.config {
         followRedirects = false
         install(ContentNegotiation) { json(SiloJson) }
         install(HttpTimeout) {
@@ -57,6 +66,12 @@ fun createHostedDiagnosticsClient(
             header(HttpHeaders.UserAgent, ANONYMOUS_USER_AGENT)
         }
     }
+    if (!enabled) {
+        client.requestPipeline.intercept(HttpRequestPipeline.Before) {
+            throw IllegalStateException("hosted diagnostics are disabled in this build")
+        }
+    }
+    return client
 }
 
 internal fun validateHostedDiagnosticsBaseUrl(baseUrl: String): String {

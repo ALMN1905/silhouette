@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -29,7 +28,6 @@ import java.text.DateFormat
 import java.util.Date
 import org.koin.compose.viewmodel.koinViewModel
 import org.siloserver.silo.android.ui.components.SiloTopBar
-import org.siloserver.silo.android.ui.screens.settings.SILO_PRIVACY_POLICY_URL
 import org.siloserver.silo.android.ui.screens.settings.SettingsDestructiveRow
 import org.siloserver.silo.android.ui.screens.settings.SettingsIndexedDropdownRow
 import org.siloserver.silo.android.ui.screens.settings.SettingsNavigationRow
@@ -45,6 +43,7 @@ import org.siloserver.silo.android.ui.theme.Spacing
 import org.siloserver.silo.common.diagnostics.DiagnosticsAvailabilityUi
 import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
+import org.siloserver.silo.common.diagnostics.SELECTABLE_DIAGNOSTICS_DESTINATIONS
 import org.siloserver.silo.model.diagnostics.DiagnosticsReportType
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
 import org.siloserver.silo.common.diagnostics.TimedCaptureStatus
@@ -101,7 +100,6 @@ internal fun DiagnosticsSettingsContent(
 ) {
     var confirmAlways by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
-    val uriHandler = LocalUriHandler.current
     val model = diagnosticsPhoneScreenModel(state)
     val hosted = state.destinationKind == DiagnosticsDestinationKind.HOSTED
     val effectiveConsent = if (
@@ -114,7 +112,7 @@ internal fun DiagnosticsSettingsContent(
     val consentOptions = DiagnosticsConsentMode.entries
         .filter { it != DiagnosticsConsentMode.ALWAYS || state.allowsAutomaticUpload }
     val captureActive = state.timedCapture.status == TimedCaptureStatus.ACTIVE
-    val destinationLabels = DiagnosticsDestinationKind.entries.associateWith { destinationLabel(it) }
+    val destinationLabels = SELECTABLE_DIAGNOSTICS_DESTINATIONS.associateWith { destinationLabel(it) }
     SettingsPageScaffold(title = stringResource(CommonR.string.settings_diagnostics), onBackClick = onBackClick) {
         item(key = "state") {
             SettingsSection(
@@ -148,8 +146,8 @@ internal fun DiagnosticsSettingsContent(
                     label = stringResource(CommonR.string.diagnostics_row_sendReportsTo),
                     value = destinationLabels.getValue(state.destinationKind),
                     options = destinationLabels.values.toList(),
-                    selectedIndex = DiagnosticsDestinationKind.entries.indexOf(state.destinationKind),
-                    onIndexSelected = { onDestinationChanged(DiagnosticsDestinationKind.entries[it]) },
+                    selectedIndex = SELECTABLE_DIAGNOSTICS_DESTINATIONS.indexOf(state.destinationKind),
+                    onIndexSelected = { onDestinationChanged(SELECTABLE_DIAGNOSTICS_DESTINATIONS[it]) },
                 )
                 SettingsSwitchRow(
                     label = stringResource(CommonR.string.diagnostics_row_debugLogging),
@@ -170,12 +168,6 @@ internal fun DiagnosticsSettingsContent(
                             onConsentChanged(mode)
                         }
                     },
-                )
-                // The policy behind the consent above, one tap away where the
-                // choice is made (Settings → About links it too).
-                SettingsNavigationRow(
-                    label = stringResource(CommonR.string.settings_about_privacyPolicy),
-                    onClick = { uriHandler.openUri(SILO_PRIVACY_POLICY_URL) },
                 )
             }
         }

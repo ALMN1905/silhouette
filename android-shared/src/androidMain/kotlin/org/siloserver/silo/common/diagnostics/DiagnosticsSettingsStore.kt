@@ -13,6 +13,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.siloserver.silo.model.diagnostics.DiagnosticsAvailabilityStatus
 import org.siloserver.silo.model.server.AccountEntry
+import org.siloserver.silo.network.api.HOSTED_DIAGNOSTICS_ENABLED
 import org.siloserver.silo.network.api.HostedDiagnosticsCapabilities
 
 @Serializable
@@ -201,9 +202,19 @@ class DiagnosticsSettingsStore(
 
     // Preserve upgrades for adults. Reading the device preference never authorizes a child.
     private fun Preferences.destination(): DiagnosticsDestinationKind =
-        explicitDestination() ?: this[DESTINATION_KIND_KEY]
-            ?.let { raw -> DiagnosticsDestinationKind.entries.firstOrNull { it.name == raw } }
-            ?: DiagnosticsDestinationKind.HOSTED
+        (
+            explicitDestination() ?: this[DESTINATION_KIND_KEY]
+                ?.let { raw -> DiagnosticsDestinationKind.entries.firstOrNull { it.name == raw } }
+                ?: DiagnosticsDestinationKind.HOSTED
+            ).withoutDisabledHosted()
+
+    // Silhouette: Silo's hosted collector is off, so a stored or default HOSTED means the user's own server.
+    private fun DiagnosticsDestinationKind.withoutDisabledHosted(): DiagnosticsDestinationKind =
+        if (!HOSTED_DIAGNOSTICS_ENABLED && this == DiagnosticsDestinationKind.HOSTED) {
+            DiagnosticsDestinationKind.SELF_HOSTED
+        } else {
+            this
+        }
 
     suspend fun explicitDestinationKind(): DiagnosticsDestinationKind? =
         dataStore.data.first().explicitDestination()
@@ -235,7 +246,7 @@ class DiagnosticsSettingsStore(
 
     suspend fun setDestinationKind(destinationKind: DiagnosticsDestinationKind) {
         val key = destinationKey() ?: return
-        dataStore.edit { preferences -> preferences[key] = destinationKind.name }
+        dataStore.edit { preferences -> preferences[key] = destinationKind.withoutDisabledHosted().name }
     }
 
     suspend fun hostedCapabilities(): HostedDiagnosticsCapabilities? =

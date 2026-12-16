@@ -17,6 +17,7 @@ import org.siloserver.silo.network.ServerRegistry
 import org.siloserver.silo.network.TokenManager
 import org.siloserver.silo.network.api.HostedDiagnosticsApi
 import org.siloserver.silo.network.api.HostedDiagnosticsApiResult
+import org.siloserver.silo.network.api.HOSTED_DIAGNOSTICS_ENABLED
 import org.siloserver.silo.network.api.HostedDiagnosticsAvailability
 import org.siloserver.silo.network.api.HostedDiagnosticsCapabilities
 import org.siloserver.silo.network.api.HostedDiagnosticsInstallationRequest
@@ -29,6 +30,10 @@ enum class DiagnosticsDestinationKind(
     HOSTED(allowsAutomaticUpload = false, defaultRetentionDays = 30),
     SELF_HOSTED(allowsAutomaticUpload = true, defaultRetentionDays = 7),
 }
+
+/** The destinations a user can pick: Silo's hosted collector is not offered in this fork. */
+val SELECTABLE_DIAGNOSTICS_DESTINATIONS: List<DiagnosticsDestinationKind> =
+    DiagnosticsDestinationKind.entries.filter { HOSTED_DIAGNOSTICS_ENABLED || it != DiagnosticsDestinationKind.HOSTED }
 
 const val HOSTED_DIAGNOSTICS_COLLECTOR_ID = "silo-public-diagnostics-v1"
 const val HOSTED_DIAGNOSTICS_RETENTION_DAYS = 30

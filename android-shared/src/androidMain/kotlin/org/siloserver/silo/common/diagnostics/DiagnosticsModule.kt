@@ -22,6 +22,7 @@ import org.siloserver.silo.network.ServerRegistry
 import org.siloserver.silo.network.TokenManager
 import org.siloserver.silo.network.api.DefaultHostedDiagnosticsApi
 import org.siloserver.silo.network.api.HostedDiagnosticsApi
+import org.siloserver.silo.network.api.HOSTED_DIAGNOSTICS_ENABLED
 import org.siloserver.silo.network.api.createHostedDiagnosticsClient
 
 private val DIAGNOSTICS_DATA_STORE = named("diagnostics-data-store")
@@ -66,7 +67,7 @@ val diagnosticsModule = module {
             profileProvider = get(),
         )
     }
-    single<HttpClient>(HOSTED_DIAGNOSTICS_HTTP) { createHostedDiagnosticsClient() }
+    single<HttpClient>(HOSTED_DIAGNOSTICS_HTTP) { createHostedDiagnosticsClient(enabled = HOSTED_DIAGNOSTICS_ENABLED) }
     single<HostedDiagnosticsApi> { DefaultHostedDiagnosticsApi(get(HOSTED_DIAGNOSTICS_HTTP)) }
     single<HostedDiagnosticsCapabilitiesStore> {
         val settings = get<DiagnosticsSettingsStore>()

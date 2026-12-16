@@ -287,7 +287,7 @@ class DefaultDiagnosticsCoordinator(
         }
         scheduleHostedDeletionDrain()
         val selectedDestination = runCatching { settings.destinationKind() }
-            .getOrDefault(DiagnosticsDestinationKind.HOSTED)
+            .getOrDefault(DiagnosticsDestinationKind.SELF_HOSTED)
         val resolved = runCatching { identity.resolve(requirePersistentCapture = true) }.getOrNull()
         destinationAdult = resolved?.takeIf { it.profileEligible && !it.isChild }?.identityKey
         if (resolved != null) verifiedOfflineAdult = null
