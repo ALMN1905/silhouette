@@ -64,4 +64,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette nije mogao očistiti spremljenu prijavu na ovom uređaju. Pokušajte se ponovno odjaviti.</string>
     <string name="tvSignIn_signup_phoneCard">Već imate račun? Otvorite Silhouette na telefonu ili tabletu na istoj Wi‑Fi mreži i aplikacija može prijaviti ovaj TV umjesto vas.</string>
     <string name="settings_streaming_footer">%1$s Opcija Prisili HDR passthrough omogućuje HDR reprodukciju kada ovaj TV ne prijavljuje podršku. Ne prebacuje HDMI izlaz u HDR; Android i dalje može pretvoriti sliku u SDR. Uključite je samo ako ste potvrdili da vaš TV podržava format izvora. Nepodržani formati mogu uzrokovati crni zaslon ili pogrešne boje. Opcija Prave crne trake sprječava da Silhouette iscrtava trake oko slike tijekom reprodukcije. Isprobajte je ako trake u formatu HDR ili Dolby Vision izgledaju sivo, a ponovno je isključite ako postanu svjetlije ili se pojavi tanka linija.</string>
+    <string name="cast_remote_error_connectionFailed">Povezivanje putem Casta nije uspjelo.</string>
+    <string name="cast_remote_error_notConnected">Cast nije povezan.</string>
 </resources>

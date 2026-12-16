@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette इस डिवाइस पर सेव किया गया साइन इन साफ़ नहीं कर सका। कृपया फिर से साइन आउट करके देखें।</string>
     <string name="tvSignIn_signup_phoneCard">क्या आपका खाता पहले से है? इसी Wi‑Fi पर किसी फ़ोन या टैबलेट में Silhouette खोलें, वह आपके लिए इस टीवी में साइन इन कर सकता है।</string>
     <string name="settings_streaming_footer">%1$s “फ़ोर्स HDR पासथ्रू” से HDR प्लेबैक तब भी हो पाता है जब यह टीवी सपोर्ट की जानकारी नहीं देता। यह HDMI आउटपुट को ज़बरदस्ती HDR में नहीं बदलता; Android फिर भी तस्वीर को SDR में बदल सकता है। इसे सिर्फ़ तभी चालू करें जब आपने पक्का कर लिया हो कि आपका टीवी सोर्स फ़ॉर्मैट सपोर्ट करता है। सपोर्ट न होने वाले फ़ॉर्मैट से काली स्क्रीन या गलत रंग दिख सकते हैं। “ट्रू ब्लैक बार” चालू होने पर Silhouette प्लेबैक के दौरान तस्वीर के आसपास के बार नहीं बनाता। अगर HDR या Dolby Vision में वे सलेटी दिखें, तो इसे आज़माएँ, और अगर वे हल्के हो जाएँ या उनमें पतली लाइन दिखे, तो इसे फिर से बंद करें।</string>
+    <string name="cast_remote_error_connectionFailed">Cast से कनेक्ट नहीं हो सका।</string>
+    <string name="cast_remote_error_notConnected">Cast कनेक्ट नहीं है।</string>
 </resources>

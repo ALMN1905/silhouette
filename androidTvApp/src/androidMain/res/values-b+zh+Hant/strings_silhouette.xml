@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette 無法清除這台裝置上儲存的登入資訊。請再試一次登出。</string>
     <string name="tvSignIn_signup_phoneCard">已經有帳號了嗎？在同一個 Wi‑Fi 下的手機或平板電腦上開啟 Silhouette，就能幫這台電視登入。</string>
     <string name="settings_streaming_footer">%1$s「強制 HDR 直通」可在這台電視未回報支援時允許 HDR 播放。這不會強制 HDMI 輸出切換為 HDR；Android 仍可能將畫面轉換為 SDR。請先確認你的電視支援來源格式再開啟。不支援的格式可能造成黑畫面或色彩錯誤。「真黑邊」會讓 Silhouette 在播放期間不繪製畫面周圍的黑邊。若黑邊在 HDR 或 Dolby Vision 下看起來偏灰，可以試試看；若黑邊變亮或出現細線，請再次關閉。</string>
+    <string name="cast_remote_error_connectionFailed">Cast 連線失敗。</string>
+    <string name="cast_remote_error_notConnected">Cast 未連線。</string>
 </resources>

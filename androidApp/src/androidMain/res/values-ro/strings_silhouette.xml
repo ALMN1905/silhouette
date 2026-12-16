@@ -64,4 +64,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette nu a putut șterge datele de conectare salvate pe acest dispozitiv. Încercați din nou să vă deconectați.</string>
     <string name="tvSignIn_signup_phoneCard">Aveți deja un cont? Deschideți Silhouette pe un telefon sau pe o tabletă în aceeași rețea Wi‑Fi și aplicația poate conecta acest televizor în locul dvs.</string>
     <string name="settings_streaming_footer">%1$s Opțiunea „Forțare transmitere directă HDR” permite redarea HDR atunci când acest televizor nu raportează compatibilitatea. Nu forțează ieșirea HDMI în HDR; Android poate converti în continuare imaginea în SDR. Activați-o doar dacă ați confirmat că televizorul acceptă formatul sursei. Formatele neacceptate pot produce un ecran negru sau culori incorecte. Opțiunea „Bare negre reale” împiedică Silhouette să deseneze barele din jurul imaginii în timpul redării. Încercați-o dacă barele par gri în HDR sau Dolby Vision și dezactivați-o din nou dacă devin mai deschise sau afișează o linie subțire.</string>
+    <string name="cast_remote_error_connectionFailed">Conexiunea Cast a eșuat.</string>
+    <string name="cast_remote_error_notConnected">Conexiunea Cast nu este activă.</string>
 </resources>

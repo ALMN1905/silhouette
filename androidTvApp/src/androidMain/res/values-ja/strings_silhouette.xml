@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouetteはこのデバイスに保存されたサインイン情報をクリアできませんでした。もう一度サインアウトをお試しください。</string>
     <string name="tvSignIn_signup_phoneCard">すでにアカウントをお持ちですか？同じWi‑FiのスマートフォンまたはタブレットでSilhouetteを開くと、このテレビのサインインを代わりに行えます。</string>
     <string name="settings_streaming_footer">%1$s「HDRパススルーを強制」は、このテレビがHDR対応を報告しない場合でもHDR再生を許可します。HDMI出力をHDRに強制するものではなく、Androidが映像をSDRに変換することがあります。テレビがソースの形式に対応していることを確認した場合にのみオンにしてください。対応していない形式では、画面が真っ暗になったり色が正しく表示されなかったりすることがあります。「完全な黒帯」をオンにすると、再生中に映像の周りの帯をSilhouetteが描画しなくなります。HDRやDolby Visionで帯がグレーに見える場合にお試しください。帯が明るくなったり細い線が表示されたりする場合は、再びオフにしてください。</string>
+    <string name="cast_remote_error_connectionFailed">Castに接続できませんでした。</string>
+    <string name="cast_remote_error_notConnected">Castが接続されていません。</string>
 </resources>

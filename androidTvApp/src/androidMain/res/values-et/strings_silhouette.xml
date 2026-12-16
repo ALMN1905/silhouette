@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette ei saanud selles seadmes salvestatud sisselogimisandmeid kustutada. Proovige uuesti välja logida.</string>
     <string name="tvSignIn_signup_phoneCard">Kas teil on juba konto? Avage Silhouette samas Wi‑Fi-võrgus olevas telefonis või tahvelarvutis ja see saab selle teleri teie eest sisse logida.</string>
     <string name="settings_streaming_footer">%1$s „Sunnitud HDR-läbilaskmine“ võimaldab HDR-esitust ka siis, kui see teler toetust ei teata. See ei lülita HDMI-väljundit sunniviisiliselt HDR-režiimi; Android võib pilti siiski SDR-iks teisendada. Lubage see ainult siis, kui olete kindlaks teinud, et teie teler toetab lähtevormingut. Toetamata vormingud võivad põhjustada musta ekraani või valesid värve. „Tõelised mustad ribad“ takistab Silhouette’i esituse ajal pildi ümber ribasid joonistamast. Proovige seda, kui ribad paistavad HDR-i või Dolby Visioni puhul hallid, ja lülitage see uuesti välja, kui need muutuvad heledamaks või neil on näha peen joon.</string>
+    <string name="cast_remote_error_connectionFailed">Casti ühendus ebaõnnestus.</string>
+    <string name="cast_remote_error_notConnected">Cast pole ühendatud.</string>
 </resources>

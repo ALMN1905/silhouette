@@ -66,4 +66,6 @@
     <string name="tvSignIn_signOut_localFailed">„Silhouette“ nepavyko išvalyti šiame įrenginyje išsaugotų prisijungimo duomenų. Pabandykite atsijungti dar kartą.</string>
     <string name="tvSignIn_signup_phoneCard">Jau turite paskyrą? Atidarykite „Silhouette“ telefone arba planšetėje tame pačiame Wi‑Fi tinkle, ir programa gali prijungti šį televizorių už jus.</string>
     <string name="settings_streaming_footer">%1$s Parinktis „Priverstinis HDR perdavimas“ leidžia atkurti HDR turinį, kai šis televizorius nepraneša apie jo palaikymą. Ji neperjungia HDMI išvesties į HDR režimą; „Android“ vis tiek gali konvertuoti vaizdą į SDR. Įjunkite ją tik tada, kai esate įsitikinę, kad jūsų televizorius palaiko šaltinio formatą. Nepalaikomi formatai gali sukelti juodą ekraną arba netikslias spalvas. Parinktis „Tikros juodos juostos“ neleidžia „Silhouette“ piešti juostų aplink vaizdą atkūrimo metu. Išbandykite ją, jei HDR arba Dolby Vision turinyje juostos atrodo pilkos, ir vėl išjunkite, jei jos tampa šviesesnės arba matoma plona linija.</string>
+    <string name="cast_remote_error_connectionFailed">Nepavyko užmegzti „Cast“ ryšio.</string>
+    <string name="cast_remote_error_notConnected">„Cast“ ryšys neužmegztas.</string>
 </resources>

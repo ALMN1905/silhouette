@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette에서 이 기기에 저장된 로그인 정보를 지우지 못했어요. 다시 로그아웃해 주세요.</string>
     <string name="tvSignIn_signup_phoneCard">이미 계정이 있나요? 같은 Wi‑Fi에 연결된 휴대폰이나 태블릿에서 Silhouette를 열면 이 TV를 대신 로그인해 줄 수 있어요.</string>
     <string name="settings_streaming_footer">%1$s HDR 패스스루 강제는 이 TV가 HDR 지원을 알리지 않을 때도 HDR 재생을 허용해요. HDMI 출력을 HDR로 강제하지는 않으며, Android에서 화면을 SDR로 변환할 수도 있어요. TV가 소스 형식을 지원하는지 확인한 경우에만 켜세요. 지원되지 않는 형식은 검은 화면이나 잘못된 색상으로 표시될 수 있어요. 완전한 검은색 여백은 재생 중 Silhouette에서 화면 주변의 여백을 그리지 않게 해요. HDR이나 Dolby Vision에서 여백이 회색으로 보이면 사용해 보고, 여백이 더 밝아지거나 얇은 선이 보이면 다시 끄세요.</string>
+    <string name="cast_remote_error_connectionFailed">Cast 연결에 실패했어요.</string>
+    <string name="cast_remote_error_notConnected">Cast가 연결되어 있지 않아요.</string>
 </resources>

@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette tidak dapat menghapus data masuk yang tersimpan di perangkat ini. Silakan coba keluar lagi.</string>
     <string name="tvSignIn_signup_phoneCard">Sudah punya akun? Buka Silhouette di ponsel atau tablet di Wi‑Fi yang sama, dan perangkat itu dapat memasukkan TV ini untuk Anda.</string>
     <string name="settings_streaming_footer">%1$s Paksa passthrough HDR memungkinkan pemutaran HDR saat TV ini tidak melaporkan dukungannya. Opsi ini tidak memaksa output HDMI ke HDR; Android mungkin tetap mengonversi gambar ke SDR. Aktifkan hanya jika Anda sudah memastikan TV mendukung format sumber. Format yang tidak didukung dapat menghasilkan layar hitam atau warna yang salah. Bar hitam murni membuat Silhouette tidak menggambar bar di sekitar gambar selama pemutaran. Coba opsi ini jika bar tampak abu-abu dalam HDR atau Dolby Vision, dan nonaktifkan lagi jika bar menjadi lebih terang atau menampilkan garis tipis.</string>
+    <string name="cast_remote_error_connectionFailed">Koneksi Cast gagal.</string>
+    <string name="cast_remote_error_notConnected">Cast tidak terhubung.</string>
 </resources>

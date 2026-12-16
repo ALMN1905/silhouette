@@ -64,4 +64,6 @@
     <string name="tvSignIn_signOut_localFailed">O Silhouette não conseguiu limpar o início de sessão guardado neste dispositivo. Tente terminar sessão novamente.</string>
     <string name="tvSignIn_signup_phoneCard">Já tem conta? Abra o Silhouette num telemóvel ou tablet na mesma rede Wi‑Fi e a app pode iniciar sessão nesta TV por si.</string>
     <string name="settings_streaming_footer">%1$s Forçar passthrough HDR permite a reprodução em HDR quando esta TV não indica que a suporta. Não força a saída HDMI para HDR; o Android pode continuar a converter a imagem para SDR. Ative esta opção apenas se tiver confirmado que a sua TV suporta o formato de origem. Os formatos não suportados podem resultar num ecrã preto ou em cores incorretas. Barras pretas verdadeiras impede o Silhouette de desenhar as barras à volta da imagem durante a reprodução. Experimente esta opção se as barras parecerem cinzentas em HDR ou Dolby Vision, e desative-a novamente se ficarem mais claras ou mostrarem uma linha fina.</string>
+    <string name="cast_remote_error_connectionFailed">A ligação Cast falhou.</string>
+    <string name="cast_remote_error_notConnected">O Cast não está ligado.</string>
 </resources>

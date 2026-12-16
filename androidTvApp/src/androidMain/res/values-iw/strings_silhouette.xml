@@ -62,4 +62,6 @@
     <string name="tvSignIn_server_phoneCard">אפשר לפתוח את Silhouette בטלפון או בטאבלט באותה רשת Wi‑Fi ולהקיש על ”הגדרה”. האפליקציה תשלים את התהליך בשבילך.</string>
     <string name="tvSignIn_signup_phoneCard">כבר יש לך חשבון? אפשר לפתוח את Silhouette בטלפון או בטאבלט באותה רשת Wi‑Fi, והאפליקציה תחבר את הטלוויזיה הזו בשבילך.</string>
     <string name="settings_streaming_footer">%1$s האפשרות ”העברת HDR כפויה” מאפשרת הפעלה ב-HDR כשהטלוויזיה הזו לא מדווחת על תמיכה. היא לא מכריחה את יציאת ה-HDMI לעבור ל-HDR; ייתכן ש-Android עדיין ימיר את התמונה ל-SDR. יש להפעיל אותה רק אחרי שווידאת שהטלוויזיה שלך תומכת בפורמט המקור. פורמטים שלא נתמכים עלולים לגרום למסך שחור או לצבעים שגויים. האפשרות ”פסים שחורים אמיתיים” מונעת מ-Silhouette לצייר את הפסים סביב התמונה בזמן ההפעלה. כדאי לנסות אותה אם הפסים נראים אפורים ב-HDR או ב-Dolby Vision, ולכבות אותה שוב אם הם מתבהרים או מציגים קו דק.</string>
+    <string name="cast_remote_error_connectionFailed">החיבור ל-Cast נכשל.</string>
+    <string name="cast_remote_error_notConnected">אין חיבור ל-Cast.</string>
 </resources>

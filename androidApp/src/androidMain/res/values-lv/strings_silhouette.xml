@@ -64,4 +64,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette neizdevās notīrīt saglabāto pierakstīšanos šajā ierīcē. Mēģiniet izrakstīties vēlreiz.</string>
     <string name="tvSignIn_signup_phoneCard">Jums jau ir konts? Atveriet Silhouette tālrunī vai planšetdatorā tajā pašā Wi‑Fi tīklā, un lietotne var pierakstīt šo televizoru jūsu vietā.</string>
     <string name="settings_streaming_footer">%1$s Opcija „Piespiedu HDR caurlaide” ļauj atskaņot HDR saturu, ja šis televizors neziņo par tā atbalstu. Tā nepārslēdz HDMI izvadi HDR režīmā; Android joprojām var konvertēt attēlu uz SDR. Ieslēdziet to tikai tad, ja esat pārliecinājušies, ka jūsu televizors atbalsta avota formātu. Neatbalstīti formāti var radīt melnu ekrānu vai nepareizas krāsas. Opcija „Patiesas melnās joslas” neļauj Silhouette atskaņošanas laikā zīmēt joslas ap attēlu. Izmēģiniet to, ja HDR vai Dolby Vision režīmā joslas izskatās pelēkas, un izslēdziet to atkal, ja tās kļūst gaišākas vai tajās redzama plāna līnija.</string>
+    <string name="cast_remote_error_connectionFailed">Neizdevās izveidot Cast savienojumu.</string>
+    <string name="cast_remote_error_notConnected">Cast savienojums nav izveidots.</string>
 </resources>

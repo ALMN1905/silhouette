@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette kan de opgeslagen inloggegevens op dit apparaat niet wissen. Probeer opnieuw uit te loggen.</string>
     <string name="tvSignIn_signup_phoneCard">Heb je al een account? Open Silhouette op een telefoon of tablet op hetzelfde wifi-netwerk en de app kan deze tv voor je inloggen.</string>
     <string name="settings_streaming_footer">%1$s “HDR-passthrough forceren” maakt HDR-weergave mogelijk wanneer deze tv geen ondersteuning meldt. Het dwingt de HDMI-uitvoer niet naar HDR; Android kan het beeld nog steeds naar SDR omzetten. Zet het alleen aan als je hebt vastgesteld dat je tv het bronformaat ondersteunt. Niet-ondersteunde formaten kunnen een zwart scherm of onjuiste kleuren geven. “Echte zwarte balken” zorgt dat Silhouette tijdens het afspelen de balken rond het beeld niet tekent. Probeer het als ze grijs lijken in HDR of Dolby Vision, en zet het weer uit als ze lichter worden of een dunne lijn tonen.</string>
+    <string name="cast_remote_error_connectionFailed">Cast-verbinding is mislukt.</string>
+    <string name="cast_remote_error_notConnected">Cast is niet verbonden.</string>
 </resources>

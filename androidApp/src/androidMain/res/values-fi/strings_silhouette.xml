@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette ei voinut tyhjentää tähän laitteeseen tallennettua kirjautumista. Yritä kirjautua ulos uudelleen.</string>
     <string name="tvSignIn_signup_phoneCard">Onko sinulla jo tili? Avaa Silhouette puhelimessa tai tabletissa samassa Wi‑Fi-verkossa, niin se voi hoitaa tämän tv:n kirjautumisen puolestasi.</string>
     <string name="settings_streaming_footer">%1$s Asetus ”Pakota HDR-läpivienti” sallii HDR-toiston, vaikka tämä televisio ei ilmoita tukevansa sitä. Se ei pakota HDMI-lähtöä HDR-tilaan; Android voi silti muuntaa kuvan SDR-muotoon. Ota se käyttöön vain, jos olet varmistanut, että televisiosi tukee lähteen muotoa. Tukemattomat muodot voivat aiheuttaa mustan kuvan tai virheelliset värit. Asetus ”Aidot mustat palkit” estää Silhouettea piirtämästä palkkeja kuvan ympärille toiston aikana. Kokeile sitä, jos palkit näyttävät harmailta HDR- tai Dolby Vision -sisällössä, ja poista se käytöstä, jos ne vaalenevat tai niissä näkyy ohut viiva.</string>
+    <string name="cast_remote_error_connectionFailed">Cast-yhteys epäonnistui.</string>
+    <string name="cast_remote_error_notConnected">Cast-yhteyttä ei ole muodostettu.</string>
 </resources>

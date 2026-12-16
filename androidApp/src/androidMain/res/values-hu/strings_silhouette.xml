@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">A Silhouette nem tudta törölni a mentett bejelentkezést ezen az eszközön. Próbáljon meg újra kijelentkezni.</string>
     <string name="tvSignIn_signup_phoneCard">Már van fiókja? Nyissa meg a Silhouette-et egy telefonon vagy táblagépen ugyanazon a Wi‑Fi-hálózaton, és az bejelentkezteti ezt a TV-t.</string>
     <string name="settings_streaming_footer">%1$s A „HDR-átvitel kényszerítése” lehetővé teszi a HDR-lejátszást akkor is, ha ez a TV nem jelzi a támogatását. Nem kapcsolja HDR-módba a HDMI-kimenetet; az Android ettől még SDR-re alakíthatja a képet. Csak akkor kapcsolja be, ha meggyőződött arról, hogy a TV támogatja a forrás formátumát. A nem támogatott formátumok fekete képernyőt vagy hibás színeket okozhatnak. A „Valódi fekete sávok” beállítással a Silhouette lejátszás közben nem rajzolja meg a kép körüli sávokat. Próbálja ki, ha a sávok HDR vagy Dolby Vision esetén szürkének látszanak, és kapcsolja ki újra, ha világosabbá válnak, vagy vékony vonal jelenik meg rajtuk.</string>
+    <string name="cast_remote_error_connectionFailed">Nem sikerült létrehozni a Cast-kapcsolatot.</string>
+    <string name="cast_remote_error_notConnected">A Cast nincs csatlakoztatva.</string>
 </resources>

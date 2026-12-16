@@ -66,4 +66,6 @@
     <string name="tvSignIn_signOut_localFailed">Aplikaciji Silhouette ni uspelo počistiti shranjene prijave v tej napravi. Poskusite se znova odjaviti.</string>
     <string name="tvSignIn_signup_phoneCard">Že imate račun? Odprite Silhouette na telefonu ali tablici v istem omrežju Wi‑Fi in aplikacija lahko namesto vas prijavi ta televizor.</string>
     <string name="settings_streaming_footer">%1$s Možnost „Vsili prepust HDR“ omogoča predvajanje HDR, ko ta televizor ne sporoča podpore. Izhoda HDMI ne preklopi prisilno v HDR; Android lahko sliko še vedno pretvori v SDR. Vklopite jo le, če ste preverili, da vaš televizor podpira izvorni format. Nepodprti formati lahko povzročijo črn zaslon ali napačne barve. Možnost „Prave črne obrobe“ prepreči, da bi Silhouette med predvajanjem risal obrobe okoli slike. Preizkusite jo, če so obrobe v HDR ali Dolby Vision videti sive, in jo znova izklopite, če postanejo svetlejše ali se na njih pokaže tanka črta.</string>
+    <string name="cast_remote_error_connectionFailed">Povezava Cast ni uspela.</string>
+    <string name="cast_remote_error_notConnected">Povezava Cast ni vzpostavljena.</string>
 </resources>

@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette tidak dapat mengosongkan log masuk yang disimpan pada peranti ini. Sila cuba log keluar lagi.</string>
     <string name="tvSignIn_signup_phoneCard">Sudah mempunyai akaun? Buka Silhouette pada telefon atau tablet di Wi‑Fi yang sama dan peranti itu boleh log masuk ke TV ini untuk anda.</string>
     <string name="settings_streaming_footer">%1$s Paksa laluan HDR membenarkan main balik HDR apabila TV ini tidak melaporkan sokongan. Pilihan ini tidak memaksa output HDMI ke HDR; Android mungkin masih menukar gambar kepada SDR. Dayakan pilihan ini hanya jika anda telah mengesahkan TV anda menyokong format sumber. Format yang tidak disokong mungkin menghasilkan skrin hitam atau warna yang salah. Bar hitam sebenar menghentikan Silhouette daripada melukis bar di sekeliling gambar semasa main balik. Cuba pilihan ini jika bar kelihatan kelabu dalam HDR atau Dolby Vision, dan matikannya semula jika bar menjadi lebih cerah atau menunjukkan garis nipis.</string>
+    <string name="cast_remote_error_connectionFailed">Sambungan Cast gagal.</string>
+    <string name="cast_remote_error_notConnected">Cast tidak disambungkan.</string>
 </resources>

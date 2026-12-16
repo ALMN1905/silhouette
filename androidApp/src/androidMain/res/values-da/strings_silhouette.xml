@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette kunne ikke rydde det gemte login på denne enhed. Prøv at logge ud igen.</string>
     <string name="tvSignIn_signup_phoneCard">Har du allerede en konto? Åbn Silhouette på en telefon eller tablet på samme Wi‑Fi, så kan den logge dette tv ind for dig.</string>
     <string name="settings_streaming_footer">%1$s Gennemtving HDR-passthrough tillader HDR-afspilning, når dette tv ikke angiver understøttelse. Det tvinger ikke HDMI-udgangen over i HDR; Android kan stadig konvertere billedet til SDR. Slå det kun til, hvis du har bekræftet, at dit tv understøtter kildeformatet. Formater, der ikke understøttes, kan give en sort skærm eller forkerte farver. Ægte sorte bjælker forhindrer Silhouette i at tegne bjælkerne omkring billedet under afspilning. Prøv det, hvis de ser grå ud i HDR eller Dolby Vision, og slå det fra igen, hvis de bliver lysere eller viser en tynd streg.</string>
+    <string name="cast_remote_error_connectionFailed">Cast-forbindelsen mislykkedes.</string>
+    <string name="cast_remote_error_notConnected">Cast er ikke forbundet.</string>
 </resources>

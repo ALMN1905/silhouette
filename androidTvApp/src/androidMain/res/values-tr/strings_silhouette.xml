@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette, bu cihazdaki kayıtlı oturum bilgilerini temizleyemedi. Oturumu kapatmayı tekrar deneyin.</string>
     <string name="tvSignIn_signup_phoneCard">Zaten hesabınız var mı? Aynı Wi‑Fi ağındaki bir telefon veya tablette Silhouette’ü açın, bu TV’de sizin yerinize oturum açabilir.</string>
     <string name="settings_streaming_footer">%1$s “HDR geçişini zorla”, bu TV destek bildirmediğinde HDR oynatmaya izin verir. HDMI çıkışını HDR’ye zorlamaz; Android görüntüyü yine de SDR’ye dönüştürebilir. Yalnızca TV’nizin kaynak biçimini desteklediğini doğruladıysanız etkinleştirin. Desteklenmeyen biçimler siyah ekrana veya yanlış renklere yol açabilir. “Gerçek siyah bantlar”, Silhouette’ün oynatma sırasında görüntünün etrafındaki bantları çizmesini engeller. Bantlar HDR veya Dolby Vision’da gri görünüyorsa deneyin; açıklaşırlarsa veya ince bir çizgi görünürse yeniden kapatın.</string>
+    <string name="cast_remote_error_connectionFailed">Cast bağlantısı başarısız oldu.</string>
+    <string name="cast_remote_error_notConnected">Cast bağlı değil.</string>
 </resources>

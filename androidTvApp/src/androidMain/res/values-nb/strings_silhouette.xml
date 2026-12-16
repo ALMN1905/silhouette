@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette kunne ikke fjerne den lagrede påloggingen på denne enheten. Prøv å logge ut igjen.</string>
     <string name="tvSignIn_signup_phoneCard">Har du allerede en konto? Åpne Silhouette på en telefon eller et nettbrett på samme Wi‑Fi, så kan appen logge på denne TV-en for deg.</string>
     <string name="settings_streaming_footer">%1$s Tving HDR-gjennomgang tillater HDR-avspilling når denne TV-en ikke rapporterer støtte. Det tvinger ikke HDMI-utgangen over i HDR; Android kan fortsatt konvertere bildet til SDR. Slå det bare på hvis du har bekreftet at TV-en støtter kildeformatet. Formater som ikke støttes, kan gi svart skjerm eller feil farger. Ekte svarte felt hindrer Silhouette i å tegne feltene rundt bildet under avspilling. Prøv det hvis de ser grå ut i HDR eller Dolby Vision, og slå det av igjen hvis de blir lysere eller viser en tynn linje.</string>
+    <string name="cast_remote_error_connectionFailed">Cast-tilkoblingen mislyktes.</string>
+    <string name="cast_remote_error_notConnected">Cast er ikke tilkoblet.</string>
 </resources>

@@ -66,4 +66,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette nedokázalo vymazať uložené prihlásenie v tomto zariadení. Skúste sa odhlásiť znova.</string>
     <string name="tvSignIn_signup_phoneCard">Už máte účet? Otvorte aplikáciu Silhouette v telefóne alebo tablete v rovnakej sieti Wi‑Fi a prihlási tento televízor za vás.</string>
     <string name="settings_streaming_footer">%1$s Možnosť Vynútiť priechod HDR povolí prehrávanie HDR, aj keď tento televízor nehlási jeho podporu. Výstup HDMI tým neprepne do HDR; Android môže obraz aj tak previesť na SDR. Zapnite ju, iba ak ste overili, že váš televízor podporuje formát zdroja. Nepodporované formáty môžu spôsobiť čiernu obrazovku alebo nesprávne farby. Možnosť Skutočne čierne pruhy zabráni aplikácii Silhouette kresliť počas prehrávania pruhy okolo obrazu. Vyskúšajte ju, ak pruhy v HDR alebo Dolby Vision vyzerajú sivo, a znova ju vypnite, ak zosvetlejú alebo sa na nich objaví tenká čiara.</string>
+    <string name="cast_remote_error_connectionFailed">Pripojenie Cast zlyhalo.</string>
+    <string name="cast_remote_error_notConnected">Spojenie Cast nie je aktívne.</string>
 </resources>

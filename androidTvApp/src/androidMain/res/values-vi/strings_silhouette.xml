@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette không thể xóa thông tin đăng nhập đã lưu trên thiết bị này. Vui lòng thử đăng xuất lại.</string>
     <string name="tvSignIn_signup_phoneCard">Đã có tài khoản? Mở Silhouette trên điện thoại hoặc máy tính bảng dùng cùng mạng Wi‑Fi để đăng nhập TV này giúp bạn.</string>
     <string name="settings_streaming_footer">%1$s Buộc truyền qua HDR cho phép phát HDR khi TV này không báo hỗ trợ. Tùy chọn này không buộc đầu ra HDMI chuyển sang HDR; Android vẫn có thể chuyển hình ảnh sang SDR. Chỉ bật khi bạn đã xác nhận TV hỗ trợ định dạng nguồn. Định dạng không được hỗ trợ có thể gây màn hình đen hoặc sai màu. Viền đen thực khiến Silhouette không vẽ các viền quanh hình ảnh khi phát. Hãy thử nếu các viền trông xám trong HDR hoặc Dolby Vision, và tắt lại nếu chúng sáng hơn hoặc hiện một đường mảnh.</string>
+    <string name="cast_remote_error_connectionFailed">Kết nối Cast không thành công.</string>
+    <string name="cast_remote_error_notConnected">Cast chưa kết nối.</string>
 </resources>

@@ -70,4 +70,6 @@
     <string name="tvSignIn_signOut_localFailed">تعذّر على Silhouette مسح بيانات تسجيل الدخول المحفوظة على هذا الجهاز. حاول تسجيل الخروج مرة أخرى.</string>
     <string name="tvSignIn_signup_phoneCard">هل لديك حساب بالفعل؟ افتح Silhouette على هاتف أو جهاز لوحي متصل بشبكة Wi‑Fi نفسها ويمكنه تسجيل دخول هذا التلفزيون نيابةً عنك.</string>
     <string name="settings_streaming_footer">%1$s يتيح «فرض تمرير HDR» تشغيل HDR عندما لا يُبلغ هذا التلفزيون عن دعمه. لا يفرض ذلك تحويل خرج HDMI إلى HDR؛ فقد يظل Android يحوّل الصورة إلى SDR. فعّله فقط إذا تأكدت من أن تلفزيونك يدعم تنسيق المصدر. قد تؤدي التنسيقات غير المدعومة إلى شاشة سوداء أو ألوان غير صحيحة. يمنع «أشرطة سوداء حقيقية» Silhouette من رسم الأشرطة حول الصورة أثناء التشغيل. جرّبه إذا بدت الأشرطة رمادية في HDR أو Dolby Vision، وعطّله مجددًا إذا أصبحت أفتح أو ظهر فيها خط رفيع.</string>
+    <string name="cast_remote_error_connectionFailed">فشل اتصال Cast.</string>
+    <string name="cast_remote_error_notConnected">Cast غير متصل.</string>
 </resources>

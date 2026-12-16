@@ -60,4 +60,6 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette ล้างข้อมูลการลงชื่อเข้าใช้ที่บันทึกไว้ในอุปกรณ์นี้ไม่ได้ โปรดลองออกจากระบบอีกครั้ง</string>
     <string name="tvSignIn_signup_phoneCard">มีบัญชีอยู่แล้วใช่ไหม เปิด Silhouette ในโทรศัพท์หรือแท็บเล็ตบน Wi‑Fi เดียวกัน แล้วแอปจะลงชื่อเข้าใช้ทีวีเครื่องนี้ให้คุณ</string>
     <string name="settings_streaming_footer">%1$s “บังคับส่งผ่าน HDR” ช่วยให้เล่น HDR ได้เมื่อทีวีเครื่องนี้ไม่ได้แจ้งว่ารองรับ ตัวเลือกนี้ไม่ได้บังคับให้เอาต์พุต HDMI เป็น HDR และ Android อาจยังแปลงภาพเป็น SDR เปิดใช้เฉพาะเมื่อคุณยืนยันแล้วว่าทีวีรองรับรูปแบบของแหล่งที่มา รูปแบบที่ไม่รองรับอาจทำให้หน้าจอดำหรือสีผิดเพี้ยน “แถบดำแท้” จะหยุดไม่ให้ Silhouette วาดแถบรอบภาพระหว่างการเล่น ลองใช้หากแถบดูเป็นสีเทาใน HDR หรือ Dolby Vision และปิดอีกครั้งหากแถบสว่างขึ้นหรือมีเส้นบาง ๆ ปรากฏ</string>
+    <string name="cast_remote_error_connectionFailed">การเชื่อมต่อ Cast ล้มเหลว</string>
+    <string name="cast_remote_error_notConnected">Cast ไม่ได้เชื่อมต่ออยู่</string>
 </resources>

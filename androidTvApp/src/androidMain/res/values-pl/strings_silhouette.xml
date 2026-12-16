@@ -62,4 +62,6 @@
     <string name="tvSignIn_signOut_localFailed">Aplikacji Silhouette nie udało się wyczyścić zapisanych danych logowania na tym urządzeniu. Spróbuj wylogować się ponownie.</string>
     <string name="tvSignIn_signup_phoneCard">Masz już konto? Otwórz aplikację Silhouette na telefonie lub tablecie w tej samej sieci Wi‑Fi, a zaloguje ten telewizor za ciebie.</string>
     <string name="settings_streaming_footer">%1$s Opcja Wymuś przekazywanie HDR pozwala odtwarzać HDR, gdy ten telewizor nie zgłasza jego obsługi. Nie wymusza ona trybu HDR na wyjściu HDMI; Android może nadal konwertować obraz do SDR. Włącz ją tylko wtedy, gdy masz pewność, że twój telewizor obsługuje format źródła. Nieobsługiwane formaty mogą powodować czarny ekran lub nieprawidłowe kolory. Opcja Prawdziwie czarne pasy sprawia, że Silhouette nie rysuje pasów wokół obrazu podczas odtwarzania. Wypróbuj ją, jeśli w HDR lub Dolby Vision pasy wyglądają na szare, i wyłącz ją ponownie, jeśli staną się jaśniejsze lub pojawi się cienka linia.</string>
+    <string name="cast_remote_error_connectionFailed">Nie udało się nawiązać połączenia Cast.</string>
+    <string name="cast_remote_error_notConnected">Brak połączenia Cast.</string>
 </resources>
