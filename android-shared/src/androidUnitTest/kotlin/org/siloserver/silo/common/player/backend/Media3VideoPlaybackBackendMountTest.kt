@@ -23,6 +23,8 @@ import org.siloserver.silo.common.player.PlaybackThroughputMeter
 import org.siloserver.silo.common.player.SiloMediaTransformTag
 import org.siloserver.silo.common.player.SiloPlayerFactory
 import org.siloserver.silo.common.player.SubtitleManager
+import org.siloserver.silo.common.player.audio.AudioPassthroughPreference
+import org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor
 import org.siloserver.silo.common.player.audio.DelayAudioProcessor
 import org.siloserver.silo.common.player.subtitle.SubtitleOffsetHolder
 import org.siloserver.silo.common.player.video.VideoTrackSelectionCoordinator
@@ -52,6 +54,8 @@ class Media3VideoPlaybackBackendMountTest {
             mediaAuthSession = MediaAuthSession(tokenManager, OkHttpClient()),
             bandwidthMeter = DefaultBandwidthMeter.Builder(context).build(),
             delayProcessor = DelayAudioProcessor(),
+            centerBoostProcessor = CenterBoostAudioProcessor(),
+            passthroughPreference = AudioPassthroughPreference(),
             subtitleOffsetHolder = SubtitleOffsetHolder(),
             libassBridge = LibassBridge(false),
             playbackAnalytics = PlaybackAnalyticsListener(),

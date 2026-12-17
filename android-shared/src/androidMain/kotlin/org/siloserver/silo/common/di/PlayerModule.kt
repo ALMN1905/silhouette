@@ -92,7 +92,6 @@ val playerModule = module {
 
     single { DelayAudioProcessor() }
 
-    @OptIn(UnstableApi::class)
     single {
         org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor(
             androidContext().getSharedPreferences("silo_dialogue_boost", android.content.Context.MODE_PRIVATE),

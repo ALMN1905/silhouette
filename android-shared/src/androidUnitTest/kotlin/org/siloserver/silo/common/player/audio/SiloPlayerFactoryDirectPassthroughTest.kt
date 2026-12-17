@@ -255,6 +255,8 @@ class SiloPlayerFactoryDirectPassthroughTest {
             mediaAuthSession = MediaAuthSession(tokenManager, OkHttpClient()),
             bandwidthMeter = DefaultBandwidthMeter.Builder(context).build(),
             delayProcessor = DelayAudioProcessor(),
+            centerBoostProcessor = CenterBoostAudioProcessor(),
+            passthroughPreference = AudioPassthroughPreference(),
             subtitleOffsetHolder = SubtitleOffsetHolder(),
             libassBridge = LibassBridge(false),
             playbackAnalytics = PlaybackAnalyticsListener(),
