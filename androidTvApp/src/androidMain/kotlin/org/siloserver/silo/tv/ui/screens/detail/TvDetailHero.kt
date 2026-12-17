@@ -107,6 +107,12 @@ internal fun TvDetailHero(
      * Series page they take the synopsis's third line, so the hero keeps its height.
      */
     episodeTabs: (@Composable () -> Unit)? = null,
+    /**
+     * A Series hero's focused episode keeps its name in the synopsis slot
+     * when it has no synopsis to show (hidden or empty): an upcoming or
+     * missing episode, whose hero has no other place for it.
+     */
+    namesEpisodeWithoutSynopsis: Boolean = false,
 ) {
     // tvOS 690pt on a 1080pt canvas. Android TV's 1920×1080 emulator reports
     // a 960×540dp layout canvas, so the same fraction produces 345dp.
@@ -201,6 +207,7 @@ internal fun TvDetailHero(
                 playbackSummary = playbackSummary,
                 partOfLink = partOfLink,
                 episodeTabs = episodeTabs,
+                namesEpisodeWithoutSynopsis = namesEpisodeWithoutSynopsis,
             )
 
             Box(
@@ -250,6 +257,7 @@ private fun EditorialColumn(
     playbackSummary: (@Composable () -> Unit)? = null,
     partOfLink: (@Composable () -> Unit)? = null,
     episodeTabs: (@Composable () -> Unit)? = null,
+    namesEpisodeWithoutSynopsis: Boolean = false,
 ) {
     val isCombinedSeriesEpisode = compactSeries && !seriesTitle.isNullOrBlank()
     Column(
@@ -317,8 +325,9 @@ private fun EditorialColumn(
                             },
                         )
                     } ?: run {
-                        // A tab whose episode has no description still names it.
-                        if (episodeTabs != null && isCombinedSeriesEpisode && title.isNotBlank()) {
+                        // A tab whose episode has no description still names it,
+                        // as does a gap episode's hero.
+                        if ((episodeTabs != null || namesEpisodeWithoutSynopsis) && isCombinedSeriesEpisode && title.isNotBlank()) {
                             Text(
                                 text = title,
                                 style = TvSynopsisPreviewStyle,
