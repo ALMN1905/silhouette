@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Megjeleníti a „Ki néz?” képernyőt, valahányszor visszatér a Silhouette-be.</string>
     <string name="settings_profileSelection_footer">Válassza ki, mikor kérdezze meg a Silhouette, hogy ki néz. Ez csak erre az eszközre vonatkozik.</string>
     <string name="settingsManifest_catalog_metadata_language_description">A tartaléknyelv, amelyet a Silhouette a címekhez, leírásokhoz és borítóképekhez előnyben részesít.</string>
-    <string name="settingsManifest_playback_audio_language_description">Válassza ki, melyik beszélt nyelvet részesítse előnyben elsőként a Silhouette.</string>
+    <string name="settingsManifest_playback_audio_language_description">Válassza ki, melyik beszélt nyelvet játssza le elsőként a Silhouette. Az Eredeti nyelv lehetőség minden címnél azt a nyelvet választja, amelyen készült.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Mit tegyen a Silhouette Auto beállításnál, ha a lejátszás folyamatosan pufferel. A Silhouette mindig rákérdez, mielőtt csökkenti az Ön által választott minőséget.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Mit tegyen a Silhouette, amikor elkezdődik egy bevezető: hagyja, felajánlja a Bevezető átugrása gombot, vagy átugorja, és felajánlja a visszavonást.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Korlátozza, mekkora sávszélességet használhat a lejátszás. Korlát nélkül a Silhouette a választott felbontáshoz igazítja.</string>
@@ -62,6 +62,21 @@
     <string name="tvSignIn_signOut_localFailed">A Silhouette nem tudta törölni a mentett bejelentkezést ezen az eszközön. Próbáljon meg újra kijelentkezni.</string>
     <string name="tvSignIn_signup_phoneCard">Már van fiókja? Nyissa meg a Silhouette-et egy telefonon vagy táblagépen ugyanazon a Wi‑Fi-hálózaton, és az bejelentkezteti ezt a TV-t.</string>
     <string name="settings_streaming_footer">%1$s A „HDR-átvitel kényszerítése” lehetővé teszi a HDR-lejátszást akkor is, ha ez a TV nem jelzi a támogatását. Nem kapcsolja HDR-módba a HDMI-kimenetet; az Android ettől még SDR-re alakíthatja a képet. Csak akkor kapcsolja be, ha meggyőződött arról, hogy a TV támogatja a forrás formátumát. A nem támogatott formátumok fekete képernyőt vagy hibás színeket okozhatnak. A „Valódi fekete sávok” beállítással a Silhouette lejátszás közben nem rajzolja meg a kép körüli sávokat. Próbálja ki, ha a sávok HDR vagy Dolby Vision esetén szürkének látszanak, és kapcsolja ki újra, ha világosabbá válnak, vagy vékony vonal jelenik meg rajtuk.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">A Silhouette nem tudta megerősíteni a szerverrel, hogy ez a cím visszakerült az ajánlatok közé, ezért nem jelenik meg módosítottként.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">A Silhouette nem tudta megerősíteni a szerverrel, hogy ez a cím „Nem érdekel” jelölést kapott, ezért nem jelenik meg megjelöltként.</string>
+    <string name="siloSync_welcomeTitle">Üdvözöljük a Silhouette-ben</string>
+    <string name="sync_customPageHelp">Az Android az egyéni hivatkozásokat a böngészőben is megnyithatja. Ossza meg a hivatkozást a Silóval, vagy olvassa be, illetve illessze be a Syncben. Ha ehhez a webhelyhez nem érhetők el azonosítókulcsok, használjon helyreállítási kódot vagy egy másik eszközt. Mindkét eszközön ugyanazt a párosítási közvetítőt használja.</string>
+    <string name="sync_locked">A Sync folytatásához oldja fel a zárolást</string>
+    <string name="sync_offerAfterWatch">Mentse a szerverlistát, hogy egy másik eszközön is használhassa. A Syncet később a Beállításokban is beállíthatja.</string>
+    <string name="sync_pageAccess">Ezt a nevet az alkalmazás adta meg. A Silhouette nem ellenőrizte a kiadóját. Válassza ki, mely fiókokat osztja meg.</string>
+    <string name="sync_passkeyName">Silhouette szerverek</string>
+    <string name="sync_recoveryPrintHelp">Ezt tartsa titokban. A szerverlista visszaállításához nyissa meg a Syncet, és olvassa be ezt a kódot, vagy írja be az alábbi szöveget. Ha helyreállítási jelszót állított be, arra is szüksége lesz.</string>
+    <string name="sync_scanDevice">A másik telefonján nyissa meg a Silhouette-ben az Eszközök részt, és válassza a Személyes eszköz hozzáadása lehetőséget. Olvassa be ezt a kódot azzal a telefonnal.</string>
+    <string name="sync_stopUsing">A Sync használatának befejezése</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">A kód nem érhető el. A TV megkereséséhez nyissa meg a Silhouette-et egy ugyanazon a Wi-Fi-hálózaton lévő telefonon.</string>
+    <string name="sync_tvSetupHelp">Olvassa be ezt a kódot a telefonjával, vagy nyissa meg a Silhouette-et ugyanazon a Wi-Fi-hálózaton, és válassza ki ezt a TV-t.</string>
+    <string name="sync_updateRequired">A mentett lista ezen verziójának megnyitásához frissítse a Silhouette-et.</string>
     <string name="cast_remote_error_connectionFailed">Nem sikerült létrehozni a Cast-kapcsolatot.</string>
     <string name="cast_remote_error_notConnected">A Cast nincs csatlakoztatva.</string>
 </resources>

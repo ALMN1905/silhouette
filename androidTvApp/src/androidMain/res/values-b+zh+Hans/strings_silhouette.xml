@@ -37,7 +37,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">每次返回Silhouette时显示“谁在观看”。</string>
     <string name="settings_profileSelection_footer">选择Silhouette何时询问谁在观看。此设置仅适用于此设备。</string>
     <string name="settingsManifest_catalog_metadata_language_description">Silhouette在标题、简介和图片上优先使用的备用语言。</string>
-    <string name="settingsManifest_playback_audio_language_description">选择Silhouette优先使用的语音语言。</string>
+    <string name="settingsManifest_playback_audio_language_description">选择Silhouette优先播放的语音语言。选择“原始语言”时，每部作品都使用其制作时的语言。</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">在自动模式下播放持续缓冲时Silhouette的处理方式。降低你手动选择的画质前，Silhouette总会先询问你。</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">片头开始时Silhouette的处理方式：不做处理、显示“跳过片头”按钮，或直接跳过并提供撤销选项。</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">限制播放可使用的带宽。不设上限时，Silhouette会根据所选分辨率自动选择。</string>
@@ -60,6 +60,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette无法清除此设备上保存的登录信息。请再次尝试退出登录。</string>
     <string name="tvSignIn_signup_phoneCard">已有账户？在同一Wi‑Fi下的手机或平板电脑上打开Silhouette，即可帮这台电视登录。</string>
     <string name="settings_streaming_footer">%1$s强制HDR直通：在这台电视未报告支持HDR时仍允许HDR播放。它不会强制HDMI输出切换为HDR，Android仍可能将画面转换为SDR。仅在确认你的电视支持来源格式时开启。不支持的格式可能导致黑屏或颜色异常。真黑边：让Silhouette在播放时不再绘制画面周围的黑边。如果在HDR或Dolby Vision下黑边看起来发灰，可以尝试开启；如果黑边变亮或出现细线，请再次关闭。</string>
+    <string name="settings_homeSections_saveFailed">Silhouette无法保存首页行。</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette无法向服务器确认已将此作品放回你的推荐中，因此不会显示为已更改。</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette无法向服务器确认已将此作品标记为“不感兴趣”，因此不会显示为已标记。</string>
+    <string name="siloSync_welcomeTitle">欢迎使用Silhouette</string>
+    <string name="sync_customPageHelp">Android可能会在浏览器中打开自定义链接。请将链接分享给Silhouette，或在Sync中扫描或粘贴该链接。如果此网站无法使用通行密钥，请使用恢复代码或其他设备。两台设备需使用同一个配对中继。</string>
+    <string name="sync_locked">解锁以继续使用Sync</string>
+    <string name="sync_offerAfterWatch">保存你的服务器列表，以便在其他设备上使用。你也可以稍后在设置中设置Sync。</string>
+    <string name="sync_pageAccess">此名称由应用提供，Silhouette尚未验证其发布者。请选择要共享的账户。</string>
+    <string name="sync_pageOpen">用Silhouette扫描</string>
+    <string name="sync_passkeyName">Silhouette服务器</string>
+    <string name="sync_recoveryPrintHelp">请妥善保密。要恢复你的服务器列表，请打开Sync并扫描此代码，或输入下方的文本。如果你设置了恢复密码，还需要输入该密码。</string>
+    <string name="sync_scanDevice">在你的另一台手机上，打开Silhouette中的设备，然后选择“添加个人设备”。用那台手机扫描此代码。</string>
+    <string name="sync_stopUsing">停止使用Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">代码不可用。请在连接同一Wi-Fi的手机上打开Silhouette来查找这台电视。</string>
+    <string name="sync_tvSetupHelp">用手机扫描此代码，或在同一Wi-Fi下打开Silhouette并选择这台电视。</string>
+    <string name="sync_updateRequired">请更新Silhouette以打开此版本的已保存列表。</string>
     <string name="cast_remote_error_connectionFailed">Cast连接失败。</string>
     <string name="cast_remote_error_notConnected">Cast未连接。</string>
 </resources>

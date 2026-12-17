@@ -43,7 +43,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Rodyti ekraną „Kas žiūri?“ kaskart, kai grįžtate į „Silhouette“.</string>
     <string name="settings_profileSelection_footer">Pasirinkite, kada „Silhouette“ klausia, kas žiūri. Tai taikoma tik šiam įrenginiui.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Atsarginė kalba, kuriai „Silhouette“ teikia pirmenybę pavadinimams, aprašymams ir iliustracijoms.</string>
-    <string name="settingsManifest_playback_audio_language_description">Pasirinkite, kuriai sakytinei kalbai „Silhouette“ turėtų teikti pirmenybę.</string>
+    <string name="settingsManifest_playback_audio_language_description">Pasirinkite, kurią sakytinę kalbą „Silhouette“ turėtų leisti pirmiausia. Pasirinkus „Originalo kalba“, naudojama kalba, kuria buvo sukurtas kiekvienas pavadinimas.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Ką „Silhouette“ daro, kai pasirinkta kokybė „Auto“, o atkūrimas vis buferizuojamas. Prieš sumažindama jūsų pasirinktą kokybę, „Silhouette“ visada paklausia.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Ką „Silhouette“ daro, kai prasideda įžanga: nieko nedaro, pasiūlo mygtuką „Praleisti įžangą“ arba ją praleidžia ir pasiūlo atšaukti.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Riboti, kiek pralaidumo atkūrimas gali naudoti. Jei ribos nėra, „Silhouette“ parenka spartą pagal pasirinktą raišką.</string>
@@ -66,6 +66,23 @@
     <string name="tvSignIn_signOut_localFailed">„Silhouette“ nepavyko išvalyti šiame įrenginyje išsaugotų prisijungimo duomenų. Pabandykite atsijungti dar kartą.</string>
     <string name="tvSignIn_signup_phoneCard">Jau turite paskyrą? Atidarykite „Silhouette“ telefone arba planšetėje tame pačiame Wi‑Fi tinkle, ir programa gali prijungti šį televizorių už jus.</string>
     <string name="settings_streaming_footer">%1$s Parinktis „Priverstinis HDR perdavimas“ leidžia atkurti HDR turinį, kai šis televizorius nepraneša apie jo palaikymą. Ji neperjungia HDMI išvesties į HDR režimą; „Android“ vis tiek gali konvertuoti vaizdą į SDR. Įjunkite ją tik tada, kai esate įsitikinę, kad jūsų televizorius palaiko šaltinio formatą. Nepalaikomi formatai gali sukelti juodą ekraną arba netikslias spalvas. Parinktis „Tikros juodos juostos“ neleidžia „Silhouette“ piešti juostų aplink vaizdą atkūrimo metu. Išbandykite ją, jei HDR arba Dolby Vision turinyje juostos atrodo pilkos, ir vėl išjunkite, jei jos tampa šviesesnės arba matoma plona linija.</string>
+    <string name="settings_homeSections_saveFailed">„Silhouette“ nepavyko išsaugoti pagrindinio ekrano eilučių.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">„Silhouette“ nepavyko patvirtinti serveryje, kad šis pavadinimas grąžintas į jūsų rekomendacijas, todėl pakeitimas nerodomas.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">„Silhouette“ nepavyko patvirtinti serveryje, kad šis pavadinimas pažymėtas kaip „Nedomina“, todėl jis nerodomas kaip pažymėtas.</string>
+    <string name="siloSync_welcomeTitle">Jus sveikina „Silhouette“</string>
+    <string name="sync_customPageHelp">„Android“ gali atidaryti pasirinktines nuorodas naršyklėje. Bendrinkite nuorodą su „Silhouette“ arba nuskaitykite ar įklijuokite ją per „Sync“. Jei šioje svetainėje prieigos raktai nepasiekiami, naudokite atkūrimo kodą arba kitą įrenginį. Abiejuose įrenginiuose naudokite tą patį susiejimo tarpinį serverį.</string>
+    <string name="sync_locked">Atrakinkite, kad galėtumėte toliau naudoti „Sync“</string>
+    <string name="sync_offerAfterWatch">Išsaugokite serverių sąrašą, kad galėtumėte jį naudoti kitame įrenginyje. „Sync“ taip pat galite nustatyti vėliau skiltyje „Nustatymai“.</string>
+    <string name="sync_pageAccess">Šį pavadinimą nurodė programa. „Silhouette“ nepatikrino jos leidėjo. Pasirinkite, kuriomis paskyromis bendrinti.</string>
+    <string name="sync_pageOpen">Nuskaityti su „Silhouette“</string>
+    <string name="sync_passkeyName">„Silhouette“ serveriai</string>
+    <string name="sync_recoveryPrintHelp">Laikykite tai privačiai. Norėdami atkurti serverių sąrašą, atidarykite „Sync“ ir nuskaitykite šį kodą arba įveskite toliau pateiktą tekstą. Jei nustatėte atkūrimo slaptažodį, jo taip pat reikės.</string>
+    <string name="sync_scanDevice">Kitame telefone atidarykite „Silhouette“ skiltį „Įrenginiai“ ir pasirinkite „Pridėti asmeninį įrenginį“. Nuskaitykite šį kodą tuo telefonu.</string>
+    <string name="sync_stopUsing">Nebenaudoti „Sync“</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Kodas nepasiekiamas. Atidarykite „Silhouette“ telefone, prijungtame prie to paties Wi-Fi tinklo, kad rastumėte šį televizorių.</string>
+    <string name="sync_tvSetupHelp">Nuskaitykite šį kodą telefonu arba atidarykite „Silhouette“ tame pačiame Wi-Fi tinkle ir pasirinkite šį televizorių.</string>
+    <string name="sync_updateRequired">Atnaujinkite „Silhouette“, kad atidarytumėte šią išsaugoto sąrašo versiją.</string>
     <string name="cast_remote_error_connectionFailed">Nepavyko užmegzti „Cast“ ryšio.</string>
     <string name="cast_remote_error_notConnected">„Cast“ ryšys neužmegztas.</string>
 </resources>

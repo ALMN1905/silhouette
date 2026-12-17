@@ -41,7 +41,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Prikaži „Tko gleda?“ svaki put kad se vratite u Silhouette.</string>
     <string name="settings_profileSelection_footer">Odaberite kada Silhouette pita tko gleda. Ovo vrijedi samo za ovaj uređaj.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Zamjenski jezik koji Silhouette preferira za naslove, opise i slike.</string>
-    <string name="settingsManifest_playback_audio_language_description">Odaberite koji govorni jezik Silhouette treba prvo preferirati.</string>
+    <string name="settingsManifest_playback_audio_language_description">Odaberite koji govorni jezik Silhouette prvo reproducira. Opcija Izvorni jezik bira jezik na kojem je svaki naslov snimljen.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Što Silhouette radi s kvalitetom Auto kada se reprodukcija stalno međusprema. Silhouette uvijek pita prije snižavanja kvalitete koju ste odabrali.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Što Silhouette radi kada uvod počne: ne radi ništa, nudi gumb Preskoči uvod ili ga preskače i nudi poništavanje.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Ograničava koliko propusnosti reprodukcija smije koristiti. Bez ograničenja Silhouette bira prema odabranoj rezoluciji.</string>
@@ -64,6 +64,22 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette nije mogao očistiti spremljenu prijavu na ovom uređaju. Pokušajte se ponovno odjaviti.</string>
     <string name="tvSignIn_signup_phoneCard">Već imate račun? Otvorite Silhouette na telefonu ili tabletu na istoj Wi‑Fi mreži i aplikacija može prijaviti ovaj TV umjesto vas.</string>
     <string name="settings_streaming_footer">%1$s Opcija Prisili HDR passthrough omogućuje HDR reprodukciju kada ovaj TV ne prijavljuje podršku. Ne prebacuje HDMI izlaz u HDR; Android i dalje može pretvoriti sliku u SDR. Uključite je samo ako ste potvrdili da vaš TV podržava format izvora. Nepodržani formati mogu uzrokovati crni zaslon ili pogrešne boje. Opcija Prave crne trake sprječava da Silhouette iscrtava trake oko slike tijekom reprodukcije. Isprobajte je ako trake u formatu HDR ili Dolby Vision izgledaju sivo, a ponovno je isključite ako postanu svjetlije ili se pojavi tanka linija.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette nije uspio spremiti retke Početne.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette nije mogao s poslužiteljem potvrditi vraćanje ovog naslova u vaše preporuke, pa nije prikazan kao promijenjen.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette nije mogao s poslužiteljem potvrditi označavanje ovog naslova s „Ne zanima me“, pa nije prikazan kao označen.</string>
+    <string name="siloSync_welcomeTitle">Dobro došli u Silhouette</string>
+    <string name="sync_customPageHelp">Android može otvoriti prilagođene poveznice u pregledniku. Podijelite poveznicu sa Silom ili je skenirajte ili zalijepite u usluzi Sync. Ako pristupni ključevi nisu dostupni za ovu web-lokaciju, upotrijebite kod za oporavak ili drugi uređaj. Na oba uređaja upotrebljavajte isti relej za uparivanje.</string>
+    <string name="sync_locked">Otključajte da biste nastavili s uslugom Sync</string>
+    <string name="sync_offerAfterWatch">Spremite popis poslužitelja kako biste ga mogli upotrebljavati na drugom uređaju. Sync možete postaviti i kasnije u Postavkama.</string>
+    <string name="sync_pageAccess">Ovaj je naziv navela aplikacija. Silhouette nije provjerio njezina izdavača. Odaberite koje račune želite dijeliti.</string>
+    <string name="sync_passkeyName">Silhouette poslužitelji</string>
+    <string name="sync_recoveryPrintHelp">Čuvajte ovo privatnim. Da biste vratili popis poslužitelja, otvorite Sync i skenirajte ovaj kod ili unesite tekst u nastavku. Ako ste postavili lozinku za oporavak, trebat će vam i ona.</string>
+    <string name="sync_scanDevice">Na drugom telefonu otvorite „Uređaji“ u aplikaciji Silhouette i odaberite „Dodaj osobni uređaj“. Skenirajte ovaj kod tim telefonom.</string>
+    <string name="sync_stopUsing">Prestani koristiti Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Kod nije dostupan. Otvorite Silhouette na telefonu na istoj Wi-Fi mreži da biste pronašli ovaj TV.</string>
+    <string name="sync_tvSetupHelp">Skenirajte ovaj kod telefonom ili otvorite Silhouette na istoj Wi-Fi mreži i odaberite ovaj TV.</string>
+    <string name="sync_updateRequired">Ažurirajte Silhouette da biste otvorili ovu verziju spremljenog popisa.</string>
     <string name="cast_remote_error_connectionFailed">Povezivanje putem Casta nije uspjelo.</string>
     <string name="cast_remote_error_notConnected">Cast nije povezan.</string>
 </resources>

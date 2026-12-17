@@ -41,7 +41,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Mostra la pantalla Qui està mirant cada vegada que tornis a Silhouette.</string>
     <string name="settings_profileSelection_footer">Tria quan et pregunta Silhouette qui està mirant. Només s’aplica a aquest dispositiu.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Idioma alternatiu que Silhouette prefereix per als títols, les descripcions i les imatges.</string>
-    <string name="settingsManifest_playback_audio_language_description">Tria quin idioma parlat ha de preferir Silhouette en primer lloc.</string>
+    <string name="settingsManifest_playback_audio_language_description">Tria quin idioma parlat reprodueix Silhouette en primer lloc. L’opció Idioma original tria l’idioma en què es va fer cada títol.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Què fa Silhouette amb la qualitat Auto quan la reproducció es continua aturant per carregar. Silhouette sempre pregunta abans de baixar una qualitat que has triat tu.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Què fa Silhouette quan comença una introducció: no fer res, oferir el botó Omet la introducció o ometre-la i oferir l’opció de desfer-ho.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Limita l’amplada de banda que pot fer servir la reproducció. Sense límit, Silhouette tria segons la resolució escollida.</string>
@@ -64,6 +64,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette no ha pogut esborrar l’inici de sessió desat en aquest dispositiu. Prova de tornar a tancar la sessió.</string>
     <string name="tvSignIn_signup_phoneCard">Ja tens un compte? Obre Silhouette en un telèfon o una tauleta a la mateixa Wi‑Fi i podrà iniciar la sessió en aquesta TV per tu.</string>
     <string name="settings_streaming_footer">%1$s Força el pas directe d’HDR permet la reproducció HDR quan aquesta TV no n’indica la compatibilitat. No força la sortida HDMI a HDR; Android encara pot convertir la imatge a SDR. Activa-ho només si has confirmat que la TV és compatible amb el format d’origen. Els formats no compatibles poden mostrar una pantalla negra o colors incorrectes. Barres negres reals fa que Silhouette no dibuixi les barres al voltant de la imatge durant la reproducció. Prova-ho si es veuen grises amb HDR o Dolby Vision, i torna-ho a desactivar si es tornen més clares o mostren una línia fina.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette no ha pogut desar les files d’Inici.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette no ha pogut confirmar amb el servidor que aquest títol torni a les teves recomanacions, així que no es mostra com a canviat.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette no ha pogut confirmar amb el servidor que aquest títol s’hagi marcat com a No m’interessa, així que no es mostra com a marcat.</string>
+    <string name="siloSync_welcomeTitle">Et donem la benvinguda a Silhouette</string>
+    <string name="sync_customPageHelp">És possible que Android obri els enllaços personalitzats al navegador. Comparteix l’enllaç amb Silhouette, o escaneja’l o enganxa’l a Sync. Si les claus d’accés no estan disponibles per a aquest lloc, utilitza un codi de recuperació o un altre dispositiu. Utilitza el mateix relé de vinculació als dos dispositius.</string>
+    <string name="sync_locked">Desbloqueja per continuar amb Sync</string>
+    <string name="sync_offerAfterWatch">Desa la llista de servidors per poder-la utilitzar en un altre dispositiu. També pots configurar Sync més tard a Configuració.</string>
+    <string name="sync_pageAccess">L’aplicació ha proporcionat aquest nom. Silhouette no n’ha verificat l’editor. Tria quins comptes vols compartir.</string>
+    <string name="sync_pageOpen">Escaneja amb Silhouette</string>
+    <string name="sync_passkeyName">Servidors de Silhouette</string>
+    <string name="sync_recoveryPrintHelp">Mantén-ho en privat. Per restaurar la llista de servidors, obre Sync i escaneja aquest codi o introdueix el text següent. Si has definit una contrasenya de recuperació, també la necessitaràs.</string>
+    <string name="sync_scanDevice">A l’altre telèfon, obre Dispositius a Silhouette i tria Afegeix un dispositiu personal. Escaneja aquest codi amb aquell telèfon.</string>
+    <string name="sync_stopUsing">Deixa d’utilitzar Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">El codi no està disponible. Obre Silhouette en un telèfon connectat a la mateixa Wi-Fi per trobar aquesta TV.</string>
+    <string name="sync_tvSetupHelp">Escaneja aquest codi amb el telèfon o obre Silhouette a la mateixa Wi-Fi i tria aquesta TV.</string>
+    <string name="sync_updateRequired">Actualitza Silhouette per obrir aquesta versió de la llista desada.</string>
     <string name="cast_remote_error_connectionFailed">Ha fallat la connexió de Cast.</string>
     <string name="cast_remote_error_notConnected">Cast no està connectat.</string>
 </resources>

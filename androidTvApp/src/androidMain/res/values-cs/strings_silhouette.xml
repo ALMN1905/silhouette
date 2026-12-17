@@ -41,7 +41,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Zobrazit obrazovku „Kdo se dívá“ při každém návratu do aplikace Silhouette.</string>
     <string name="settings_profileSelection_footer">Zvolte, kdy se Silhouette zeptá, kdo se dívá. Platí jen pro toto zařízení.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Záložní jazyk, kterému Silhouette dává přednost u názvů, popisů a obrázků.</string>
-    <string name="settingsManifest_playback_audio_language_description">Vyberte, kterému mluvenému jazyku má Silhouette dávat přednost.</string>
+    <string name="settingsManifest_playback_audio_language_description">Vyberte, kterému mluvenému jazyku má Silhouette dávat přednost. Možnost Původní jazyk zvolí jazyk, ve kterém byl daný titul natočen.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Co Silhouette udělá v režimu Auto, když se přehrávání opakovaně načítá. Před snížením ručně zvolené kvality se Silhouette vždy zeptá.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Co Silhouette udělá, když začne úvod: nechá ho běžet, nabídne tlačítko Přeskočit úvod, nebo ho přeskočí a nabídne vrácení.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Omezí, kolik šířky pásma smí přehrávání využít. Bez omezení vybere Silhouette hodnotu podle zvoleného rozlišení.</string>
@@ -62,6 +62,22 @@
     <string name="tvSignIn_server_phoneCard">Otevřete Silhouette na telefonu nebo tabletu ve stejné síti Wi‑Fi a klepněte na Nastavit. Dokončí to za vás.</string>
     <string name="tvSignIn_signup_phoneCard">Už máte účet? Otevřete Silhouette na telefonu nebo tabletu ve stejné síti Wi‑Fi a přihlásí tuto televizi za vás.</string>
     <string name="settings_streaming_footer">%1$s Možnost Vynutit průchod HDR umožňuje přehrávání HDR, i když tato televize jeho podporu nehlásí. Výstup HDMI tím do HDR nepřepne; Android může obraz přesto převést na SDR. Zapínejte ji, jen když máte ověřeno, že vaše televize zdrojový formát podporuje. Nepodporované formáty mohou způsobit černou obrazovku nebo nesprávné barvy. Možnost Skutečně černé pruhy zabrání Silhouette kreslit během přehrávání pruhy kolem obrazu. Vyzkoušejte ji, pokud pruhy v HDR nebo Dolby Vision vypadají šedě, a znovu ji vypněte, pokud zesvětlí nebo se na nich objeví tenká čára.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette nemohlo u serveru ověřit vrácení tohoto titulu do vašich doporučení, proto se změna nezobrazuje.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette nemohlo u serveru ověřit označení tohoto titulu jako „Nezajímá mě“, proto se titul nezobrazuje jako označený.</string>
+    <string name="siloSync_welcomeTitle">Vítejte v aplikaci Silhouette</string>
+    <string name="sync_customPageHelp">Android může vlastní odkazy otevírat v prohlížeči. Sdílejte odkaz s aplikací Silhouette, nebo ho naskenujte či vložte v Sync. Pokud pro tento web nejsou přístupové klíče k dispozici, použijte kód pro obnovení nebo jiné zařízení. Na obou zařízeních používejte stejné relé pro párování.</string>
+    <string name="sync_locked">Odemkněte a pokračujte ve službě Sync</string>
+    <string name="sync_offerAfterWatch">Uložte si seznam serverů, abyste ho mohli používat na jiném zařízení. Sync můžete nastavit i později v Nastavení.</string>
+    <string name="sync_pageAccess">Tento název uvedla aplikace. Silhouette jejího vydavatele neověřilo. Vyberte, které účty sdílet.</string>
+    <string name="sync_pageOpen">Naskenovat pomocí Silhouette</string>
+    <string name="sync_passkeyName">Servery Silhouette</string>
+    <string name="sync_recoveryPrintHelp">Uchovejte tento dokument v soukromí. Chcete-li obnovit seznam serverů, otevřete Sync a naskenujte tento kód nebo zadejte text níže. Pokud jste nastavili heslo pro obnovení, budete ho potřebovat také.</string>
+    <string name="sync_scanDevice">Na druhém telefonu otevřete v aplikaci Silhouette sekci Zařízení a vyberte Přidat osobní zařízení. Tímto telefonem naskenujte tento kód.</string>
+    <string name="sync_stopUsing">Přestat používat Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Kód není k dispozici. Otevřete Silhouette na telefonu ve stejné síti Wi-Fi a vyhledejte tuto televizi.</string>
+    <string name="sync_tvSetupHelp">Naskenujte tento kód telefonem, nebo otevřete Silhouette ve stejné síti Wi-Fi a vyberte tuto televizi.</string>
+    <string name="sync_updateRequired">Chcete-li otevřít tuto verzi uloženého seznamu, aktualizujte Silhouette.</string>
     <string name="cast_remote_error_connectionFailed">Připojení Cast selhalo.</string>
     <string name="cast_remote_error_notConnected">Cast není připojen.</string>
 </resources>

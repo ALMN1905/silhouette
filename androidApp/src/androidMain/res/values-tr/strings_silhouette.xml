@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Silhouette’e her döndüğünüzde “Kim izliyor?” ekranı gösterilir.</string>
     <string name="settings_profileSelection_footer">Silhouette’ün kimin izlediğini ne zaman soracağını seçin. Bu yalnızca bu cihaz için geçerlidir.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Silhouette’ün başlıklar, açıklamalar ve görseller için tercih ettiği yedek dil.</string>
-    <string name="settingsManifest_playback_audio_language_description">Silhouette’ün öncelikle tercih edeceği konuşma dilini seçin.</string>
+    <string name="settingsManifest_playback_audio_language_description">Silhouette’ün öncelikle oynatacağı konuşma dilini seçin. “Orijinal dil” seçeneği, her içeriğin yapıldığı dili seçer.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Oynatma “Otomatik” kalitede sürekli arabelleğe alındığında Silhouette’ün ne yapacağı. Silhouette, sizin seçtiğiniz bir kaliteyi düşürmeden önce her zaman sorar.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Bir giriş başladığında Silhouette’ün ne yapacağı: dokunmamak, Girişi Atla düğmesi sunmak veya girişi atlayıp geri alma seçeneği sunmak.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Oynatmanın kullanabileceği bant genişliğini sınırlar. Sınır yoksa Silhouette, seçilen çözünürlüğe göre belirler.</string>
@@ -62,6 +62,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette, bu cihazdaki kayıtlı oturum bilgilerini temizleyemedi. Oturumu kapatmayı tekrar deneyin.</string>
     <string name="tvSignIn_signup_phoneCard">Zaten hesabınız var mı? Aynı Wi‑Fi ağındaki bir telefon veya tablette Silhouette’ü açın, bu TV’de sizin yerinize oturum açabilir.</string>
     <string name="settings_streaming_footer">%1$s “HDR geçişini zorla”, bu TV destek bildirmediğinde HDR oynatmaya izin verir. HDMI çıkışını HDR’ye zorlamaz; Android görüntüyü yine de SDR’ye dönüştürebilir. Yalnızca TV’nizin kaynak biçimini desteklediğini doğruladıysanız etkinleştirin. Desteklenmeyen biçimler siyah ekrana veya yanlış renklere yol açabilir. “Gerçek siyah bantlar”, Silhouette’ün oynatma sırasında görüntünün etrafındaki bantları çizmesini engeller. Bantlar HDR veya Dolby Vision’da gri görünüyorsa deneyin; açıklaşırlarsa veya ince bir çizgi görünürse yeniden kapatın.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette, Ana sayfa satırlarını kaydedemedi.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette, bu içeriğin önerilerinize geri eklenmesini sunucuyla doğrulayamadı. Bu nedenle değişmiş olarak gösterilmiyor.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette, bu içeriğin “İlgilenmiyorum” olarak işaretlenmesini sunucuyla doğrulayamadı. Bu nedenle işaretlenmiş olarak gösterilmiyor.</string>
+    <string name="siloSync_welcomeTitle">Silhouette’e hoş geldiniz</string>
+    <string name="sync_customPageHelp">Android özel bağlantıları tarayıcınızda açabilir. Bağlantıyı Silhouette ile paylaşın veya Sync’te tarayın ya da yapıştırın. Bu site için geçiş anahtarları kullanılamıyorsa bir kurtarma kodu veya başka bir cihaz kullanın. İki cihazda da aynı eşleme aktarıcısını kullanın.</string>
+    <string name="sync_locked">Sync ile devam etmek için kilidi açın</string>
+    <string name="sync_offerAfterWatch">Sunucu listenizi başka bir cihazda kullanabilmek için kaydedin. Sync’i daha sonra Ayarlar’dan da kurabilirsiniz.</string>
+    <string name="sync_pageAccess">Bu adı uygulama sağladı. Silhouette, yayıncısını doğrulamadı. Hangi hesapların paylaşılacağını seçin.</string>
+    <string name="sync_pageOpen">Silhouette ile tara</string>
+    <string name="sync_passkeyName">Silhouette sunucuları</string>
+    <string name="sync_recoveryPrintHelp">Bunu gizli tutun. Sunucu listenizi geri yüklemek için Sync’i açın ve bu kodu tarayın veya aşağıdaki metni girin. Bir kurtarma parolası belirlediyseniz o parolaya da ihtiyacınız olacak.</string>
+    <string name="sync_scanDevice">Diğer telefonunuzda Silhouette’te “Cihazlar” kısmını açın ve “Kişisel cihaz ekle” seçeneğini seçin. Bu kodu o telefonla tarayın.</string>
+    <string name="sync_stopUsing">Sync’i kullanmayı bırak</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Kod kullanılamıyor. Bu TV’yi bulmak için aynı Wi-Fi ağındaki bir telefonda Silhouette’ü açın.</string>
+    <string name="sync_tvSetupHelp">Bu kodu telefonunuzla tarayın veya aynı Wi-Fi ağında Silhouette’ü açıp bu TV’yi seçin.</string>
+    <string name="sync_updateRequired">Kayıtlı listenin bu sürümünü açmak için Silhouette’ü güncelleyin.</string>
     <string name="cast_remote_error_connectionFailed">Cast bağlantısı başarısız oldu.</string>
     <string name="cast_remote_error_notConnected">Cast bağlı değil.</string>
 </resources>

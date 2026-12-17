@@ -37,7 +37,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">แสดงหน้า “ใครกำลังดู” ทุกครั้งที่คุณกลับมาที่ Silhouette</string>
     <string name="settings_profileSelection_footer">เลือกว่าจะให้ Silhouette ถามว่าใครกำลังดูเมื่อใด การตั้งค่านี้มีผลในอุปกรณ์นี้เท่านั้น</string>
     <string name="settingsManifest_catalog_metadata_language_description">ภาษาสำรองที่ Silhouette เลือกใช้ก่อนสำหรับชื่อเรื่อง คำอธิบาย และภาพประกอบ</string>
-    <string name="settingsManifest_playback_audio_language_description">เลือกภาษาพูดที่ Silhouette ควรเลือกใช้ก่อน</string>
+    <string name="settingsManifest_playback_audio_language_description">เลือกภาษาพูดที่ Silhouette จะเล่นก่อน ตัวเลือก “ภาษาต้นฉบับ” จะใช้ภาษาที่แต่ละเรื่องสร้างขึ้น</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">สิ่งที่ Silhouette ทำเมื่อใช้คุณภาพ “อัตโนมัติ” และการเล่นบัฟเฟอร์อยู่เรื่อย ๆ Silhouette จะถามก่อนลดคุณภาพที่คุณเลือกไว้เสมอ</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">สิ่งที่ Silhouette ทำเมื่ออินโทรเริ่ม: ปล่อยไว้ตามเดิม แสดงปุ่ม “ข้ามอินโทร” หรือข้ามให้และให้เลิกทำได้</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">จำกัดแบนด์วิดท์ที่การเล่นใช้ได้ หากไม่จำกัด Silhouette จะเลือกให้ตามความละเอียดที่เลือกไว้</string>
@@ -60,6 +60,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette ล้างข้อมูลการลงชื่อเข้าใช้ที่บันทึกไว้ในอุปกรณ์นี้ไม่ได้ โปรดลองออกจากระบบอีกครั้ง</string>
     <string name="tvSignIn_signup_phoneCard">มีบัญชีอยู่แล้วใช่ไหม เปิด Silhouette ในโทรศัพท์หรือแท็บเล็ตบน Wi‑Fi เดียวกัน แล้วแอปจะลงชื่อเข้าใช้ทีวีเครื่องนี้ให้คุณ</string>
     <string name="settings_streaming_footer">%1$s “บังคับส่งผ่าน HDR” ช่วยให้เล่น HDR ได้เมื่อทีวีเครื่องนี้ไม่ได้แจ้งว่ารองรับ ตัวเลือกนี้ไม่ได้บังคับให้เอาต์พุต HDMI เป็น HDR และ Android อาจยังแปลงภาพเป็น SDR เปิดใช้เฉพาะเมื่อคุณยืนยันแล้วว่าทีวีรองรับรูปแบบของแหล่งที่มา รูปแบบที่ไม่รองรับอาจทำให้หน้าจอดำหรือสีผิดเพี้ยน “แถบดำแท้” จะหยุดไม่ให้ Silhouette วาดแถบรอบภาพระหว่างการเล่น ลองใช้หากแถบดูเป็นสีเทาใน HDR หรือ Dolby Vision และปิดอีกครั้งหากแถบสว่างขึ้นหรือมีเส้นบาง ๆ ปรากฏ</string>
+    <string name="settings_homeSections_saveFailed">Silhouette บันทึกแถวในหน้าแรกไม่ได้</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette ยืนยันกับเซิร์ฟเวอร์ไม่ได้ว่านำเรื่องนี้กลับไปไว้ในคำแนะนำแล้ว จึงไม่แสดงว่ามีการเปลี่ยนแปลง</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette ยืนยันกับเซิร์ฟเวอร์ไม่ได้ว่าทำเครื่องหมายเรื่องนี้ว่า “ไม่สนใจ” แล้ว จึงไม่แสดงว่าทำเครื่องหมายแล้ว</string>
+    <string name="siloSync_welcomeTitle">ยินดีต้อนรับสู่ Silhouette</string>
+    <string name="sync_customPageHelp">Android อาจเปิดลิงก์ที่กำหนดเองในเบราว์เซอร์ แชร์ลิงก์ไปยัง Silhouette หรือสแกนหรือวางลิงก์ใน Sync หากใช้พาสคีย์กับเว็บไซต์นี้ไม่ได้ ให้ใช้รหัสกู้คืนหรืออุปกรณ์อื่น ใช้รีเลย์การจับคู่เดียวกันในอุปกรณ์ทั้งสองเครื่อง</string>
+    <string name="sync_locked">ปลดล็อกเพื่อใช้ Sync ต่อ</string>
+    <string name="sync_offerAfterWatch">บันทึกรายการเซิร์ฟเวอร์เพื่อใช้ในอุปกรณ์อื่น คุณยังตั้งค่า Sync ภายหลังได้ในการตั้งค่า</string>
+    <string name="sync_pageAccess">แอปเป็นผู้ระบุชื่อนี้ Silhouette ยังไม่ได้ยืนยันผู้เผยแพร่ของแอป เลือกบัญชีที่จะแชร์</string>
+    <string name="sync_pageOpen">สแกนด้วย Silhouette</string>
+    <string name="sync_passkeyName">เซิร์ฟเวอร์ Silhouette</string>
+    <string name="sync_recoveryPrintHelp">เก็บข้อมูลนี้เป็นความลับ หากต้องการกู้คืนรายการเซิร์ฟเวอร์ ให้เปิด Sync แล้วสแกนโค้ดนี้หรือป้อนข้อความด้านล่าง หากคุณตั้งรหัสผ่านสำหรับกู้คืนไว้ จะต้องใช้รหัสผ่านนั้นด้วย</string>
+    <string name="sync_scanDevice">ในโทรศัพท์อีกเครื่อง เปิด “อุปกรณ์” ใน Silhouette แล้วเลือก “เพิ่มอุปกรณ์ส่วนตัว” จากนั้นสแกนรหัสนี้ด้วยโทรศัพท์เครื่องนั้น</string>
+    <string name="sync_stopUsing">หยุดใช้ Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">รหัสไม่พร้อมใช้งาน โปรดเปิด Silhouette ในโทรศัพท์ที่ใช้ Wi-Fi เดียวกันเพื่อค้นหาทีวีนี้</string>
+    <string name="sync_tvSetupHelp">สแกนรหัสนี้ด้วยโทรศัพท์ หรือเปิด Silhouette บน Wi-Fi เดียวกันแล้วเลือกทีวีนี้</string>
+    <string name="sync_updateRequired">อัปเดต Silhouette เพื่อเปิดรายการที่บันทึกไว้เวอร์ชันนี้</string>
     <string name="cast_remote_error_connectionFailed">การเชื่อมต่อ Cast ล้มเหลว</string>
     <string name="cast_remote_error_notConnected">Cast ไม่ได้เชื่อมต่ออยู่</string>
 </resources>

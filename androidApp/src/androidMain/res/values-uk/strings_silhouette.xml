@@ -43,7 +43,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Показувати «Хто дивиться» щоразу, коли ви повертаєтеся в Silhouette.</string>
     <string name="settings_profileSelection_footer">Виберіть, коли Silhouette запитуватиме, хто дивиться. Це стосується лише цього пристрою.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Резервна мова, якій Silhouette надає перевагу для назв, описів і обкладинок.</string>
-    <string name="settingsManifest_playback_audio_language_description">Виберіть, якій мові озвучення Silhouette має надавати перевагу.</string>
+    <string name="settingsManifest_playback_audio_language_description">Виберіть, якій мові озвучення Silhouette має надавати перевагу. «Мова оригіналу» вибирає мову, якою створено кожен фільм чи серіал.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Що робить Silhouette в режимі «Авто», якщо відтворення постійно буферизується. Silhouette завжди питає, перш ніж знизити вибрану вами якість.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Що робить Silhouette, коли починається заставка: нічого не робить, пропонує кнопку «Пропустити заставку» або пропускає її з можливістю скасувати.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Обмежити пропускну здатність, яку може використовувати відтворення. Без обмеження Silhouette вибирає бітрейт відповідно до вибраної роздільної здатності.</string>
@@ -66,6 +66,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette не вдалося очистити збережені дані входу на цьому пристрої. Спробуйте вийти ще раз.</string>
     <string name="tvSignIn_signup_phoneCard">Уже маєте обліковий запис? Відкрийте Silhouette на телефоні чи планшеті в тій самій мережі Wi‑Fi, і застосунок зможе виконати вхід на цьому телевізорі за вас.</string>
     <string name="settings_streaming_footer">%1$s «Примусова передача HDR» дозволяє відтворювати HDR, навіть коли цей телевізор не повідомляє про підтримку. Вона не перемикає вихід HDMI у режим HDR примусово; Android однаково може перетворити зображення на SDR. Вмикайте її, лише якщо ви переконалися, що ваш телевізор підтримує формат джерела. Непідтримувані формати можуть спричинити чорний екран або неправильні кольори. «Справжні чорні смуги» не дають Silhouette малювати смуги навколо зображення під час відтворення. Спробуйте цей параметр, якщо в HDR або Dolby Vision смуги виглядають сірими, і вимкніть його знову, якщо вони стануть світлішими або з’явиться тонка лінія.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette не вдалося зберегти ряди Головної.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette не вдалося підтвердити із сервером повернення цієї назви до ваших рекомендацій, тому зміну не показано.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette не вдалося підтвердити із сервером позначку «Не цікавить» для цієї назви, тому її не показано як позначену.</string>
+    <string name="siloSync_welcomeTitle">Вітаємо в Silhouette</string>
+    <string name="sync_customPageHelp">Android може відкривати власні посилання в браузері. Поділіться посиланням із Silhouette або відскануйте чи вставте його в Sync. Якщо ключі доступу недоступні для цього сайту, скористайтеся кодом відновлення або іншим пристроєм. Використовуйте той самий ретранслятор під’єднання на обох пристроях.</string>
+    <string name="sync_locked">Розблокуйте, щоб продовжити роботу з Sync</string>
+    <string name="sync_offerAfterWatch">Збережіть список серверів, щоб використовувати його на іншому пристрої. Налаштувати Sync можна й пізніше в Налаштуваннях.</string>
+    <string name="sync_pageAccess">Цю назву надав застосунок. Його видавця в Silhouette не перевірено. Виберіть, якими обліковими записами поділитися.</string>
+    <string name="sync_pageOpen">Сканувати в Silhouette</string>
+    <string name="sync_passkeyName">Сервери Silhouette</string>
+    <string name="sync_recoveryPrintHelp">Не показуйте це нікому. Щоб відновити список серверів, відкрийте Sync і відскануйте цей код або введіть текст нижче. Якщо ви задали пароль відновлення, він також знадобиться.</string>
+    <string name="sync_scanDevice">На іншому телефоні відкрийте «Пристрої» в Silhouette і виберіть «Додати особистий пристрій». Відскануйте цей код тим телефоном.</string>
+    <string name="sync_stopUsing">Припинити використання Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Код недоступний. Щоб знайти цей телевізор, відкрийте Silhouette на телефоні в тій самій мережі Wi-Fi.</string>
+    <string name="sync_tvSetupHelp">Відскануйте цей код телефоном або відкрийте Silhouette в тій самій мережі Wi-Fi і виберіть цей телевізор.</string>
+    <string name="sync_updateRequired">Оновіть Silhouette, щоб відкрити цю версію збереженого списку.</string>
     <string name="cast_remote_error_connectionFailed">Не вдалося встановити з’єднання Cast.</string>
     <string name="cast_remote_error_notConnected">Cast не під’єднано.</string>
 </resources>

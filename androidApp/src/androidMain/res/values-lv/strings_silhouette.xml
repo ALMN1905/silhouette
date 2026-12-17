@@ -41,7 +41,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Rādīt ekrānu „Kas skatās?” ikreiz, kad atgriežaties Silhouette lietotnē.</string>
     <string name="settings_profileSelection_footer">Izvēlieties, kad Silhouette jautās, kas skatās. Tas attiecas tikai uz šo ierīci.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Rezerves valoda, kurai Silhouette dod priekšroku nosaukumiem, aprakstiem un attēliem.</string>
-    <string name="settingsManifest_playback_audio_language_description">Izvēlieties, kurai runātajai valodai Silhouette jādod priekšroka vispirms.</string>
+    <string name="settingsManifest_playback_audio_language_description">Izvēlieties, kuru runāto valodu Silhouette atskaņo vispirms. Opcija „Oriģinālvaloda” izvēlas valodu, kurā katrs nosaukums ir veidots.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Ko Silhouette dara ar kvalitāti „Auto”, ja atskaņošana atkārtoti buferizējas. Pirms jūsu izvēlētās kvalitātes pazemināšanas Silhouette vienmēr jautā.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Ko Silhouette dara, kad sākas ievads: neko nedara, piedāvā pogu „Izlaist ievadu” vai izlaiž to un piedāvā atsaukšanu.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Ierobežo, cik daudz joslas platuma atskaņošana drīkst izmantot. Ja ierobežojuma nav, Silhouette izvēlas atbilstoši izvēlētajai izšķirtspējai.</string>
@@ -64,6 +64,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette neizdevās notīrīt saglabāto pierakstīšanos šajā ierīcē. Mēģiniet izrakstīties vēlreiz.</string>
     <string name="tvSignIn_signup_phoneCard">Jums jau ir konts? Atveriet Silhouette tālrunī vai planšetdatorā tajā pašā Wi‑Fi tīklā, un lietotne var pierakstīt šo televizoru jūsu vietā.</string>
     <string name="settings_streaming_footer">%1$s Opcija „Piespiedu HDR caurlaide” ļauj atskaņot HDR saturu, ja šis televizors neziņo par tā atbalstu. Tā nepārslēdz HDMI izvadi HDR režīmā; Android joprojām var konvertēt attēlu uz SDR. Ieslēdziet to tikai tad, ja esat pārliecinājušies, ka jūsu televizors atbalsta avota formātu. Neatbalstīti formāti var radīt melnu ekrānu vai nepareizas krāsas. Opcija „Patiesas melnās joslas” neļauj Silhouette atskaņošanas laikā zīmēt joslas ap attēlu. Izmēģiniet to, ja HDR vai Dolby Vision režīmā joslas izskatās pelēkas, un izslēdziet to atkal, ja tās kļūst gaišākas vai tajās redzama plāna līnija.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette neizdevās saglabāt sadaļas „Sākums” rindas.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette neizdevās serverī apstiprināt šī vienuma atgriešanu jūsu ieteikumos, tāpēc izmaiņas netiek rādītas.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette neizdevās serverī apstiprināt šī vienuma atzīmēšanu ar „Neinteresē”, tāpēc tas netiek rādīts kā atzīmēts.</string>
+    <string name="siloSync_welcomeTitle">Laipni lūdzam Silhouette lietotnē</string>
+    <string name="sync_customPageHelp">Android var atvērt pielāgotas saites jūsu pārlūkprogrammā. Kopīgojiet saiti ar Silhouette vai skenējiet vai ielīmējiet to Sync sadaļā. Ja šai vietnei nav pieejamas piekļuves atslēgas, izmantojiet atkopšanas kodu vai citu ierīci. Abās ierīcēs izmantojiet vienu un to pašu savienošanas pārī retranslatoru.</string>
+    <string name="sync_locked">Atbloķējiet, lai turpinātu darbu ar Sync</string>
+    <string name="sync_offerAfterWatch">Saglabājiet savu serveru sarakstu, lai to varētu izmantot citā ierīcē. Sync varat iestatīt arī vēlāk sadaļā „Iestatījumi”.</string>
+    <string name="sync_pageAccess">Šo nosaukumu norādīja lietotne. Silhouette nav pārbaudījis tās izdevēju. Izvēlieties, kurus kontus kopīgot.</string>
+    <string name="sync_pageOpen">Skenēt ar Silhouette</string>
+    <string name="sync_passkeyName">Silhouette serveri</string>
+    <string name="sync_recoveryPrintHelp">Glabājiet šo privāti. Lai atjaunotu serveru sarakstu, atveriet Sync un skenējiet šo kodu vai ievadiet tālāk norādīto tekstu. Ja iestatījāt atkopšanas paroli, būs nepieciešama arī tā.</string>
+    <string name="sync_scanDevice">Otrā tālrunī Silhouette lietotnē atveriet sadaļu „Ierīces” un izvēlieties „Pievienot personisku ierīci”. Skenējiet šo kodu ar to tālruni.</string>
+    <string name="sync_stopUsing">Pārtraukt izmantot Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Kods nav pieejams. Lai atrastu šo televizoru, atveriet Silhouette lietotni tālrunī, kas savienots ar to pašu Wi-Fi tīklu.</string>
+    <string name="sync_tvSetupHelp">Skenējiet šo kodu ar tālruni vai atveriet Silhouette lietotni tajā pašā Wi-Fi tīklā un izvēlieties šo televizoru.</string>
+    <string name="sync_updateRequired">Atjauniniet Silhouette, lai atvērtu šo saglabātā saraksta versiju.</string>
     <string name="cast_remote_error_connectionFailed">Neizdevās izveidot Cast savienojumu.</string>
     <string name="cast_remote_error_notConnected">Cast savienojums nav izveidots.</string>
 </resources>

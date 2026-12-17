@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Εμφάνιση της οθόνης «Ποιος παρακολουθεί;» κάθε φορά που επιστρέφετε στο Silhouette.</string>
     <string name="settings_profileSelection_footer">Επιλέξτε πότε θα ρωτά το Silhouette ποιος παρακολουθεί. Αυτό ισχύει μόνο για αυτή τη συσκευή.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Εναλλακτική γλώσσα που προτιμά το Silhouette για τίτλους, περιγραφές και εικόνες.</string>
-    <string name="settingsManifest_playback_audio_language_description">Επιλέξτε ποια γλώσσα ομιλίας θα προτιμά πρώτα το Silhouette.</string>
+    <string name="settingsManifest_playback_audio_language_description">Επιλέξτε ποια γλώσσα ομιλίας θα αναπαράγει πρώτα το Silhouette. Η επιλογή «Πρωτότυπη γλώσσα» επιλέγει τη γλώσσα στην οποία γυρίστηκε κάθε τίτλος.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Τι κάνει το Silhouette με την ποιότητα «Αυτόματα» όταν η αναπαραγωγή σταματά συνεχώς για προσωρινή αποθήκευση. Το Silhouette ρωτά πάντα πριν μειώσει μια ποιότητα που επιλέξατε.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Τι κάνει το Silhouette όταν ξεκινά μια εισαγωγή: την αφήνει, εμφανίζει το κουμπί «Παράλειψη εισαγωγής» ή την παραλείπει και προσφέρει αναίρεση.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Όριο στο εύρος ζώνης που μπορεί να χρησιμοποιεί η αναπαραγωγή. Χωρίς όριο, το Silhouette επιλέγει με βάση την επιλεγμένη ανάλυση.</string>
@@ -62,6 +62,23 @@
     <string name="tvSignIn_signOut_localFailed">Το Silhouette δεν μπόρεσε να εκκαθαρίσει την αποθηκευμένη σύνδεση σε αυτή τη συσκευή. Δοκιμάστε να αποσυνδεθείτε ξανά.</string>
     <string name="tvSignIn_signup_phoneCard">Έχετε ήδη λογαριασμό; Ανοίξτε το Silhouette σε ένα τηλέφωνο ή tablet στο ίδιο Wi‑Fi και μπορεί να συνδέσει αυτή την τηλεόραση για εσάς.</string>
     <string name="settings_streaming_footer">%1$s Η επιλογή «Αναγκαστική διέλευση HDR» επιτρέπει την αναπαραγωγή HDR όταν αυτή η τηλεόραση δεν αναφέρει υποστήριξη. Δεν αναγκάζει την έξοδο HDMI σε HDR. Το Android μπορεί και πάλι να μετατρέψει την εικόνα σε SDR. Ενεργοποιήστε την μόνο αν έχετε επιβεβαιώσει ότι η τηλεόρασή σας υποστηρίζει τη μορφή της πηγής. Οι μη υποστηριζόμενες μορφές μπορεί να προκαλέσουν μαύρη οθόνη ή λανθασμένα χρώματα. Η επιλογή «Πραγματικές μαύρες μπάρες» εμποδίζει το Silhouette να σχεδιάζει τις μπάρες γύρω από την εικόνα κατά την αναπαραγωγή. Δοκιμάστε την αν οι μπάρες φαίνονται γκρι σε HDR ή Dolby Vision και απενεργοποιήστε την ξανά αν γίνουν πιο ανοιχτόχρωμες ή εμφανίσουν μια λεπτή γραμμή.</string>
+    <string name="settings_homeSections_saveFailed">Το Silhouette δεν μπόρεσε να αποθηκεύσει τις γραμμές της Αρχικής.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Το Silhouette δεν μπόρεσε να επιβεβαιώσει με τον διακομιστή την επαναφορά αυτού του τίτλου στις προτάσεις σας, οπότε η αλλαγή δεν εμφανίζεται.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Το Silhouette δεν μπόρεσε να επιβεβαιώσει με τον διακομιστή τη σήμανση αυτού του τίτλου ως «Δεν με ενδιαφέρει», οπότε δεν εμφανίζεται σημειωμένος.</string>
+    <string name="siloSync_welcomeTitle">Καλώς ήρθατε στο Silhouette</string>
+    <string name="sync_customPageHelp">Το Android ενδέχεται να ανοίγει τους προσαρμοσμένους συνδέσμους στο πρόγραμμα περιήγησης. Κοινοποιήστε τον σύνδεσμο στο Silhouette ή σαρώστε ή επικολλήστε τον στο Sync. Αν τα κλειδιά πρόσβασης δεν είναι διαθέσιμα για αυτόν τον ιστότοπο, χρησιμοποιήστε έναν κωδικό ανάκτησης ή άλλη συσκευή. Χρησιμοποιήστε τον ίδιο αναμεταδότη σύζευξης και στις δύο συσκευές.</string>
+    <string name="sync_locked">Ξεκλειδώστε για να συνεχίσετε με το Sync</string>
+    <string name="sync_offerAfterWatch">Αποθηκεύστε τη λίστα διακομιστών σας για να τη χρησιμοποιείτε σε άλλη συσκευή. Μπορείτε επίσης να ρυθμίσετε το Sync αργότερα από τις Ρυθμίσεις.</string>
+    <string name="sync_pageAccess">Η εφαρμογή έδωσε αυτό το όνομα. Το Silhouette δεν έχει επαληθεύσει τον εκδότη της. Επιλέξτε ποιους λογαριασμούς θα κοινοποιήσετε.</string>
+    <string name="sync_pageOpen">Σάρωση με το Silhouette</string>
+    <string name="sync_passkeyName">Διακομιστές Silhouette</string>
+    <string name="sync_recoveryPrintHelp">Κρατήστε το ιδιωτικό. Για να επαναφέρετε τη λίστα διακομιστών σας, ανοίξτε το Sync και σαρώστε αυτόν τον κωδικό ή εισαγάγετε το παρακάτω κείμενο. Αν ορίσατε κωδικό πρόσβασης ανάκτησης, θα τον χρειαστείτε επίσης.</string>
+    <string name="sync_scanDevice">Στο άλλο σας τηλέφωνο, ανοίξτε την ενότητα «Συσκευές» στο Silhouette και επιλέξτε «Προσθήκη προσωπικής συσκευής». Σαρώστε αυτόν τον κωδικό με εκείνο το τηλέφωνο.</string>
+    <string name="sync_stopUsing">Διακοπή χρήσης του Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Ο κωδικός δεν είναι διαθέσιμος. Ανοίξτε το Silhouette σε ένα τηλέφωνο στο ίδιο δίκτυο Wi-Fi για να βρείτε αυτή την τηλεόραση.</string>
+    <string name="sync_tvSetupHelp">Σαρώστε αυτόν τον κωδικό με το τηλέφωνό σας ή ανοίξτε το Silhouette στο ίδιο δίκτυο Wi-Fi και επιλέξτε αυτή την τηλεόραση.</string>
+    <string name="sync_updateRequired">Ενημερώστε το Silhouette για να ανοίξετε αυτήν την έκδοση της αποθηκευμένης λίστας.</string>
     <string name="cast_remote_error_connectionFailed">Η σύνδεση Cast απέτυχε.</string>
     <string name="cast_remote_error_notConnected">Το Cast δεν είναι συνδεδεμένο.</string>
 </resources>

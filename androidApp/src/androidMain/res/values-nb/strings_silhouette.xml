@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Vis «Hvem ser på» hver gang du går tilbake til Silhouette.</string>
     <string name="settings_profileSelection_footer">Velg når Silhouette spør hvem som ser på. Dette gjelder bare denne enheten.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Reservespråket Silhouette foretrekker for titler, beskrivelser og bilder.</string>
-    <string name="settingsManifest_playback_audio_language_description">Velg hvilket talespråk Silhouette skal foretrekke først.</string>
+    <string name="settingsManifest_playback_audio_language_description">Velg hvilket talespråk Silhouette spiller av først. Med Originalspråk velges språket hver tittel ble laget på.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Hva Silhouette gjør med kvaliteten Auto når avspillingen stadig bufrer. Silhouette spør alltid før den senker en kvalitet du har valgt.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Hva Silhouette gjør når en intro starter: lar den være, viser knappen «Hopp over intro» eller hopper over den og tilbyr å angre.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Begrens hvor mye båndbredde avspillingen kan bruke. Uten begrensning velger Silhouette ut fra den valgte oppløsningen.</string>
@@ -62,6 +62,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette kunne ikke fjerne den lagrede påloggingen på denne enheten. Prøv å logge ut igjen.</string>
     <string name="tvSignIn_signup_phoneCard">Har du allerede en konto? Åpne Silhouette på en telefon eller et nettbrett på samme Wi‑Fi, så kan appen logge på denne TV-en for deg.</string>
     <string name="settings_streaming_footer">%1$s Tving HDR-gjennomgang tillater HDR-avspilling når denne TV-en ikke rapporterer støtte. Det tvinger ikke HDMI-utgangen over i HDR; Android kan fortsatt konvertere bildet til SDR. Slå det bare på hvis du har bekreftet at TV-en støtter kildeformatet. Formater som ikke støttes, kan gi svart skjerm eller feil farger. Ekte svarte felt hindrer Silhouette i å tegne feltene rundt bildet under avspilling. Prøv det hvis de ser grå ut i HDR eller Dolby Vision, og slå det av igjen hvis de blir lysere eller viser en tynn linje.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette kunne ikke lagre radene på Hjem.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette kunne ikke bekrefte med serveren at denne tittelen ble lagt tilbake i anbefalingene dine, så den vises ikke som endret.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette kunne ikke bekrefte med serveren at denne tittelen ble merket som Ikke interessert, så den vises ikke som merket.</string>
+    <string name="siloSync_welcomeTitle">Velkommen til Silhouette</string>
+    <string name="sync_customPageHelp">Android kan åpne egendefinerte lenker i nettleseren. Del lenken med Silhouette, eller skann eller lim den inn i Sync. Hvis tilgangsnøkler ikke er tilgjengelige for dette nettstedet, bruker du en gjenopprettingskode eller en annen enhet. Bruk samme sammenkoblingsrelé på begge enhetene.</string>
+    <string name="sync_locked">Lås opp for å fortsette med Sync</string>
+    <string name="sync_offerAfterWatch">Lagre serverlisten din slik at du kan bruke den på en annen enhet. Du kan også konfigurere Sync senere i Innstillinger.</string>
+    <string name="sync_pageAccess">Appen oppga dette navnet. Silhouette har ikke bekreftet utgiveren. Velg hvilke kontoer du vil dele.</string>
+    <string name="sync_pageOpen">Skann med Silhouette</string>
+    <string name="sync_passkeyName">Silhouette-servere</string>
+    <string name="sync_recoveryPrintHelp">Hold dette privat. For å gjenopprette serverlisten din åpner du Sync og skanner denne koden eller skriver inn teksten nedenfor. Hvis du har angitt et gjenopprettingspassord, trenger du det også.</string>
+    <string name="sync_scanDevice">Åpne Enheter i Silhouette på den andre telefonen din, og velg Legg til en personlig enhet. Skann denne koden med den telefonen.</string>
+    <string name="sync_stopUsing">Slutt å bruke Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Koden er utilgjengelig. Åpne Silhouette på en telefon på samme Wi-Fi for å finne denne TV-en.</string>
+    <string name="sync_tvSetupHelp">Skann denne koden med telefonen, eller åpne Silhouette på samme Wi-Fi og velg denne TV-en.</string>
+    <string name="sync_updateRequired">Oppdater Silhouette for å åpne denne versjonen av den lagrede listen.</string>
     <string name="cast_remote_error_connectionFailed">Cast-tilkoblingen mislyktes.</string>
     <string name="cast_remote_error_notConnected">Cast er ikke tilkoblet.</string>
 </resources>

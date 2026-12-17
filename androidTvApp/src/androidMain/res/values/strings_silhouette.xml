@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Show Who\'s Watching whenever you return to Silhouette.</string>
     <string name="settings_profileSelection_footer">Choose when Silhouette asks who\'s watching. This applies only to this device.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Fallback language Silhouette prefers for titles, descriptions, and artwork.</string>
-    <string name="settingsManifest_playback_audio_language_description">Choose which spoken language Silhouette should prefer first.</string>
+    <string name="settingsManifest_playback_audio_language_description">Choose which spoken language Silhouette plays first. Original language picks the language each title was made in.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">What Silhouette does on Auto when playback keeps buffering. Silhouette always asks before lowering a quality you picked.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">What Silhouette does when an intro starts: leave it alone, offer a Skip Intro button, or skip it and offer an undo.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Cap how much bandwidth playback may use. No cap means Silhouette picks for the chosen resolution.</string>
@@ -62,6 +62,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette couldn\'t clear the saved sign-in on this device. Please try signing out again.</string>
     <string name="tvSignIn_signup_phoneCard">Already have an account? Open Silhouette on a phone or tablet on the same Wi‑Fi and it can sign this TV in for you.</string>
     <string name="settings_streaming_footer">%1$s Force HDR Passthrough allows HDR playback when this TV doesn\'t report support. It does not force the HDMI output into HDR; Android may still convert the picture to SDR. Enable it only if you\'ve confirmed your TV supports the source format. Unsupported formats may produce a black screen or incorrect colors. True Black Bars stops Silhouette from drawing the bars around the picture during playback. Try it if they look grey in HDR or Dolby Vision, and turn it off again if they get lighter or show a thin line.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette couldn’t save the Home rows.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette couldn\'t confirm putting this title back in your recommendations with the server, so it isn\'t shown as changed.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette couldn\'t confirm marking this title Not Interested with the server, so it isn\'t shown as marked.</string>
+    <string name="siloSync_welcomeTitle">Welcome to Silhouette</string>
+    <string name="sync_customPageHelp">Android may open custom links in your browser. Share the link with Silhouette, or scan or paste it in Sync. If passkeys aren’t available for this site, use a recovery code or another device. Use the same pairing relay on both devices.</string>
+    <string name="sync_locked">Unlock to continue with Sync</string>
+    <string name="sync_offerAfterWatch">Save your server list so you can use it on another device. You can also set up Sync later in Settings.</string>
+    <string name="sync_pageAccess">The app supplied this name. Silhouette hasn’t verified its publisher. Choose which accounts to share.</string>
+    <string name="sync_pageOpen">Scan with Silhouette</string>
+    <string name="sync_passkeyName">Silhouette servers</string>
+    <string name="sync_recoveryPrintHelp">Keep this private. To restore your server list, open Sync and scan this code or enter the text below. If you set a recovery password, you’ll also need it.</string>
+    <string name="sync_scanDevice">On your other phone, open Devices in Silhouette and choose Add a personal device. Scan this code with that phone.</string>
+    <string name="sync_stopUsing">Stop using Sync</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">The code is unavailable. Open Silhouette on a phone on the same Wi-Fi to find this TV.</string>
+    <string name="sync_tvSetupHelp">Scan this code with your phone, or open Silhouette on the same Wi-Fi and choose this TV.</string>
+    <string name="sync_updateRequired">Update Silhouette to open this version of the saved list.</string>
     <string name="cast_remote_error_connectionFailed">Cast connection failed.</string>
     <string name="cast_remote_error_notConnected">Cast is not connected.</string>
 </resources>

@@ -39,7 +39,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Näytä Kuka katsoo -näkymä aina, kun palaat Silhouetteen.</string>
     <string name="settings_profileSelection_footer">Valitse, milloin Silhouette kysyy, kuka katsoo. Tämä koskee vain tätä laitetta.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Varakieli, jota Silhouette suosii nimissä, kuvauksissa ja kuvituksessa.</string>
-    <string name="settingsManifest_playback_audio_language_description">Valitse puhuttu kieli, jota Silhouette suosii ensisijaisesti.</string>
+    <string name="settingsManifest_playback_audio_language_description">Valitse puhuttu kieli, jota Silhouette toistaa ensisijaisesti. Alkuperäinen kieli valitsee kielen, jolla kukin nimike on tehty.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">Mitä Silhouette tekee laadulla Auto, kun toisto puskuroi toistuvasti. Silhouette kysyy aina ennen kuin laskee itse valitsemaasi laatua.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">Mitä Silhouette tekee alkutunnuksen alkaessa: ei tee mitään, tarjoaa Ohita alkutunnus -painikkeen tai ohittaa sen ja tarjoaa kumoamisen.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">Rajoita, kuinka paljon kaistaa toisto saa käyttää. Ilman rajoitusta Silhouette valitsee valitulle resoluutiolle sopivan.</string>
@@ -62,6 +62,22 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette ei voinut tyhjentää tähän laitteeseen tallennettua kirjautumista. Yritä kirjautua ulos uudelleen.</string>
     <string name="tvSignIn_signup_phoneCard">Onko sinulla jo tili? Avaa Silhouette puhelimessa tai tabletissa samassa Wi‑Fi-verkossa, niin se voi hoitaa tämän tv:n kirjautumisen puolestasi.</string>
     <string name="settings_streaming_footer">%1$s Asetus ”Pakota HDR-läpivienti” sallii HDR-toiston, vaikka tämä televisio ei ilmoita tukevansa sitä. Se ei pakota HDMI-lähtöä HDR-tilaan; Android voi silti muuntaa kuvan SDR-muotoon. Ota se käyttöön vain, jos olet varmistanut, että televisiosi tukee lähteen muotoa. Tukemattomat muodot voivat aiheuttaa mustan kuvan tai virheelliset värit. Asetus ”Aidot mustat palkit” estää Silhouettea piirtämästä palkkeja kuvan ympärille toiston aikana. Kokeile sitä, jos palkit näyttävät harmailta HDR- tai Dolby Vision -sisällössä, ja poista se käytöstä, jos ne vaalenevat tai niissä näkyy ohut viiva.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette ei voinut tallentaa Etusivun rivejä.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">Silhouette ei voinut vahvistaa palvelimelta, että tämä nimike palautettiin suosituksiisi, joten sitä ei näytetä muutettuna.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">Silhouette ei voinut vahvistaa palvelimelta, että tämä nimike merkittiin valinnalla Ei kiinnosta, joten sitä ei näytetä merkittynä.</string>
+    <string name="siloSync_welcomeTitle">Tervetuloa Silhouetteen</string>
+    <string name="sync_customPageHelp">Android saattaa avata mukautetut linkit selaimessa. Jaa linkki Silhouettelle tai skannaa tai liitä se Syncissä. Jos pääsyavaimet eivät ole käytettävissä tällä sivustolla, käytä palautuskoodia tai toista laitetta. Käytä molemmissa laitteissa samaa laiteparin välityspalvelinta.</string>
+    <string name="sync_locked">Avaa lukitus, niin voit jatkaa Sync -palvelun käyttöä</string>
+    <string name="sync_offerAfterWatch">Tallenna palvelinluettelosi, niin voit käyttää sitä toisella laitteella. Voit myös määrittää Syncin myöhemmin kohdassa Asetukset.</string>
+    <string name="sync_pageAccess">Sovellus antoi tämän nimen. Silhouette ei ole vahvistanut sen julkaisijaa. Valitse jaettavat tilit.</string>
+    <string name="sync_passkeyName">Silhouette-palvelimet</string>
+    <string name="sync_recoveryPrintHelp">Pidä tämä yksityisenä. Palauta palvelinluettelosi avaamalla Sync ja skannaamalla tämä koodi tai kirjoittamalla alla oleva teksti. Jos asetit palautussalasanan, tarvitset myös sen.</string>
+    <string name="sync_scanDevice">Avaa toisella puhelimellasi Silhouettessa Laitteet ja valitse Lisää oma laite. Skannaa tämä koodi sillä puhelimella.</string>
+    <string name="sync_stopUsing">Lopeta Syncin käyttö</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">Koodi ei ole käytettävissä. Löydä tämä tv avaamalla Silhouette puhelimella, joka on samassa Wi-Fi-verkossa.</string>
+    <string name="sync_tvSetupHelp">Skannaa tämä koodi puhelimellasi tai avaa Silhouette samassa Wi-Fi-verkossa ja valitse tämä tv.</string>
+    <string name="sync_updateRequired">Päivitä Silhouette, niin voit avata tämän version tallennetusta luettelosta.</string>
     <string name="cast_remote_error_connectionFailed">Cast-yhteys epäonnistui.</string>
     <string name="cast_remote_error_notConnected">Cast-yhteyttä ei ole muodostettu.</string>
 </resources>

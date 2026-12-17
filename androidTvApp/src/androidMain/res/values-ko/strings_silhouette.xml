@@ -37,7 +37,7 @@
     <string name="settings_profileLaunch_askEveryLaunch_detail">Silhouette로 돌아올 때마다 “누가 보고 있나요?” 화면을 표시해요.</string>
     <string name="settings_profileSelection_footer">Silhouette에서 누가 보고 있는지 물어볼 시점을 선택하세요. 이 설정은 이 기기에만 적용돼요.</string>
     <string name="settingsManifest_catalog_metadata_language_description">Silhouette에서 제목, 설명, 아트워크에 우선 사용하는 대체 언어예요.</string>
-    <string name="settingsManifest_playback_audio_language_description">Silhouette에서 가장 먼저 선택할 음성 언어를 고르세요.</string>
+    <string name="settingsManifest_playback_audio_language_description">Silhouette에서 가장 먼저 재생할 음성 언어를 고르세요. 원어를 선택하면 각 작품이 제작된 언어로 재생해요.</string>
     <string name="settingsManifest_playback_buffering_quality_mode_description">자동 화질에서 버퍼링이 계속될 때 Silhouette가 할 동작이에요. 직접 선택한 화질을 낮출 때는 항상 먼저 물어봐요.</string>
     <string name="settingsManifest_playback_intro_skip_mode_description">인트로가 시작될 때 Silhouette가 할 동작이에요. 그대로 두거나, 인트로 건너뛰기 버튼을 표시하거나, 건너뛴 뒤 실행 취소를 제공해요.</string>
     <string name="settingsManifest_playback_max_bitrate_kbps_description">재생에 사용할 대역폭을 제한해요. 제한이 없으면 Silhouette에서 선택한 해상도에 맞게 정해요.</string>
@@ -60,6 +60,23 @@
     <string name="tvSignIn_signOut_localFailed">Silhouette에서 이 기기에 저장된 로그인 정보를 지우지 못했어요. 다시 로그아웃해 주세요.</string>
     <string name="tvSignIn_signup_phoneCard">이미 계정이 있나요? 같은 Wi‑Fi에 연결된 휴대폰이나 태블릿에서 Silhouette를 열면 이 TV를 대신 로그인해 줄 수 있어요.</string>
     <string name="settings_streaming_footer">%1$s HDR 패스스루 강제는 이 TV가 HDR 지원을 알리지 않을 때도 HDR 재생을 허용해요. HDMI 출력을 HDR로 강제하지는 않으며, Android에서 화면을 SDR로 변환할 수도 있어요. TV가 소스 형식을 지원하는지 확인한 경우에만 켜세요. 지원되지 않는 형식은 검은 화면이나 잘못된 색상으로 표시될 수 있어요. 완전한 검은색 여백은 재생 중 Silhouette에서 화면 주변의 여백을 그리지 않게 해요. HDR이나 Dolby Vision에서 여백이 회색으로 보이면 사용해 보고, 여백이 더 밝아지거나 얇은 선이 보이면 다시 끄세요.</string>
+    <string name="settings_homeSections_saveFailed">Silhouette에서 홈 행을 저장하지 못했어요.</string>
+    <string name="shell_membership_notConfirmed_clearNotInterested">이 작품을 추천에 다시 표시한 것을 Silhouette에서 서버에 확인하지 못해 변경된 것으로 표시되지 않아요.</string>
+    <string name="shell_membership_notConfirmed_markNotInterested">이 작품을 관심 없음으로 표시한 것을 Silhouette에서 서버에 확인하지 못해 표시된 것으로 나타나지 않아요.</string>
+    <string name="siloSync_welcomeTitle">Silhouette에 오신 걸 환영해요</string>
+    <string name="sync_customPageHelp">Android에서는 사용자 지정 링크가 브라우저에서 열릴 수 있어요. 링크를 Silhouette로 공유하거나 Sync에서 스캔하거나 붙여넣으세요. 이 사이트에서 패스키를 사용할 수 없다면 복구 코드나 다른 기기를 사용하세요. 두 기기에서 같은 페어링 릴레이를 사용하세요.</string>
+    <string name="sync_locked">Sync를 계속 사용하려면 잠금을 해제하세요</string>
+    <string name="sync_offerAfterWatch">다른 기기에서도 사용할 수 있도록 서버 목록을 저장하세요. 나중에 설정에서 Sync를 설정할 수도 있어요.</string>
+    <string name="sync_pageAccess">이 이름은 앱에서 제공했어요. Silhouette에서 게시자를 확인하지 않았어요. 공유할 계정을 선택하세요.</string>
+    <string name="sync_pageOpen">Silhouette로 스캔</string>
+    <string name="sync_passkeyName">Silhouette 서버</string>
+    <string name="sync_recoveryPrintHelp">이 정보는 비공개로 보관하세요. 서버 목록을 복원하려면 Sync를 열고 이 코드를 스캔하거나 아래 텍스트를 입력하세요. 복구 비밀번호를 설정했다면 비밀번호도 필요해요.</string>
+    <string name="sync_scanDevice">다른 휴대폰의 Silhouette에서 기기를 열고 개인 기기 추가를 선택하세요. 그 휴대폰으로 이 코드를 스캔하세요.</string>
+    <string name="sync_stopUsing">Sync 사용 중지</string>
+    <string name="sync_title">Sync</string>
+    <string name="sync_tvCodeUnavailable">코드를 사용할 수 없어요. 같은 Wi-Fi에 연결된 휴대폰에서 Silhouette를 열어 이 TV를 찾으세요.</string>
+    <string name="sync_tvSetupHelp">휴대폰으로 이 코드를 스캔하거나, 같은 Wi-Fi에서 Silhouette를 열고 이 TV를 선택하세요.</string>
+    <string name="sync_updateRequired">이 버전의 저장된 목록을 열려면 Silhouette를 업데이트하세요.</string>
     <string name="cast_remote_error_connectionFailed">Cast 연결에 실패했어요.</string>
     <string name="cast_remote_error_notConnected">Cast가 연결되어 있지 않아요.</string>
 </resources>
