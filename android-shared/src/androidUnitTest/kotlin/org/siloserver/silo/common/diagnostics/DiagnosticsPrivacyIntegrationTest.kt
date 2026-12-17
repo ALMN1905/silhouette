@@ -495,6 +495,7 @@ class DiagnosticsPrivacyIntegrationTest {
                 root.resolve("settings-${System.nanoTime()}.preferences_pb")
             },
             DiagnosticsBindingPurger { _, _ -> },
+            hostedEnabled = true,
         )
         return DefaultDiagnosticsCoordinator(
             scope = scope,

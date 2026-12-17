@@ -2250,6 +2250,7 @@ class DiagnosticsCoordinatorTest {
                 if (includeLiveCapture) capture.purgeCurrentEvidence()
                 reports.purge(binding)
             },
+            hostedEnabled = true,
         )
         val coordinator = DefaultDiagnosticsCoordinator(
             scope = scope,

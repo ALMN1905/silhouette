@@ -84,6 +84,8 @@ class DiagnosticsSettingsStore(
     private val afterErasureIntentPersisted: suspend (DiagnosticsBinding) -> Unit = {},
     private val allEvidencePurger: DiagnosticsAllEvidencePurger? = null,
     private val activeAccount: () -> AccountEntry? = { null },
+    /** Silhouette keeps Silo's hosted collector off; the tests of its logic turn it on. */
+    private val hostedEnabled: Boolean = HOSTED_DIAGNOSTICS_ENABLED,
 ) {
     init {
         require(historyLimit > 0) { "historyLimit must be positive" }
@@ -210,7 +212,7 @@ class DiagnosticsSettingsStore(
 
     // Silhouette: Silo's hosted collector is off, so a stored or default HOSTED means the user's own server.
     private fun DiagnosticsDestinationKind.withoutDisabledHosted(): DiagnosticsDestinationKind =
-        if (!HOSTED_DIAGNOSTICS_ENABLED && this == DiagnosticsDestinationKind.HOSTED) {
+        if (!hostedEnabled && this == DiagnosticsDestinationKind.HOSTED) {
             DiagnosticsDestinationKind.SELF_HOSTED
         } else {
             this

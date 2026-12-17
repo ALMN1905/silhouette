@@ -132,18 +132,28 @@ class DiagnosticsSettingsStoreTest {
     }
 
     @Test
+    fun withSilosHostedCollectorOffTheDestinationIsAlwaysTheUsersOwnServer() = runTest {
+        val store = newStore(hostedEnabled = false)
+
+        assertEquals(DiagnosticsDestinationKind.SELF_HOSTED, store.destinationKind())
+        store.setDestinationKind(DiagnosticsDestinationKind.HOSTED)
+        assertEquals(DiagnosticsDestinationKind.SELF_HOSTED, store.destinationKind())
+        assertEquals(DiagnosticsDestinationKind.SELF_HOSTED, store.explicitDestinationKind())
+    }
+
+    @Test
     fun serverBindingIndexSurvivesStoreReconstructionAndPurgesOnlyTheTargetWithoutLiveCapture() = runTest {
         val scope = TestScope(UnconfinedTestDispatcher(testScheduler))
         val dataStore = PreferenceDataStoreFactory.create(scope = scope) {
             temporaryFolder.newFile("diagnostics-index.preferences_pb")
         }
-        val first = DiagnosticsSettingsStore(dataStore, RecordingBindingPurger())
+        val first = DiagnosticsSettingsStore(dataStore, RecordingBindingPurger(), hostedEnabled = true)
         first.cacheContext(context(bindingB, "local-b"))
         first.cacheContext(context(bindingA, "local-a"))
         first.cacheHostedBindingOwner("local-b", "hosted-owner-b")
 
         val purger = RecordingBindingPurger()
-        val reconstructed = DiagnosticsSettingsStore(dataStore, purger)
+        val reconstructed = DiagnosticsSettingsStore(dataStore, purger, hostedEnabled = true)
         assertEquals(listOf(bindingA), reconstructed.bindingsForLocalServer("local-a"))
         assertEquals(listOf(bindingB), reconstructed.bindingsForLocalServer("local-b"))
 
@@ -181,6 +191,7 @@ class DiagnosticsSettingsStoreTest {
                 assertFalse(includeLiveCapture)
                 allEvidenceCalls += 1
             },
+            hostedEnabled = true,
         )
 
         store.purgeLocalServer("legacy-inactive-server")
@@ -207,6 +218,7 @@ class DiagnosticsSettingsStoreTest {
             dataStore = dataStore,
             bindingPurger = purger,
             allEvidencePurger = DiagnosticsAllEvidencePurger { allEvidenceCalls += 1 },
+            hostedEnabled = true,
         )
         store.cacheContext(context(bindingB, "local-b"))
 
@@ -231,6 +243,7 @@ class DiagnosticsSettingsStoreTest {
             dataStore = dataStore,
             bindingPurger = firstPurger,
             afterErasureIntentPersisted = { error("simulated process death") },
+            hostedEnabled = true,
         )
 
         assertFailsWith<IllegalStateException> {
@@ -241,7 +254,7 @@ class DiagnosticsSettingsStoreTest {
         assertTrue(firstPurger.calls.isEmpty())
 
         val recoveredPurger = RecordingBindingPurger()
-        val recovered = DiagnosticsSettingsStore(dataStore, recoveredPurger)
+        val recovered = DiagnosticsSettingsStore(dataStore, recoveredPurger, hostedEnabled = true)
         recovered.retryPendingErasures(currentBinding = bindingA)
 
         assertEquals(listOf(bindingA to true), recoveredPurger.calls)
@@ -258,6 +271,7 @@ class DiagnosticsSettingsStoreTest {
         val failing = DiagnosticsSettingsStore(
             dataStore = dataStore,
             bindingPurger = DiagnosticsBindingPurger { _, _ -> error("disk unavailable") },
+            hostedEnabled = true,
         )
 
         assertFailsWith<IllegalStateException> {
@@ -267,7 +281,7 @@ class DiagnosticsSettingsStoreTest {
         assertEquals(listOf(bindingA), failing.pendingErasureBindings())
 
         val recoveredPurger = RecordingBindingPurger()
-        val recovered = DiagnosticsSettingsStore(dataStore, recoveredPurger)
+        val recovered = DiagnosticsSettingsStore(dataStore, recoveredPurger, hostedEnabled = true)
         recovered.retryPendingErasures(currentBinding = bindingA)
 
         assertEquals(listOf(bindingA to true), recoveredPurger.calls)
@@ -292,6 +306,7 @@ class DiagnosticsSettingsStoreTest {
                 assertTrue(includeLiveCapture)
                 allEvidencePurges += 1
             },
+            hostedEnabled = true,
         )
         val pending = PendingReportBinding(
             serverInstanceId = bindingA.serverInstanceId,
@@ -327,6 +342,7 @@ class DiagnosticsSettingsStoreTest {
     private fun newStore(
         purger: DiagnosticsBindingPurger = RecordingBindingPurger(),
         historyLimit: Int = 20,
+        hostedEnabled: Boolean = true,
     ): DiagnosticsSettingsStore {
         val scope = TestScope(UnconfinedTestDispatcher())
         val dataStore = PreferenceDataStoreFactory.create(scope = scope) {
@@ -335,6 +351,7 @@ class DiagnosticsSettingsStoreTest {
         return DiagnosticsSettingsStore(
             dataStore, purger, historyLimit,
             activeAccount = { AccountEntry("account-a", "local-a") },
+            hostedEnabled = hostedEnabled,
         )
     }
 
