@@ -125,6 +125,7 @@ import org.siloserver.silo.domain.player.NextUpPrompt
 import org.siloserver.silo.model.catalog.MarkerSegment
 import org.siloserver.silo.model.catalog.TimeRange
 import org.siloserver.silo.model.catalog.VersionChapter
+import org.siloserver.silo.model.settings.NextEpisodeMode
 import org.siloserver.silo.model.settings.SubtitleAppearance
 import org.siloserver.silo.model.playback.AutoSubtitleCandidate
 import org.siloserver.silo.model.playback.SUBTITLE_HLS_RENDITION_FAILED_CLASSIFICATION
@@ -210,6 +211,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
@@ -2100,6 +2102,10 @@ class TvPlayerViewModel(
         trickplay?.show(seconds)
     }
 
+    /** A chapter card's still, from the same sheets as the scrub; null without previews. */
+    suspend fun chapterThumbnail(seconds: Double): androidx.compose.ui.graphics.ImageBitmap? =
+        trickplay?.thumbnailAt(seconds)
+
     fun resetSubtitleTiming(key: String) = subtitleSync.resetTiming(key)
 
     /**
@@ -2152,8 +2158,13 @@ class TvPlayerViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, 1.0)
     val introSkipMode: StateFlow<IntroSkipMode> = playerSettingsStore.introSkipModeFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, IntroSkipMode.Default)
-    val autoPlayNextEnabled: StateFlow<Boolean> = playerSettingsStore.autoPlayNextFlow
+    private val nextUpEnabled: StateFlow<Boolean> = playerSettingsStore.nextUpEnabledFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    val autoPlayNextEnabled: StateFlow<Boolean> = combine(
+        playerSettingsStore.autoPlayNextFlow, nextUpEnabled,
+    ) { autoPlay, enabled -> autoPlay && enabled }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    private val _closeOnPlaybackEnd = Channel<Unit>(Channel.CONFLATED)
+    val closeOnPlaybackEnd: Flow<Unit> = _closeOnPlaybackEnd.receiveAsFlow()
     // Per-profile "Still watching?" threshold (default 3; 0 = off).
     val passOutThreshold: StateFlow<Int> = playerSettingsStore.passOutThresholdFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, 3)
@@ -3602,9 +3613,11 @@ class TvPlayerViewModel(
         // The recap and credits pill freezes, or waits to start, while the
         // intro pill, Up Next or the screen's cover hides it, so it shows with
         // the time it had.
+        val effectiveAutoSkipRecap = if (roomId != null) flowOf(false) else playerSettingsStore.autoSkipRecapFlow
         segmentObserveJob?.cancel()
         segmentObserveJob = segmentSkipController.observeSegmentPill(
-            position = position,
+            // A quick skip burst previews several targets before committing one.
+            position = position.filter { quickSkipAccumulator.pending == null },
             markers = _uiState.map { it.markerTimeline }.distinctUntilChanged(),
             playbackKey = playbackKey,
             playbackActive = combine(
@@ -3614,6 +3627,8 @@ class TvPlayerViewModel(
                 segmentPillCovered,
             ) { active, intro, nextUp, covered -> active && !intro.isVisible && !nextUp && !covered },
             controlsVisible = controlsVisible,
+            autoSkipRecap = effectiveAutoSkipRecap,
+            onSeek = { seekToSec -> seekWithoutViewerAction(seekToSec) },
         )
     }
 
@@ -5898,6 +5913,11 @@ class TvPlayerViewModel(
                 refreshShuffleNext()
             }
         }
+        // When `playback.next_up_enabled` is false (Next episode = Off), a
+        // regular episode plays to the end without a Next Up card or
+        // auto-advance and closes cleanly on stream end. Shuffle keeps its own
+        // queue and still advances.
+        if (skipAutomaticNextUp(videoEnded)) return
         // Playback end reopens a dismissed card without restarting its timer.
         // A card still showing keeps its existing countdown.
         if (autoAdvanceHandled) {
@@ -5980,7 +6000,16 @@ class TvPlayerViewModel(
         }
     }
 
+    private fun skipAutomaticNextUp(videoEnded: Boolean): Boolean {
+        if (nextUpEnabled.value || _uiState.value.shuffle != null || _uiState.value.contentType != "episode") return false
+        pendingApproachingEndVideoEnded = null
+        if (videoEnded) _closeOnPlaybackEnd.trySend(Unit)
+        return true
+    }
+
     private fun commitApproachingEnd(next: NextEpisodeState, videoEnded: Boolean) {
+        // The next episode may have resolved after the end event.
+        if (skipAutomaticNextUp(videoEnded)) return
         autoAdvanceHandled = true
         pendingApproachingEndVideoEnded = null
         // Threshold 0 (or less) = off: never gate, always allow auto-countdown.
@@ -7096,11 +7125,11 @@ class TvPlayerViewModel(
     /**
      * Whether the transport overlay was on screen when the HUD opened.
      *
-     * [openHUD] forces `showControls` true, which is invisible while the HUD is
-     * up — the overlay is gated on `!hudOpen` — but closing has to put the
-     * chrome back the way it found it. Without this, a HUD opened from clean
-     * playback closed onto a transport overlay nobody asked for, and Back had
-     * to be pressed twice to get back to the picture.
+     * [openHUD] forces `showControls` true so the timeline stays under a menu,
+     * but closing has to put the chrome back the way it found it. Without
+     * this, Info opened from clean playback closed onto a transport overlay
+     * nobody asked for, and Back had to be pressed twice to get back to the
+     * picture. A paused frame keeps its controls, as on Apple TV.
      */
     private var controlsVisibleBeforeHud = false
 
@@ -7117,7 +7146,7 @@ class TvPlayerViewModel(
     fun closeHUD() {
         Log.d(TAG, "hud close (restoreControls=$controlsVisibleBeforeHud, wasOpen=${_uiState.value.hudOpen})")
         _uiState.update {
-            it.copy(hudOpen = false, showControls = controlsVisibleBeforeHud)
+            it.copy(hudOpen = false, showControls = controlsVisibleBeforeHud || it.isPaused)
         }
     }
 
@@ -7476,21 +7505,39 @@ class TvPlayerViewModel(
     // ---- Subtitle suite: AI status probe + dialog visibility --------------------
 
     /**
-     * Lazy once-per-player-session AI status probe, fired by the HUD the
-     * first time the Subtitles pane is shown. On any failure both flags stay
-     * false → the "Translate with AI" row is simply hidden (web parity; no
-     * error surfaced).
+     * Whether the server can search for or make subtitles, read before the
+     * Subtitles menu opens: for a title without tracks, that is what puts the
+     * Subtitles button on the transport row. Provider status is read again
+     * each time; the AI status once per player session.
      */
+    fun probeSubtitleCapabilities() {
+        refreshSubtitleProviderStatus()
+        requestAiStatus()
+    }
+
+    /** Re-reads sync state and capabilities each time the Subtitles menu shows. */
     fun onSubtitlesPaneShown() {
         // Opening re-reads sync state so a job that finished meanwhile shows.
         subtitleSync.reload()
-        refreshSubtitleProviderStatus()
+        probeSubtitleCapabilities()
+    }
+
+    /**
+     * AI status probe, answered once per player session. A request in flight
+     * is not repeated. On a failure both flags stay false → the "Translate
+     * with AI" row is simply hidden (web parity; no error surfaced), and the
+     * next probe asks again.
+     */
+    private fun requestAiStatus() {
         if (aiStatusRequested) return
         aiStatusRequested = true
         viewModelScope.launch {
             val status = when (val r = subtitlesRepository.aiStatus()) {
                 is ApiResult.Success -> r.data
-                else -> SubtitleAiStatus(enabled = false, transcribeEnabled = false)
+                else -> {
+                    aiStatusRequested = false
+                    SubtitleAiStatus(enabled = false, transcribeEnabled = false)
+                }
             }
             _aiTranslate.update { it.copy(statusLoaded = true, status = status) }
         }
@@ -8008,7 +8055,9 @@ class TvPlayerViewModel(
     }
 
     fun onSetAutoPlayNext(value: Boolean) {
-        viewModelScope.launch { playerSettingsStore.setAutoPlayNext(value) }
+        viewModelScope.launch {
+            playerSettingsStore.setNextEpisodeMode(if (value) NextEpisodeMode.AutoPlay else NextEpisodeMode.Ask)
+        }
     }
 
     fun onSetHdrEnabled(value: Boolean) {

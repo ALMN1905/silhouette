@@ -106,6 +106,7 @@ import org.siloserver.silo.domain.player.MarkerTimeline
 import org.siloserver.silo.domain.player.NextUpPrompt
 import org.siloserver.silo.model.catalog.MarkerSegment
 import org.siloserver.silo.model.catalog.TimeRange
+import org.siloserver.silo.model.settings.NextEpisodeMode
 import org.siloserver.silo.model.settings.SubtitleAppearance
 import org.siloserver.silo.model.playback.isCommittedAt
 import org.siloserver.silo.model.playback.PlayMethod
@@ -203,6 +204,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flowOf
@@ -904,6 +906,12 @@ class PlayerViewModel(
     val segmentSkipCountdownRun: StateFlow<Int> = segmentSkipController.countdownRun
     val segmentSkipTimerRunning: StateFlow<Boolean> = segmentSkipController.timerRunning
 
+    private val touchLockActive = MutableStateFlow(false)
+
+    fun onTouchLockChanged(locked: Boolean) {
+        touchLockActive.value = locked
+    }
+
     /**
      * Whether the overlay shows its controls, as PlayerOverlay draws them (it
      * owns the docked-menu and tabletop conditions). A skip pill that timed out
@@ -1035,8 +1043,10 @@ class PlayerViewModel(
                 introAutoSkipController.state.map { it.isVisible },
                 segmentSkipController.state.map { it.isVisible },
                 _uiState.map { state -> state.showUpNext to state.isLoading },
-            ) { introVisible, segmentVisible, (upNext, loading) ->
-                introVisible || upNext || (segmentVisible && !loading)
+                touchLockActive,
+            ) { introVisible, segmentVisible, (upNext, loading), locked ->
+                // Both a prompt and Restore must wait until input is possible.
+                locked || introVisible || upNext || (segmentVisible && !loading)
             }
                 .distinctUntilChanged()
                 .collect { blocked ->
@@ -1099,12 +1109,7 @@ class PlayerViewModel(
     // landscape-locked; "rotateFreely" is the persisted opt-out written by the
     // HUD lock toggle. Any other stored value (including the legacy "auto"
     // default) locks, matching iOS's landscapeLocked default on new clients.
-    // Display flow (HUD lock icon/label, toggle): never null — the eager `true`
-    // default just means the lock icon shows locked until the setting resolves.
-    val orientationLocked: StateFlow<Boolean> = playerSettingsStore.orientationModeFlow
-        .map { it != ORIENTATION_MODE_ROTATE_FREELY }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
-    // Apply flow: same resolution, but null until the persisted preference has
+    // Null until the persisted preference has
     // actually arrived. PlayerScreen keys its requestedOrientation effect on
     // this and does NOTHING while null — the factory-scoped VM's first frame
     // would otherwise report the eager locked default and snap rotateFreely
@@ -1114,8 +1119,13 @@ class PlayerViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val introSkipMode: StateFlow<IntroSkipMode> = playerSettingsStore.introSkipModeFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, IntroSkipMode.Default)
-    val autoPlayNextEnabled: StateFlow<Boolean> = playerSettingsStore.autoPlayNextFlow
+    private val nextUpEnabled: StateFlow<Boolean> = playerSettingsStore.nextUpEnabledFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    val autoPlayNextEnabled: StateFlow<Boolean> = combine(
+        playerSettingsStore.autoPlayNextFlow, nextUpEnabled,
+    ) { autoPlay, enabled -> autoPlay && enabled }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    private val _closeOnPlaybackEnd = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    val closeOnPlaybackEnd: Flow<Unit> = _closeOnPlaybackEnd.receiveAsFlow()
     // Seconds before the end of the file to surface Up Next (0 = only at end).
     private val nextUpPromptSeconds: StateFlow<Int> = playerSettingsStore.nextUpPromptSecondsFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, 30)
@@ -1358,7 +1368,7 @@ class PlayerViewModel(
 
     /** UI state for the subtitle search + AI translate sheets. */
     data class SubtitleToolsUiState(
-        /** null until probed (lazily, on first TracksSheet open); fetch failure → SubtitleAiStatus(false, false). */
+        /** Null until a status request succeeds. A failed lookup can retry on the next reveal. */
         val aiStatus: SubtitleAiStatus? = null,
         /**
          * Whether the server offers provider search ("Find more"); null until
@@ -1465,7 +1475,7 @@ class PlayerViewModel(
         loadedSubtitleCueRevisions.update { it + revisions }
     }
 
-    private var aiStatusFetched = false
+    private var aiStatusJob: Job? = null
     private var searchJob: Job? = null
     private var aiJobHandle: Job? = null
 
@@ -2573,8 +2583,12 @@ class PlayerViewModel(
                 introRange = introOccurrence,
                 mode = introMode,
                 introKey = playbackKey,
-                onSeek = { seekToSec -> onSeek(seekToSec) },
-                playbackActive = playbackActive,
+                onSeek = { seekToSec -> seekWithoutViewerAction(seekToSec) },
+                // Let automatic skips run while locked. Once the controller
+                // offers Undo, hold its timer until the viewer can act.
+                playbackActive = combine(playbackActive, touchLockActive, introSkipState) { active, locked, pill ->
+                    active && !(locked && pill is IntroAutoSkipState.Skipped)
+                }.distinctUntilChanged(),
                 controlsVisible = skipPillControlsVisible,
             )
         } else {
@@ -2582,9 +2596,11 @@ class PlayerViewModel(
         }
         // The recap and credits pill freezes, or waits to start, while the
         // intro pill or Up Next covers it, so it shows with the time it had.
+        val autoSkipRecap = if (inRoom) flowOf(false) else playerSettingsStore.autoSkipRecapFlow
         segmentObserverJob?.cancel()
         segmentObserverJob = segmentSkipController.observeSegmentPill(
-            position = position,
+            // A quick skip burst previews several targets before committing one.
+            position = position.filter { quickSkipAccumulator.pending == null },
             markers = _uiState.map { it.markerTimeline }.distinctUntilChanged(),
             playbackKey = playbackKey,
             playbackActive = combine(
@@ -2593,6 +2609,8 @@ class PlayerViewModel(
                 _uiState.map { it.showUpNext },
             ) { active, intro, upNext -> active && !intro.isVisible && !upNext },
             controlsVisible = skipPillControlsVisible,
+            autoSkipRecap = autoSkipRecap,
+            onSeek = { seekToSec -> seekWithoutViewerAction(seekToSec) },
         )
     }
 
@@ -3940,6 +3958,13 @@ class PlayerViewModel(
         // dismiss. Room-driven corrective seeks go through seekImmediate and
         // are unaffected.
         if (_uiState.value.showUpNext) dismissUpNext()
+        cancelPendingQuickSkip()
+        beginAndExecuteSeek(position)
+    }
+
+    /** Automatic intro/recap skip seeks without resetting the pass-out streak. */
+    private fun seekWithoutViewerAction(position: Double) {
+        pendingApproachingEndVideoEnded = null
         cancelPendingQuickSkip()
         beginAndExecuteSeek(position)
     }
@@ -6228,24 +6253,19 @@ class PlayerViewModel(
 
     // ---- Subtitle suite: search / download / AI translate -----------------------
 
-    /**
-     * Lazy one-shot AI status probe, mirroring the web: fetched the first time
-     * the TracksSheet opens; on failure both flags stay false and the
-     * "Translate with AI…" row is hidden (no error surfaced).
-     */
     fun onTracksSheetOpened() {
         // Opening re-reads sync state so a job that finished meanwhile shows.
         subtitleSync.reload()
+        refreshSubtitleTools()
+    }
+
+    fun refreshSubtitleTools() {
         // Search needs a live session; downloaded playback never shows it.
         if (_uiState.value.sessionId != null && _uiState.value.mediaFileId != null) refreshSubtitleProviderStatus()
-        if (aiStatusFetched) return
-        aiStatusFetched = true
-        viewModelScope.launch {
-            val status = when (val r = subtitlesRepository.aiStatus()) {
-                is ApiResult.Success -> r.data
-                else -> SubtitleAiStatus(enabled = false, transcribeEnabled = false)
-            }
-            _subtitleTools.update { it.copy(aiStatus = status) }
+        if (_subtitleTools.value.aiStatus != null || aiStatusJob?.isActive == true) return
+        aiStatusJob = viewModelScope.launch {
+            val result = withTimeoutOrNull(SUBTITLE_PROVIDER_STATUS_TIMEOUT_MS) { subtitlesRepository.aiStatus() }
+            if (result is ApiResult.Success) _subtitleTools.update { it.copy(aiStatus = result.data) }
         }
     }
 
@@ -6810,6 +6830,11 @@ class PlayerViewModel(
                 refreshShuffleNext()
             }
         }
+        // When `playback.next_up_enabled` is false (Next episode = Off), a
+        // regular episode plays to the end without a Next Up card or
+        // auto-advance and closes cleanly on stream end. Shuffle keeps its own
+        // queue and still advances.
+        if (skipAutomaticNextUp(videoEnded)) return
         if (autoAdvanceHandled) {
             if (videoEnded) {
                 // Keep Watching dismisses the before-end prompt, but finishing the
@@ -6840,7 +6865,16 @@ class PlayerViewModel(
         commitApproachingEnd(next, videoEnded)
     }
 
+    private fun skipAutomaticNextUp(videoEnded: Boolean): Boolean {
+        if (nextUpEnabled.value || shufflePlayback != null || _uiState.value.contentType != "episode") return false
+        pendingApproachingEndVideoEnded = null
+        if (videoEnded) _closeOnPlaybackEnd.trySend(Unit)
+        return true
+    }
+
     private fun commitApproachingEnd(next: NextEpisodeInfo, videoEnded: Boolean) {
+        // The next episode may have resolved after the end event.
+        if (skipAutomaticNextUp(videoEnded)) return
         autoAdvanceHandled = true
         pendingApproachingEndVideoEnded = null
         // Gate check happens at commit; recordAutoAdvance only on the unattended
@@ -7241,7 +7275,9 @@ class PlayerViewModel(
     }
 
     fun onSetAutoPlayNext(value: Boolean) {
-        viewModelScope.launch { playerSettingsStore.setAutoPlayNext(value) }
+        viewModelScope.launch {
+            playerSettingsStore.setNextEpisodeMode(if (value) NextEpisodeMode.AutoPlay else NextEpisodeMode.Ask)
+        }
     }
 
     fun onSetHdrEnabled(value: Boolean) {
@@ -7448,6 +7484,11 @@ class PlayerViewModel(
         if (_uiState.value.showControls) {
             scheduleControlsHide()
         }
+    }
+
+    fun showControls() {
+        _uiState.update { it.copy(showControls = true) }
+        scheduleControlsHide()
     }
 
     /**

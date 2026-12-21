@@ -13,9 +13,8 @@ import org.siloserver.silo.tv.ui.navigation.TvMainRoute
  */
 fun visibleTvRoots(
     libraries: List<UserLibrary>,
-    /** tvOS navPrefs.showAudiobooks parity: the Audiobooks tab is opt-in
-     *  (hidden by default) even when an audiobook library exists. */
-    showAudiobooks: Boolean = false,
+    /** Manifest rev 37: Audiobooks is on by default in General > Features. */
+    showAudiobooks: Boolean = true,
     /** One tab per library instead of one per type; a mixed library gets one tab, under Movies. */
     perLibrary: Boolean = false,
 ): List<TvRootDestination> = buildList {

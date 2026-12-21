@@ -3,6 +3,8 @@ package org.siloserver.silo.tv.ui.screens.settings.diagnostics
 import org.siloserver.silo.common.diagnostics.DiagnosticsAvailabilityUi
 import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
+import org.siloserver.silo.common.diagnostics.SELECTABLE_DIAGNOSTICS_DESTINATIONS
+import org.siloserver.silo.network.api.HOSTED_DIAGNOSTICS_ENABLED
 import org.siloserver.silo.common.diagnostics.DiagnosticsPrompt
 import org.siloserver.silo.common.diagnostics.DiagnosticsReportSummary
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
@@ -29,9 +31,15 @@ class TvDiagnosticsStateTest {
     // -----------------------------------------------------------------------
 
     @Test
-    fun bothDestinationsAreOfferedInHostedFirstOrder() {
+    fun offeredDestinationsFollowTheHostedSwitch() {
+        // Silhouette ships with Silo's hosted collector off, so only the user's own server is offered.
+        assertEquals(SELECTABLE_DIAGNOSTICS_DESTINATIONS, TvDiagnosticsDestinations)
         assertEquals(
-            listOf(DiagnosticsDestinationKind.HOSTED, DiagnosticsDestinationKind.SELF_HOSTED),
+            if (HOSTED_DIAGNOSTICS_ENABLED) {
+                listOf(DiagnosticsDestinationKind.HOSTED, DiagnosticsDestinationKind.SELF_HOSTED)
+            } else {
+                listOf(DiagnosticsDestinationKind.SELF_HOSTED)
+            },
             TvDiagnosticsDestinations,
         )
         assertEquals(
