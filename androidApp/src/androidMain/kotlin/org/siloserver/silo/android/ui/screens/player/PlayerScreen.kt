@@ -57,6 +57,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -89,8 +90,10 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
 import org.siloserver.silo.common.player.ActivePlayerHolder
+import org.siloserver.silo.common.player.streamMayTakeLocalRoute
 import org.siloserver.silo.common.player.AudioCapabilityManager
 import org.siloserver.silo.common.player.SiloPlaybackService
+import org.siloserver.silo.common.player.stopSessionPlayerOnScreenExit
 import org.siloserver.silo.common.player.DisplayHdrProbe
 import org.siloserver.silo.common.player.playbackDisplayId
 import org.siloserver.silo.common.player.plannedVideoRouteFor
@@ -284,6 +287,7 @@ fun PlayerScreen(
     viewModel: PlayerViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val strings = LocalResources.current
     val activity = context as? Activity
     val density = LocalDensity.current
     val tabletopPosture = rememberTabletopPlayerPosture(activity)
@@ -555,7 +559,7 @@ fun PlayerScreen(
         }
         if (present == null) {
             if (!exitRequested && party.ended.value == null) {
-                Toast.makeText(context, context.getString(CommonR.string.player_watchParty_unavailable), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, strings.getString(CommonR.string.player_watchParty_unavailable), Toast.LENGTH_SHORT).show()
                 exitPlayer()
             }
             return@LaunchedEffect
@@ -567,7 +571,7 @@ fun PlayerScreen(
                 snapshot == null || snapshot.roomId != id -> if (party.ended.value == null) exitPlayer()
                 snapshot.confirmedLobby -> {
                     if (snapshot.selfRole != MemberRole.Host) {
-                        Toast.makeText(context, context.getString(CommonR.string.player_watchParty_hostStoppedPlayback), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, strings.getString(CommonR.string.player_watchParty_hostStoppedPlayback), Toast.LENGTH_SHORT).show()
                     }
                     exitRequested = true
                     viewModel.onExit()
@@ -627,7 +631,7 @@ fun PlayerScreen(
             val leftBehind = watchPartyLeftBehindNames(previous, next)
             if (leftBehind.isNotEmpty()) {
                 roomEventNotice = SystemClock.elapsedRealtime() to
-                    context.getString(CommonR.string.player_watchParty_continuingWithout, formatWatchPartyNames(leftBehind))
+                    strings.getString(CommonR.string.player_watchParty_continuingWithout, formatWatchPartyNames(leftBehind))
             }
             previous = next
         }
@@ -638,7 +642,7 @@ fun PlayerScreen(
         party.catchingUp.collect { catchingUp ->
             if (catchingUp && !wasCatchingUp) {
                 roomEventNotice = SystemClock.elapsedRealtime() to
-                    context.getString(CommonR.string.player_watchParty_keptPlaying)
+                    strings.getString(CommonR.string.player_watchParty_keptPlaying)
             }
             wasCatchingUp = catchingUp
         }
@@ -805,7 +809,12 @@ fun PlayerScreen(
             viewModel.onBackendCapabilities(backend.capabilities)
         }
     }
+    // The stats' Connection path row follows each mount and the Local route.
+    LaunchedEffect(videoBackend) {
+        videoBackend?.connectionPath?.collect(viewModel::onConnectionPath)
+    }
 
+    val latestVideoBackend by rememberUpdatedState(videoBackend)
     DisposableEffect(context) {
         val sessionToken = SessionToken(
             context,
@@ -826,17 +835,16 @@ fun PlayerScreen(
             )
             // A configuration recreation releases only this controller connection;
             // the retained ViewModel and service player keep the active session.
-            // A real destination exit still clears Media3 before releasing.
-            mediaController?.let { controller ->
-                if (shouldClearPlayback) {
-                    runCatching {
-                        controller.pause()
-                        controller.stop()
-                        controller.clearMediaItems()
-                    }
-                }
-                controller.release()
+            // A real destination exit still clears Media3 before releasing,
+            // unless a player screen that replaced this one has already mounted
+            // its stream.
+            if (shouldClearPlayback) {
+                stopSessionPlayerOnScreenExit(
+                    player = activePlayerHolder.player.value,
+                    ownMountInstanceId = latestVideoBackend?.activeMountInstanceId,
+                )
             }
+            mediaController?.release()
             mediaController = null
             if (!future.isDone) future.cancel(true)
         }
@@ -1008,6 +1016,7 @@ fun PlayerScreen(
             initialSubtitleTrackIndex = initialSubtitleTrackIndex,
             resumePositionOverride = resumePositionOverride,
             routeResumePositionSeconds = resumePositionOverride,
+            playIntent = true,
         )
     }
 
@@ -1134,13 +1143,14 @@ fun PlayerScreen(
             durationSeconds = viewModel.uiState.value.duration,
             audioPassthroughCodecs = plan.validatedPassthroughCodecs(),
             requestHeaders = uiState.requestHeaders,
+            authorizedMediaOriginSessionId = uiState.authorizedMediaOriginSessionId,
             expectedDynamicRange = plan?.source?.hdrFormat,
             expectedColorRange = plan.validatedColorRangeFallback(),
             transformations = plan?.executableMedia3ClientTransformations().orEmpty(),
             runtimeCorrections = plan?.runtimeCorrections.orEmpty(),
             activeClaims = plan?.activeOriginalHttpClaims().orEmpty(),
-            // Watch Party playback stays on the saved address.
-            allowsLocalRoute = !inRoom,
+            // Watch Party playback stays on the saved address, but on a Direct-only device.
+            allowsLocalRoute = streamMayTakeLocalRoute(inWatchParty = inRoom, plan),
             plannedBitrateBps = if (!isLocalMedia) plannedProgressiveBitrateBps(plan, delivery) else null,
         )
         if (!isLocalMedia && uiState.sessionId != null) {
@@ -1220,13 +1230,14 @@ fun PlayerScreen(
                 emptyList()
             },
             requestHeaders = if (!isLocalMedia) uiState.requestHeaders else emptyMap(),
+            authorizedMediaOriginSessionId = uiState.authorizedMediaOriginSessionId.takeIf { !isLocalMedia },
             expectedDynamicRange = plan?.source?.hdrFormat,
             expectedColorRange = plan.validatedColorRangeFallback(),
             transformations = plan?.executableMedia3ClientTransformations().orEmpty(),
             runtimeCorrections = plan?.runtimeCorrections.orEmpty(),
             activeClaims = plan?.activeOriginalHttpClaims().orEmpty(),
-            // Watch Party playback stays on the saved address.
-            allowsLocalRoute = !inRoom,
+            // Watch Party playback stays on the saved address, but on a Direct-only device.
+            allowsLocalRoute = streamMayTakeLocalRoute(inWatchParty = inRoom, plan),
             plannedBitrateBps = if (!isLocalMedia) plannedProgressiveBitrateBps(plan, delivery) else null,
         )
         viewModel.onSubtitleMediaMountChanging()
@@ -1486,6 +1497,8 @@ fun PlayerScreen(
                         newPosition.positionMs,
                         controller.duration,
                         controller.bufferedPosition.coerceAtLeast(0L),
+                        fromSeek = reason == Player.DISCONTINUITY_REASON_SEEK ||
+                            reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT,
                     )
                 }
 
@@ -1970,6 +1983,12 @@ fun PlayerScreen(
                             Text(stringResource(CommonR.string.player_tryAnyway))
                         }
                     }
+                    // Silo rule 5: a Direct-only device that cannot play offers the one-tap switch.
+                    if (uiState.error is PlayerMessage.DirectUnavailable) {
+                        Button(onClick = { viewModel.switchToAutomatic() }) {
+                            Text(stringResource(CommonR.string.player_error_switchToAutomatic))
+                        }
+                    }
                 }
             }
         } else {
@@ -2067,8 +2086,12 @@ fun PlayerScreen(
                 Modifier.fillMaxSize().videoPlayerViewport(nextUpVideoBounds, playerRootBounds)
             } else {
                 val videoHeight = activeTabletopPaneLayout?.videoHeightPx
+                // The system keeps the picture-in-picture window clear of the
+                // camera, so padding there would only shrink the video.
                 val insets = if (
-                    letterboxExpansion == LetterboxExpansion.ClearOfCamera && !explicitFullScreenGravity
+                    letterboxExpansion == LetterboxExpansion.ClearOfCamera &&
+                    !explicitFullScreenGravity &&
+                    !isInPictureInPictureMode
                 ) {
                     playerCameraInsets(playerRootBounds, videoHeight, letterboxContentAspect)
                 } else {

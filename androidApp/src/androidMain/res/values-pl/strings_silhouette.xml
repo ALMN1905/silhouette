@@ -90,6 +90,12 @@
     <string name="siloSync_reviewDeviceTitle">Dodać to urządzenie do usługi Sync?</string>
     <string name="siloSync_showQR">Skonfiguruj przez Sync</string>
     <string name="sync_tabletScan">Na telefonie otwórz Sync. Wybierz „%1$s”, następnie „%2$s”, a potem „%3$s”. Zeskanuj ten kod. Zalogują się tu tylko konta, które zatwierdzisz. Twoja osobista lista Sync pozostaje na telefonie.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette nie może potwierdzić tej zmiany. Wczytaj ponownie, aby sprawdzić, czy została zapisana, zanim spróbujesz ponownie.</string>
+    <string name="downloads_settings_otherDataFooter">Zapisane dla innych serwerów, innych profili lub przez inne wersje aplikacji Silhouette. Nie są widoczne w sekcji Pobrane dla tego profilu.</string>
+    <string name="setup_recovery_stillAppUpdate">Ten serwer nadal wymaga nowszej wersji aplikacji Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Zaktualizuj aplikację Silhouette</string>
+    <string name="update_appRequired">Zaktualizuj aplikację Silhouette, aby dalej korzystać z tego serwera.</string>
+    <string name="update_serverRequired">Ten serwer wymaga aktualizacji, zanim ta wersja aplikacji Silhouette będzie mogła z niego korzystać.</string>
     <string name="cast_remote_error_connectionFailed">Nie udało się nawiązać połączenia Cast.</string>
     <string name="cast_remote_error_notConnected">Brak połączenia Cast.</string>
 </resources>

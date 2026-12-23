@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Aggiungere questo dispositivo a Sync?</string>
     <string name="siloSync_showQR">Configura con Sync</string>
     <string name="sync_tabletScan">Sul telefono, apri Sync. Scegli %1$s, poi %2$s, poi %3$s. Scansiona questo codice. Accederanno qui solo gli account che approvi. Il tuo elenco Sync personale resta sul telefono.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette non è riuscito a confermare questa modifica. Ricarica per verificare se è stata salvata prima di riprovare.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette non ha potuto confermare la modifica del monitoraggio. Controlla di nuovo questa serie quando torni online.</string>
+    <string name="downloads_settings_otherDataFooter">Salvati per altri server, altri profili o da altre versioni di Silhouette. Non compaiono in Download per questo profilo.</string>
+    <string name="profiles_edit_allowancesError">Silhouette non è riuscito a verificare se puoi consentire singoli titoli.</string>
+    <string name="profiles_edit_photoError">Scegli un’altra foto. Silhouette non è riuscito a leggere questa immagine.</string>
+    <string name="profiles_edit_photoUnconfirmed">La foto è stata salvata. Silhouette non è riuscito a confermare le altre modifiche. Controlla il profilo prima di riprovare.</string>
+    <string name="profiles_edit_unconfirmed">Controlla il profilo prima di riprovare. Silhouette non è riuscito a confermare la modifica.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette non è riuscito a dimenticare questo server. Riprova.</string>
+    <string name="setup_recovery_stillAppUpdate">Questo server richiede ancora una versione più recente di Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Aggiorna Silhouette</string>
+    <string name="update_appRequired">Aggiorna Silhouette per continuare a usare questo server.</string>
+    <string name="update_serverRequired">Questo server deve essere aggiornato prima che questa versione di Silhouette possa usarlo.</string>
     <string name="cast_remote_error_connectionFailed">Connessione Cast non riuscita.</string>
     <string name="cast_remote_error_notConnected">Cast non è connesso.</string>
 </resources>

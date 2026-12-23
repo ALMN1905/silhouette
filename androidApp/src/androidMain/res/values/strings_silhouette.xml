@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Add This Device to Sync?</string>
     <string name="siloSync_showQR">Set Up with Sync</string>
     <string name="sync_tabletScan">On your phone, open Sync. Choose %1$s, then %2$s, then %3$s. Scan this code. Only accounts you approve will sign in here. Your personal Sync list stays on your phone.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette couldn\'t confirm this change. Reload to check whether it was saved before trying again.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette couldn\'t confirm the monitoring change. Check this series again once you\'re back online.</string>
+    <string name="downloads_settings_otherDataFooter">Saved for other servers, other profiles, or by other versions of Silhouette. It doesn\'t appear in Downloads for this profile.</string>
+    <string name="profiles_edit_allowancesError">Silhouette couldn’t check whether you can allow individual titles.</string>
+    <string name="profiles_edit_photoError">Choose another photo. Silhouette couldn’t read this image.</string>
+    <string name="profiles_edit_photoUnconfirmed">The photo was saved. Silhouette couldn’t confirm the other changes. Check the profile before trying again.</string>
+    <string name="profiles_edit_unconfirmed">Check the profile before trying again. Silhouette couldn’t confirm the change.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette couldn\'t forget this server. Try again.</string>
+    <string name="setup_recovery_stillAppUpdate">This server still requires a newer version of Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Update Silhouette</string>
+    <string name="update_appRequired">Update Silhouette to keep using this server.</string>
+    <string name="update_serverRequired">This server needs to be updated before this version of Silhouette can use it.</string>
     <string name="cast_remote_error_connectionFailed">Cast connection failed.</string>
     <string name="cast_remote_error_notConnected">Cast is not connected.</string>
 </resources>

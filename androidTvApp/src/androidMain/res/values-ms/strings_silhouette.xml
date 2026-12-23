@@ -88,6 +88,18 @@
     <string name="siloSync_reviewDeviceTitle">Tambah peranti ini ke Sync?</string>
     <string name="siloSync_showQR">Sediakan dengan Sync</string>
     <string name="sync_tabletScan">Pada telefon anda, buka Sync. Pilih %1$s, kemudian %2$s, kemudian %3$s. Imbas kod ini. Hanya akaun yang anda luluskan akan log masuk di sini. Senarai Sync peribadi anda kekal pada telefon anda.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette tidak dapat mengesahkan perubahan ini. Muat semula untuk menyemak sama ada perubahan telah disimpan sebelum mencuba lagi.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette tidak dapat mengesahkan perubahan pemantauan. Semak siri ini sekali lagi apabila anda kembali dalam talian.</string>
+    <string name="downloads_settings_otherDataFooter">Disimpan untuk pelayan lain, profil lain atau oleh versi Silhouette yang lain. Data ini tidak dipaparkan dalam Muat turun untuk profil ini.</string>
+    <string name="profiles_edit_allowancesError">Silhouette tidak dapat menyemak sama ada anda boleh membenarkan tajuk individu.</string>
+    <string name="profiles_edit_photoError">Pilih foto lain. Silhouette tidak dapat membaca imej ini.</string>
+    <string name="profiles_edit_photoUnconfirmed">Foto telah disimpan. Silhouette tidak dapat mengesahkan perubahan lain. Semak profil sebelum mencuba lagi.</string>
+    <string name="profiles_edit_unconfirmed">Semak profil sebelum mencuba lagi. Silhouette tidak dapat mengesahkan perubahan itu.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette tidak dapat melupakan pelayan ini. Sila cuba lagi.</string>
+    <string name="setup_recovery_stillAppUpdate">Pelayan ini masih memerlukan versi Silhouette yang lebih baharu.</string>
+    <string name="setup_recovery_titleAppUpdate">Kemas kini Silhouette</string>
+    <string name="update_appRequired">Kemas kini Silhouette untuk terus menggunakan pelayan ini.</string>
+    <string name="update_serverRequired">Pelayan ini perlu dikemas kini sebelum versi Silhouette ini boleh menggunakannya.</string>
     <string name="cast_remote_error_connectionFailed">Sambungan Cast gagal.</string>
     <string name="cast_remote_error_notConnected">Cast tidak disambungkan.</string>
 </resources>

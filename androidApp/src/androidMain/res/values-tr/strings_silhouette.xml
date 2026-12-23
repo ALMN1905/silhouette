@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Bu cihaz Sync’e eklensin mi?</string>
     <string name="siloSync_showQR">Sync ile kur</string>
     <string name="sync_tabletScan">Telefonunuzda Sync’i açın. Sırasıyla şunları seçin: %1$s, %2$s, %3$s. Bu kodu tarayın. Burada yalnızca onayladığınız hesaplar oturum açar. Kişisel Sync listeniz telefonunuzda kalır.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette bu değişikliği doğrulayamadı. Tekrar denemeden önce kaydedilip kaydedilmediğini görmek için yeniden yükleyin.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette takip değişikliğini doğrulayamadı. Tekrar çevrimiçi olduğunuzda bu diziyi yeniden kontrol edin.</string>
+    <string name="downloads_settings_otherDataFooter">Diğer sunucular veya profiller için ya da Silhouette’ün başka sürümleri tarafından kaydedildi. Bu profilin İndirmeler listesinde görünmez.</string>
+    <string name="profiles_edit_allowancesError">Silhouette, tek tek içeriklere izin verip veremeyeceğinizi kontrol edemedi.</string>
+    <string name="profiles_edit_photoError">Başka bir fotoğraf seçin. Silhouette bu görüntüyü okuyamadı.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotoğraf kaydedildi. Silhouette diğer değişiklikleri doğrulayamadı. Tekrar denemeden önce profili kontrol edin.</string>
+    <string name="profiles_edit_unconfirmed">Tekrar denemeden önce profili kontrol edin. Silhouette değişikliği doğrulayamadı.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette bu sunucuyu unutamadı. Tekrar deneyin.</string>
+    <string name="setup_recovery_stillAppUpdate">Bu sunucu hâlâ Silhouette’ün daha yeni bir sürümünü gerektiriyor.</string>
+    <string name="setup_recovery_titleAppUpdate">Silhouette’ü güncelleyin</string>
+    <string name="update_appRequired">Bu sunucuyu kullanmaya devam etmek için Silhouette’ü güncelleyin.</string>
+    <string name="update_serverRequired">Silhouette’ün bu sürümünün kullanabilmesi için bu sunucunun güncellenmesi gerekiyor.</string>
     <string name="cast_remote_error_connectionFailed">Cast bağlantısı başarısız oldu.</string>
     <string name="cast_remote_error_notConnected">Cast bağlı değil.</string>
 </resources>

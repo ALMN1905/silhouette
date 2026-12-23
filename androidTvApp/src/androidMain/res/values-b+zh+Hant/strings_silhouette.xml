@@ -88,6 +88,18 @@
     <string name="siloSync_reviewDeviceTitle">要將此裝置新增至 Sync 嗎？</string>
     <string name="siloSync_showQR">使用 Sync 設定</string>
     <string name="sync_tabletScan">在你的手機上開啟 Sync。選擇「%1$s」，然後選擇「%2$s」，再選擇「%3$s」。掃描此代碼。只有你核准的帳號會在這裡登入。你的個人 Sync 清單會保留在手機上。</string>
+    <string name="collections_error_unconfirmedChange">Silhouette 無法確認這項變更。請重新載入，確認是否已儲存後再試一次。</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette 無法確認監控變更。恢復連線後，請再次檢查此影集。</string>
+    <string name="downloads_settings_otherDataFooter">為其他伺服器或其他個人檔案儲存，或由其他版本的 Silhouette 儲存。不會出現在此個人檔案的下載項目中。</string>
+    <string name="profiles_edit_allowancesError">Silhouette 無法確認你是否可以允許個別作品。</string>
+    <string name="profiles_edit_photoError">請選擇其他照片。Silhouette 無法讀取這張影像。</string>
+    <string name="profiles_edit_photoUnconfirmed">照片已儲存。Silhouette 無法確認其他變更。請檢查個人檔案，然後再試一次。</string>
+    <string name="profiles_edit_unconfirmed">請檢查個人檔案，然後再試一次。Silhouette 無法確認這項變更。</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette 無法忘記此伺服器。請再試一次。</string>
+    <string name="setup_recovery_stillAppUpdate">此伺服器仍需要較新版本的 Silhouette。</string>
+    <string name="setup_recovery_titleAppUpdate">更新 Silhouette</string>
+    <string name="update_appRequired">請更新 Silhouette 以繼續使用這台伺服器。</string>
+    <string name="update_serverRequired">這台伺服器需要先更新，這個版本的 Silhouette 才能使用。</string>
     <string name="cast_remote_error_connectionFailed">Cast 連線失敗。</string>
     <string name="cast_remote_error_notConnected">Cast 未連線。</string>
 </resources>

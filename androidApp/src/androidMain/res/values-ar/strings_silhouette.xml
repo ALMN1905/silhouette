@@ -98,6 +98,18 @@
     <string name="siloSync_reviewDeviceTitle">هل تريد إضافة هذا الجهاز إلى مزامنة Silhouette؟</string>
     <string name="siloSync_showQR">الإعداد باستخدام Sync</string>
     <string name="sync_tabletScan">على هاتفك، افتح Sync. اختر «%1$s»، ثم «%2$s»، ثم «%3$s». امسح هذا الرمز. لن يُسجَّل الدخول هنا إلا للحسابات التي توافق عليها. تبقى قائمة المزامنة الشخصية على هاتفك.</string>
+    <string name="collections_error_unconfirmedChange">تعذّر على Silhouette تأكيد هذا التغيير. أعد التحميل للتحقق مما إذا كان قد حُفظ قبل المحاولة مرة أخرى.</string>
+    <string name="downloads_error_monitoringUncertain">تعذّر على Silhouette تأكيد تغيير المراقبة. تحقّق من هذا المسلسل مرة أخرى عند عودتك إلى الاتصال.</string>
+    <string name="downloads_settings_otherDataFooter">محفوظة لخوادم أخرى أو ملفات شخصية أخرى أو بواسطة إصدارات أخرى من Silhouette. لا تظهر في «التنزيلات» لهذا الملف الشخصي.</string>
+    <string name="profiles_edit_allowancesError">تعذّر على Silhouette التحقق مما إذا كان بإمكانك السماح بعناوين فردية.</string>
+    <string name="profiles_edit_photoError">اختر صورة أخرى. تعذّر على Silhouette قراءة هذه الصورة.</string>
+    <string name="profiles_edit_photoUnconfirmed">حُفظت الصورة. تعذّر على Silhouette تأكيد التغييرات الأخرى. تحقق من الملف الشخصي قبل المحاولة مرة أخرى.</string>
+    <string name="profiles_edit_unconfirmed">تحقق من الملف الشخصي قبل المحاولة مرة أخرى. تعذّر على Silhouette تأكيد التغيير.</string>
+    <string name="setup_recovery_error_forgetFailed">تعذّر على Silhouette نسيان هذا الخادم. حاول مرة أخرى.</string>
+    <string name="setup_recovery_stillAppUpdate">لا يزال هذا الخادم يتطلب إصدارًا أحدث من Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">تحديث Silhouette</string>
+    <string name="update_appRequired">حدّث Silhouette لمواصلة استخدام هذا الخادم.</string>
+    <string name="update_serverRequired">يجب تحديث هذا الخادم قبل أن يتمكن هذا الإصدار من Silhouette من استخدامه.</string>
     <string name="cast_remote_error_connectionFailed">فشل اتصال Cast.</string>
     <string name="cast_remote_error_notConnected">Cast غير متصل.</string>
 </resources>

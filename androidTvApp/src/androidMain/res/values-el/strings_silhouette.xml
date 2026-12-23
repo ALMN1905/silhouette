@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Προσθήκη αυτής της συσκευής στο Sync;</string>
     <string name="siloSync_showQR">Ρύθμιση με το Sync</string>
     <string name="sync_tabletScan">Στο τηλέφωνό σας, ανοίξτε το Sync. Επιλέξτε «%1$s», έπειτα «%2$s» και, στη συνέχεια, «%3$s». Σαρώστε αυτόν τον κωδικό. Εδώ θα συνδεθούν μόνο οι λογαριασμοί που εγκρίνετε. Η προσωπική λίστα Sync σας παραμένει στο τηλέφωνό σας.</string>
+    <string name="collections_error_unconfirmedChange">Το Silhouette δεν μπόρεσε να επιβεβαιώσει αυτή την αλλαγή. Επιλέξτε «Ανανέωση» για να ελέγξετε αν αποθηκεύτηκε πριν δοκιμάσετε ξανά.</string>
+    <string name="downloads_error_monitoringUncertain">Το Silhouette δεν μπόρεσε να επιβεβαιώσει την αλλαγή παρακολούθησης. Ελέγξτε ξανά αυτή τη σειρά μόλις συνδεθείτε ξανά στο διαδίκτυο.</string>
+    <string name="downloads_settings_otherDataFooter">Αποθηκεύτηκαν για άλλους διακομιστές, για άλλα προφίλ ή από άλλες εκδόσεις του Silhouette. Δεν εμφανίζονται στις Λήψεις για αυτό το προφίλ.</string>
+    <string name="profiles_edit_allowancesError">Το Silhouette δεν μπόρεσε να ελέγξει αν μπορείτε να επιτρέψετε μεμονωμένους τίτλους.</string>
+    <string name="profiles_edit_photoError">Επιλέξτε άλλη φωτογραφία. Το Silhouette δεν μπόρεσε να διαβάσει αυτή την εικόνα.</string>
+    <string name="profiles_edit_photoUnconfirmed">Η φωτογραφία αποθηκεύτηκε. Το Silhouette δεν μπόρεσε να επιβεβαιώσει τις υπόλοιπες αλλαγές. Ελέγξτε το προφίλ πριν δοκιμάσετε ξανά.</string>
+    <string name="profiles_edit_unconfirmed">Ελέγξτε το προφίλ πριν δοκιμάσετε ξανά. Το Silhouette δεν μπόρεσε να επιβεβαιώσει την αλλαγή.</string>
+    <string name="setup_recovery_error_forgetFailed">Το Silhouette δεν μπόρεσε να αφαιρέσει αυτόν τον διακομιστή. Δοκιμάστε ξανά.</string>
+    <string name="setup_recovery_stillAppUpdate">Αυτός ο διακομιστής εξακολουθεί να απαιτεί νεότερη έκδοση του Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Ενημέρωση του Silhouette</string>
+    <string name="update_appRequired">Ενημερώστε το Silhouette για να συνεχίσετε να χρησιμοποιείτε αυτόν τον διακομιστή.</string>
+    <string name="update_serverRequired">Αυτός ο διακομιστής πρέπει να ενημερωθεί για να μπορεί να τον χρησιμοποιήσει αυτή η έκδοση του Silhouette.</string>
     <string name="cast_remote_error_connectionFailed">Η σύνδεση Cast απέτυχε.</string>
     <string name="cast_remote_error_notConnected">Το Cast δεν είναι συνδεδεμένο.</string>
 </resources>

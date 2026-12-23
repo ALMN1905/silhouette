@@ -89,6 +89,18 @@
     <string name="siloSync_reviewDeviceTitle">Kas lisada see seade Synci?</string>
     <string name="siloSync_showQR">Seadista Synciga</string>
     <string name="sync_tabletScan">Avage oma telefonis Sync. Valige jaotis „%1$s“, seejärel menüü „%2$s“ ja seejärel toiming „%3$s“. Skannige see kood. Siin logivad sisse ainult kontod, mille te kinnitate. Teie isiklik Synci loend jääb teie telefoni.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette ei saanud seda muudatust kinnitada. Enne uuesti proovimist laadige uuesti, et kontrollida, kas see salvestati.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette ei saanud jälgimise muudatust kinnitada. Kontrollige seda sarja uuesti, kui olete taas võrgus.</string>
+    <string name="downloads_settings_otherDataFooter">Salvestatud teiste serverite või teiste profiilide jaoks või Silhouette muude versioonidega. Neid ei kuvata selle profiili jaotises „Allalaadimised“.</string>
+    <string name="profiles_edit_allowancesError">Silhouette ei saanud kontrollida, kas te saate üksikuid pealkirju lubada.</string>
+    <string name="profiles_edit_photoError">Valige mõni teine foto. Silhouette ei saanud seda pilti lugeda.</string>
+    <string name="profiles_edit_photoUnconfirmed">Foto salvestati. Silhouette ei saanud teisi muudatusi kinnitada. Enne uuesti proovimist kontrollige profiili.</string>
+    <string name="profiles_edit_unconfirmed">Enne uuesti proovimist kontrollige profiili. Silhouette ei saanud muudatust kinnitada.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette ei suutnud seda serverit unustada. Proovige uuesti.</string>
+    <string name="setup_recovery_stillAppUpdate">See server nõuab endiselt Silhouette uuemat versiooni.</string>
+    <string name="setup_recovery_titleAppUpdate">Värskendage Silhouette</string>
+    <string name="update_appRequired">Selle serveri kasutamise jätkamiseks värskendage Silhouette rakendust.</string>
+    <string name="update_serverRequired">Seda serverit tuleb värskendada, enne kui see Silhouette versioon saab seda kasutada.</string>
     <string name="cast_remote_error_connectionFailed">Casti ühendus ebaõnnestus.</string>
     <string name="cast_remote_error_notConnected">Cast pole ühendatud.</string>
 </resources>

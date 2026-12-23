@@ -92,6 +92,18 @@
     <string name="siloSync_reviewDeviceTitle">Vai pievienot šo ierīci Sync?</string>
     <string name="siloSync_showQR">Iestatīt ar Sync</string>
     <string name="sync_tabletScan">Savā tālrunī atveriet Sync. Izvēlieties sadaļu „%1$s”, pēc tam izvēlni „%2$s” un pēc tam opciju „%3$s”. Skenējiet šo kodu. Šeit pierakstīsies tikai tie konti, kurus apstiprināsiet. Jūsu personiskais Sync saraksts paliek jūsu tālrunī.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette neizdevās apstiprināt šīs izmaiņas. Pirms atkārtota mēģinājuma ielādējiet vēlreiz, lai pārbaudītu, vai tās tika saglabātas.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette neizdevās apstiprināt pārraudzības izmaiņas. Pārbaudiet šo seriālu vēlreiz, kad atkal būsiet tiešsaistē.</string>
+    <string name="downloads_settings_otherDataFooter">Saglabāti citiem serveriem, citiem profiliem vai citās Silhouette versijās. Šim profilam tie netiek rādīti sadaļā „Lejupielādes”.</string>
+    <string name="profiles_edit_allowancesError">Silhouette neizdevās pārbaudīt, vai varat atļaut atsevišķus nosaukumus.</string>
+    <string name="profiles_edit_photoError">Izvēlieties citu fotoattēlu. Silhouette neizdevās nolasīt šo attēlu.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotoattēls tika saglabāts. Silhouette neizdevās apstiprināt pārējās izmaiņas. Pirms mēģināt vēlreiz, pārbaudiet profilu.</string>
+    <string name="profiles_edit_unconfirmed">Pirms mēģināt vēlreiz, pārbaudiet profilu. Silhouette neizdevās apstiprināt izmaiņas.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette neizdevās aizmirst šo serveri. Mēģiniet vēlreiz.</string>
+    <string name="setup_recovery_stillAppUpdate">Šim serverim joprojām nepieciešama jaunāka Silhouette versija.</string>
+    <string name="setup_recovery_titleAppUpdate">Atjauniniet Silhouette</string>
+    <string name="update_appRequired">Atjauniniet Silhouette, lai turpinātu izmantot šo serveri.</string>
+    <string name="update_serverRequired">Šis serveris ir jāatjaunina, lai šī Silhouette versija varētu to izmantot.</string>
     <string name="cast_remote_error_connectionFailed">Neizdevās izveidot Cast savienojumu.</string>
     <string name="cast_remote_error_notConnected">Cast savienojums nav izveidots.</string>
 </resources>

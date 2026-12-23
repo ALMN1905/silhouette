@@ -94,6 +94,18 @@
     <string name="siloSync_reviewDeviceTitle">Додати цей пристрій до Sync?</string>
     <string name="siloSync_showQR">Налаштувати через Sync</string>
     <string name="sync_tabletScan">На телефоні відкрийте Sync. Виберіть «%1$s», потім «%2$s», а потім «%3$s». Відскануйте цей код. Тут увійдуть лише ті облікові записи, які ви схвалите. Ваш особистий список Sync залишиться на телефоні.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette не вдалося підтвердити цю зміну. Перезавантажте, щоб перевірити, чи її збережено, перш ніж спробувати ще раз.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette не вдалося підтвердити зміну відстеження. Перевірте цей серіал ще раз, коли знову будете онлайн.</string>
+    <string name="downloads_settings_otherDataFooter">Збережено для інших серверів, інших профілів або іншими версіями Silhouette. Ці дані не відображаються в розділі «Завантаження» цього профілю.</string>
+    <string name="profiles_edit_allowancesError">Silhouette не вдалося перевірити, чи можна дозволяти окремі назви.</string>
+    <string name="profiles_edit_photoError">Виберіть інше фото. Silhouette не вдалося прочитати це зображення.</string>
+    <string name="profiles_edit_photoUnconfirmed">Фото збережено. Silhouette не вдалося підтвердити інші зміни. Перевірте профіль, перш ніж спробувати ще раз.</string>
+    <string name="profiles_edit_unconfirmed">Перевірте профіль, перш ніж спробувати ще раз. Silhouette не вдалося підтвердити зміну.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette не вдалося забути цей сервер. Спробуйте ще раз.</string>
+    <string name="setup_recovery_stillAppUpdate">Цьому серверу досі потрібна новіша версія Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Оновіть Silhouette</string>
+    <string name="update_appRequired">Оновіть Silhouette, щоб і далі користуватися цим сервером.</string>
+    <string name="update_serverRequired">Цей сервер потрібно оновити, перш ніж ця версія Silhouette зможе ним користуватися.</string>
     <string name="cast_remote_error_connectionFailed">Не вдалося встановити з’єднання Cast.</string>
     <string name="cast_remote_error_notConnected">Cast не під’єднано.</string>
 </resources>

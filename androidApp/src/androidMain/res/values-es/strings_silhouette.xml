@@ -92,6 +92,18 @@
     <string name="siloSync_reviewDeviceTitle">¿Añadir este dispositivo a Sync?</string>
     <string name="siloSync_showQR">Configurar con Sync</string>
     <string name="sync_tabletScan">En tu teléfono, abre Sync. Elige %1$s, luego %2$s y después %3$s. Escanea este código. Solo las cuentas que apruebes iniciarán sesión aquí. Tu lista personal de Sync se queda en tu teléfono.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette no pudo confirmar este cambio. Recarga para comprobar si se guardó antes de volver a intentarlo.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette no pudo confirmar el cambio de supervisión. Vuelve a revisar esta serie cuando tengas conexión.</string>
+    <string name="downloads_settings_otherDataFooter">Guardados para otros servidores, otros perfiles o por otras versiones de Silhouette. No aparecen en Descargas para este perfil.</string>
+    <string name="profiles_edit_allowancesError">Silhouette no pudo comprobar si puedes permitir títulos concretos.</string>
+    <string name="profiles_edit_photoError">Elige otra foto. Silhouette no pudo leer esta imagen.</string>
+    <string name="profiles_edit_photoUnconfirmed">Se guardó la foto. Silhouette no pudo confirmar los demás cambios. Revisa el perfil antes de volver a intentarlo.</string>
+    <string name="profiles_edit_unconfirmed">Revisa el perfil antes de volver a intentarlo. Silhouette no pudo confirmar el cambio.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette no pudo olvidar este servidor. Vuelve a intentarlo.</string>
+    <string name="setup_recovery_stillAppUpdate">Este servidor sigue necesitando una versión más reciente de Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Actualiza Silhouette</string>
+    <string name="update_appRequired">Actualiza Silhouette para seguir usando este servidor.</string>
+    <string name="update_serverRequired">Hay que actualizar este servidor para que esta versión de Silhouette pueda usarlo.</string>
     <string name="cast_remote_error_connectionFailed">Falló la conexión de Cast.</string>
     <string name="cast_remote_error_notConnected">Cast no está conectado.</string>
 </resources>

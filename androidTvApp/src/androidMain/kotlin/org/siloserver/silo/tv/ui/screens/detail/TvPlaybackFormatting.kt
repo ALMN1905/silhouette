@@ -19,6 +19,7 @@ import org.siloserver.silo.model.playback.isUnplayableSubtitle
 import org.siloserver.silo.model.playback.resolveAutoSubtitle
 import org.siloserver.silo.model.playback.selectedCandidate
 import org.siloserver.silo.player.DolbyVisionDetection
+import org.siloserver.silo.player.meaningfulAudioTitle
 import org.siloserver.silo.tv.ui.navigation.TvSubtitleLaunchSelection
 import org.siloserver.silo.playback.subtitleLabelIndicatesHearingImpaired
 import java.util.Locale
@@ -439,7 +440,7 @@ object TvPlaybackFormatting {
      *  title → "Track N". */
     private fun audioTitle(track: AudioTrack, ordinal: Int, text: TvPlaybackText): String =
         languageDisplayName(track.language)
-            ?: usefulAudioTitle(track.title)
+            ?: usefulAudioTitle(track)
             ?: text.track(LocaleFormat.integer(ordinal + 1))
 
     /** Pill-value summary. Mirrors tvOS `audioSummary`:
@@ -486,7 +487,7 @@ object TvPlaybackFormatting {
         // track falls back to its title for audioTitle, which then rejected the
         // qualifier and dropped the only thing naming it ("Director Commentary"
         // with no language rendered as bare "AAC · Stereo").
-        val qualifier = usefulAudioTitle(track.title)?.takeIf { !summary.contains(it) && !namesLanguage(it, track.language) }
+        val qualifier = usefulAudioTitle(track)?.takeIf { !summary.contains(it) }
         return buildString {
             append(summary)
             audioBitrateLabel(track, text)?.let { append(" · ").append(it) }
@@ -525,8 +526,8 @@ object TvPlaybackFormatting {
      *  isn't already the row title), codec, layout, Default, Preferred. */
     private fun audioDetail(track: AudioTrack, ordinal: Int, version: FileVersion?, text: TvPlaybackText): String {
         val tokens = buildList {
-            usefulAudioTitle(track.title)
-                ?.takeIf { it != audioTitle(track, ordinal, text) && !namesLanguage(it, track.language) }
+            usefulAudioTitle(track)
+                ?.takeIf { it != audioTitle(track, ordinal, text) && it != compactAudioLayout(track, text) }
                 ?.let { add(it) }
             normalizedAudioCodec(track.codec)?.let { add(it) }
             compactAudioLayout(track, text)?.let { add(it) }
@@ -974,15 +975,8 @@ object TvPlaybackFormatting {
         }
     }
 
-    private fun usefulAudioTitle(title: String?): String? {
-        val trimmed = nonEmpty(title) ?: return null
-        val lowered = trimmed.lowercase(Locale.US)
-        val technicalTerms = listOf(
-            "atsc", "a/52", "ac-3", "e-ac-3", "eac3", "truehd", "dts", "aac", "flac",
-        )
-        if (technicalTerms.any { lowered.contains(it) }) return null
-        return displayTitle(trimmed)
-    }
+    private fun usefulAudioTitle(track: AudioTrack): String? =
+        meaningfulAudioTitle(track.title, track.language, LocaleFormat.interfaceLocale())
 
     /**
      * [title] is [language]'s name, in the interface language or in English:

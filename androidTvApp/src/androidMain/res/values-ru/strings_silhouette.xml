@@ -94,6 +94,17 @@
     <string name="siloSync_reviewDeviceTitle">Добавить это устройство в Sync?</string>
     <string name="siloSync_showQR">Настроить через Sync</string>
     <string name="sync_tabletScan">На телефоне откройте Sync. Выберите «%1$s», затем «%2$s», затем «%3$s». Отсканируйте этот код. Здесь будет выполнен вход только в одобренные вами аккаунты. Ваш личный список Sync останется на телефоне.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette не удалось подтвердить это изменение. Обновите данные и проверьте, сохранилось ли оно, прежде чем повторить попытку.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette не удалось подтвердить изменение отслеживания. Проверьте этот сериал ещё раз, когда вернётесь в сеть.</string>
+    <string name="downloads_settings_otherDataFooter">Сохранены для других серверов, других профилей или другими версиями Silhouette. Не отображаются в разделе «Загрузки» для этого профиля.</string>
+    <string name="profiles_edit_allowancesError">Silhouette не удалось проверить, можно ли разрешать отдельные тайтлы.</string>
+    <string name="profiles_edit_photoError">Выберите другое фото. Silhouette не удалось прочитать это изображение.</string>
+    <string name="profiles_edit_photoUnconfirmed">Фото сохранено. Silhouette не удалось подтвердить остальные изменения. Проверьте профиль, прежде чем повторить попытку.</string>
+    <string name="profiles_edit_unconfirmed">Проверьте профиль, прежде чем повторить попытку. Silhouette не удалось подтвердить изменение.</string>
+    <string name="setup_recovery_stillAppUpdate">Этому серверу по-прежнему требуется более новая версия Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Обновите Silhouette</string>
+    <string name="update_appRequired">Обновите Silhouette, чтобы продолжить пользоваться этим сервером.</string>
+    <string name="update_serverRequired">Этот сервер нужно обновить, прежде чем эта версия Silhouette сможет с ним работать.</string>
     <string name="cast_remote_error_connectionFailed">Не удалось подключиться через Cast.</string>
     <string name="cast_remote_error_notConnected">Нет подключения Cast.</string>
 </resources>

@@ -325,6 +325,7 @@ fun TvSettingsScreen(
         onUseProfileSetting = viewModel::onUseProfileSetting,
         seekIntervals = viewModel.seekIntervals,
         connectionSpeed = viewModel.connectionSpeed,
+        directDeviceLimitReached = viewModel.directDeviceLimitReached.collectAsState().value,
         onSubtitleModeChanged = viewModel::onSubtitleModeChanged,
         onSubtitleLanguageChanged = viewModel::onSubtitleLanguageChanged,
         onMetadataLanguageChanged = viewModel::onMetadataLanguageChanged,
@@ -478,6 +479,7 @@ private fun SettingsSplitLayout(
     onUseProfileSetting: (String) -> Unit,
     seekIntervals: SeekIntervalSettingsModel? = null,
     connectionSpeed: ConnectionSpeedSettingsModel? = null,
+    directDeviceLimitReached: Boolean = false,
     onSubtitleModeChanged: (SubtitleMode) -> Unit,
     onSubtitleLanguageChanged: (String) -> Unit,
     onMetadataLanguageChanged: (String) -> Unit,
@@ -564,6 +566,7 @@ private fun SettingsSplitLayout(
             onUseProfileSetting = onUseProfileSetting,
             seekIntervals = seekIntervals,
             connectionSpeed = connectionSpeed,
+            directDeviceLimitReached = directDeviceLimitReached,
             onSubtitleModeChanged = onSubtitleModeChanged,
             onSubtitleLanguageChanged = onSubtitleLanguageChanged,
             onMetadataLanguageChanged = onMetadataLanguageChanged,
@@ -840,6 +843,7 @@ private fun SettingsDetailPane(
     onUseProfileSetting: (String) -> Unit,
     seekIntervals: SeekIntervalSettingsModel? = null,
     connectionSpeed: ConnectionSpeedSettingsModel? = null,
+    directDeviceLimitReached: Boolean = false,
     onSubtitleModeChanged: (SubtitleMode) -> Unit,
     onSubtitleLanguageChanged: (String) -> Unit,
     onMetadataLanguageChanged: (String) -> Unit,
@@ -915,6 +919,7 @@ private fun SettingsDetailPane(
                         onUseProfileSetting = onUseProfileSetting,
                         seekIntervals = seekIntervals,
                         connectionSpeed = connectionSpeed,
+                        directDeviceLimitReached = directDeviceLimitReached,
                     )
                     TvSettingsCategory.Subtitles -> TvSubtitleSettingsPane(
                         state = state,
@@ -1383,6 +1388,7 @@ private fun TvPlaybackSettingsPane(
     onUseProfileSetting: (String) -> Unit,
     seekIntervals: SeekIntervalSettingsModel? = null,
     connectionSpeed: ConnectionSpeedSettingsModel? = null,
+    directDeviceLimitReached: Boolean = false,
 ) {
     var activePicker by remember { mutableStateOf<PlaybackPicker?>(null) }
     var showAdvanced by rememberSaveable { mutableStateOf(false) }
@@ -1524,12 +1530,12 @@ private fun TvPlaybackSettingsPane(
                         SettingsFooterText(text = stringResource(CommonR.string.settings_learnedLimit_resetFailed))
                     }
                 }
-                if (connectionState?.visible == true) {
-                    TvConnectionSettingsRows(
-                        state = connectionState.shownIn(state.bufferingQualityMode, state.learnedLimit),
-                        onTestSpeed = { connectionSpeed?.testSpeed() },
-                    )
-                }
+                TvConnectionSettingsRows(
+                    speed = connectionState?.takeIf { it.visible }
+                        ?.shownIn(state.bufferingQualityMode, state.learnedLimit),
+                    directDeviceLimitReached = directDeviceLimitReached,
+                    onTestSpeed = { connectionSpeed?.testSpeed() },
+                )
             }
         }
         item {

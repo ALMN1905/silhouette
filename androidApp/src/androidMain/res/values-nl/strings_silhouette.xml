@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Dit apparaat toevoegen aan Sync?</string>
     <string name="siloSync_showQR">Instellen met Sync</string>
     <string name="sync_tabletScan">Open Sync op je telefoon. Kies %1$s, dan %2$s en daarna %3$s. Scan deze code. Alleen accounts die je goedkeurt, worden hier ingelogd. Je persoonlijke Sync-lijst blijft op je telefoon.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette kan deze wijziging niet bevestigen. Laad opnieuw om te controleren of ze is opgeslagen voordat je het nog eens probeert.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette kan de wijziging in het volgen niet bevestigen. Controleer deze serie opnieuw zodra je weer online bent.</string>
+    <string name="downloads_settings_otherDataFooter">Opgeslagen voor andere servers, andere profielen of door andere versies van Silhouette. Deze gegevens verschijnen niet in Downloads voor dit profiel.</string>
+    <string name="profiles_edit_allowancesError">Silhouette kan niet controleren of je afzonderlijke titels kunt toestaan.</string>
+    <string name="profiles_edit_photoError">Kies een andere foto. Silhouette kan deze afbeelding niet lezen.</string>
+    <string name="profiles_edit_photoUnconfirmed">De foto is opgeslagen. Silhouette kan de andere wijzigingen niet bevestigen. Controleer het profiel voordat je het opnieuw probeert.</string>
+    <string name="profiles_edit_unconfirmed">Controleer het profiel voordat je het opnieuw probeert. Silhouette kan de wijziging niet bevestigen.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette kan deze server niet vergeten. Probeer het opnieuw.</string>
+    <string name="setup_recovery_stillAppUpdate">Deze server vereist nog steeds een nieuwere versie van Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Silhouette bijwerken</string>
+    <string name="update_appRequired">Werk Silhouette bij om deze server te blijven gebruiken.</string>
+    <string name="update_serverRequired">Deze server moet worden bijgewerkt voordat deze versie van Silhouette hem kan gebruiken.</string>
     <string name="cast_remote_error_connectionFailed">Cast-verbinding is mislukt.</string>
     <string name="cast_remote_error_notConnected">Cast is niet verbonden.</string>
 </resources>

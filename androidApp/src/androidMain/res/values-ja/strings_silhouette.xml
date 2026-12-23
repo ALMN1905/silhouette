@@ -86,6 +86,17 @@
     <string name="siloSync_reviewDeviceTitle">このデバイスをSyncに追加しますか？</string>
     <string name="siloSync_showQR">Syncで設定</string>
     <string name="sync_tabletScan">スマートフォンでSyncを開き、「%1$s」、「%2$s」、「%3$s」の順に選択して、このコードをスキャンしてください。承認したアカウントのみがここでサインインします。個人のSyncリストはスマートフォンに残ります。</string>
+    <string name="collections_error_unconfirmedChange">Silhouetteはこの変更を確認できませんでした。もう一度お試しになる前に、再読み込みして保存されたかどうかを確認してください。</string>
+    <string name="downloads_error_monitoringUncertain">Silhouetteは監視設定の変更を確認できませんでした。オンラインに戻ったら、このシリーズをもう一度確認してください。</string>
+    <string name="downloads_settings_otherDataFooter">他のサーバーや他のプロフィール用に、またはSilhouetteの他のバージョンによって保存されたデータです。このプロフィールのダウンロードには表示されません。</string>
+    <string name="profiles_edit_allowancesError">Silhouetteは作品ごとの許可を設定できるかどうかを確認できませんでした。</string>
+    <string name="profiles_edit_photoError">別の写真を選択してください。Silhouetteはこの画像を読み込めませんでした。</string>
+    <string name="profiles_edit_photoUnconfirmed">写真は保存されました。Silhouetteはほかの変更を確認できませんでした。プロフィールを確認してから、もう一度お試しください。</string>
+    <string name="profiles_edit_unconfirmed">プロフィールを確認してから、もう一度お試しください。Silhouetteは変更を確認できませんでした。</string>
+    <string name="setup_recovery_stillAppUpdate">このサーバーには引き続き新しいバージョンのSilhouetteが必要です。</string>
+    <string name="setup_recovery_titleAppUpdate">Silhouetteをアップデート</string>
+    <string name="update_appRequired">このサーバーを引き続き使用するには、Silhouetteをアップデートしてください。</string>
+    <string name="update_serverRequired">このバージョンのSilhouetteで使用するには、このサーバーをアップデートする必要があります。</string>
     <string name="cast_remote_error_connectionFailed">Castに接続できませんでした。</string>
     <string name="cast_remote_error_notConnected">Castが接続されていません。</string>
 </resources>

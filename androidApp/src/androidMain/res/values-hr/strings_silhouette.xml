@@ -91,6 +91,17 @@
     <string name="siloSync_reviewDeviceTitle">Želite li dodati ovaj uređaj u Sync?</string>
     <string name="siloSync_showQR">Postavi pomoću Synca</string>
     <string name="sync_tabletScan">Na telefonu otvorite Sync. Odaberite „%1$s“, zatim „%2$s“, a zatim „%3$s“. Skenirajte ovaj kod. Ovdje će se prijaviti samo računi koje odobrite. Vaš osobni popis Synca ostaje na telefonu.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette nije mogao potvrditi ovu promjenu. Ponovno učitajte kako biste provjerili je li spremljena prije ponovnog pokušaja.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette nije mogao potvrditi promjenu praćenja. Ponovno provjerite ovu seriju kada se vratite na mrežu.</string>
+    <string name="downloads_settings_otherDataFooter">Spremljeno za druge poslužitelje, druge profile ili iz drugih verzija aplikacije Silhouette. Ne prikazuje se u Preuzimanjima za ovaj profil.</string>
+    <string name="profiles_edit_allowancesError">Silhouette nije mogao provjeriti možete li dopustiti pojedinačne naslove.</string>
+    <string name="profiles_edit_photoError">Odaberite drugu fotografiju. Silhouette nije mogao pročitati ovu sliku.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotografija je spremljena. Silhouette nije mogao potvrditi ostale promjene. Provjerite profil prije ponovnog pokušaja.</string>
+    <string name="profiles_edit_unconfirmed">Provjerite profil prije ponovnog pokušaja. Silhouette nije mogao potvrditi promjenu.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette nije mogao zaboraviti ovaj poslužitelj. Pokušajte ponovno.</string>
+    <string name="setup_recovery_stillAppUpdate">Ovaj poslužitelj i dalje zahtijeva noviju verziju aplikacije Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Ažurirajte Silhouette</string>
+    <string name="update_appRequired">Ažurirajte Silhouette da biste nastavili koristiti ovaj poslužitelj.</string>
     <string name="cast_remote_error_connectionFailed">Povezivanje putem Casta nije uspjelo.</string>
     <string name="cast_remote_error_notConnected">Cast nije povezan.</string>
 </resources>

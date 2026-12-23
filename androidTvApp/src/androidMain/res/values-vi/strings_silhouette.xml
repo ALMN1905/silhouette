@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Thêm thiết bị này vào Sync?</string>
     <string name="siloSync_showQR">Thiết lập bằng Sync</string>
     <string name="sync_tabletScan">Trên điện thoại, mở Sync. Chọn %1$s, rồi %2$s, rồi %3$s. Quét mã này. Chỉ những tài khoản bạn phê duyệt mới đăng nhập tại đây. Danh sách Sync cá nhân của bạn vẫn ở trên điện thoại.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette không thể xác nhận thay đổi này. Tải lại để kiểm tra xem thay đổi đã được lưu chưa trước khi thử lại.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette không thể xác nhận thay đổi theo dõi. Kiểm tra lại phim bộ này khi bạn trực tuyến trở lại.</string>
+    <string name="downloads_settings_otherDataFooter">Được lưu cho máy chủ khác, hồ sơ khác hoặc bởi phiên bản Silhouette khác. Dữ liệu này không xuất hiện trong Tải xuống cho hồ sơ này.</string>
+    <string name="profiles_edit_allowancesError">Silhouette không thể kiểm tra xem bạn có thể cho phép từng nội dung riêng lẻ hay không.</string>
+    <string name="profiles_edit_photoError">Chọn ảnh khác. Silhouette không thể đọc ảnh này.</string>
+    <string name="profiles_edit_photoUnconfirmed">Đã lưu ảnh. Silhouette không thể xác nhận các thay đổi khác. Kiểm tra hồ sơ trước khi thử lại.</string>
+    <string name="profiles_edit_unconfirmed">Kiểm tra hồ sơ trước khi thử lại. Silhouette không thể xác nhận thay đổi.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette không thể quên máy chủ này. Vui lòng thử lại.</string>
+    <string name="setup_recovery_stillAppUpdate">Máy chủ này vẫn yêu cầu phiên bản Silhouette mới hơn.</string>
+    <string name="setup_recovery_titleAppUpdate">Cập nhật Silhouette</string>
+    <string name="update_appRequired">Cập nhật Silhouette để tiếp tục dùng máy chủ này.</string>
+    <string name="update_serverRequired">Máy chủ này cần được cập nhật trước khi phiên bản Silhouette này có thể sử dụng.</string>
     <string name="cast_remote_error_connectionFailed">Kết nối Cast không thành công.</string>
     <string name="cast_remote_error_notConnected">Cast chưa kết nối.</string>
 </resources>

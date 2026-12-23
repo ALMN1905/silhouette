@@ -88,6 +88,18 @@
     <string name="siloSync_reviewDeviceTitle">เพิ่มอุปกรณ์นี้ใน Sync ไหม</string>
     <string name="siloSync_showQR">ตั้งค่าด้วย Sync</string>
     <string name="sync_tabletScan">ในโทรศัพท์ เปิด Sync แล้วเลือก “%1$s” จากนั้นเลือก “%2$s” แล้วเลือก “%3$s” สแกนโค้ดนี้ เฉพาะบัญชีที่คุณอนุมัติเท่านั้นที่จะลงชื่อเข้าใช้ที่นี่ รายการ Sync ส่วนตัวจะยังอยู่ในโทรศัพท์ของคุณ</string>
+    <string name="collections_error_unconfirmedChange">Silhouette ยืนยันการเปลี่ยนแปลงนี้ไม่ได้ โหลดซ้ำเพื่อตรวจสอบว่าบันทึกแล้วหรือไม่ก่อนลองอีกครั้ง</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette ยืนยันการเปลี่ยนแปลงการติดตามไม่ได้ โปรดตรวจสอบซีรีส์นี้อีกครั้งเมื่อกลับมาออนไลน์</string>
+    <string name="downloads_settings_otherDataFooter">บันทึกไว้สำหรับเซิร์ฟเวอร์อื่น โปรไฟล์อื่น หรือโดย Silhouette เวอร์ชันอื่น ข้อมูลนี้จะไม่แสดงในการดาวน์โหลดของโปรไฟล์นี้</string>
+    <string name="profiles_edit_allowancesError">Silhouette ตรวจสอบไม่ได้ว่าคุณอนุญาตเรื่องเป็นรายเรื่องได้หรือไม่</string>
+    <string name="profiles_edit_photoError">เลือกรูปภาพอื่น Silhouette อ่านรูปภาพนี้ไม่ได้</string>
+    <string name="profiles_edit_photoUnconfirmed">บันทึกรูปภาพแล้ว Silhouette ยืนยันการเปลี่ยนแปลงอื่นไม่ได้ ตรวจสอบโปรไฟล์ก่อนลองอีกครั้ง</string>
+    <string name="profiles_edit_unconfirmed">ตรวจสอบโปรไฟล์ก่อนลองอีกครั้ง Silhouette ยืนยันการเปลี่ยนแปลงไม่ได้</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette ลืมเซิร์ฟเวอร์นี้ไม่ได้ โปรดลองอีกครั้ง</string>
+    <string name="setup_recovery_stillAppUpdate">เซิร์ฟเวอร์นี้ยังต้องใช้ Silhouette เวอร์ชันที่ใหม่กว่า</string>
+    <string name="setup_recovery_titleAppUpdate">อัปเดต Silhouette</string>
+    <string name="update_appRequired">อัปเดต Silhouette เพื่อใช้เซิร์ฟเวอร์นี้ต่อ</string>
+    <string name="update_serverRequired">ต้องอัปเดตเซิร์ฟเวอร์นี้ก่อน Silhouette เวอร์ชันนี้จึงจะใช้งานได้</string>
     <string name="cast_remote_error_connectionFailed">การเชื่อมต่อ Cast ล้มเหลว</string>
     <string name="cast_remote_error_notConnected">Cast ไม่ได้เชื่อมต่ออยู่</string>
 </resources>

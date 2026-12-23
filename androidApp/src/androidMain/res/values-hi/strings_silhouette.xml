@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">यह डिवाइस Sync में जोड़ें?</string>
     <string name="siloSync_showQR">Sync से सेट अप करें</string>
     <string name="sync_tabletScan">अपने फ़ोन पर Sync खोलें। “%1$s”, फिर “%2$s”, फिर “%3$s” चुनें। यह कोड स्कैन करें। यहाँ सिर्फ़ वही खाते साइन इन होंगे, जिन्हें आप मंज़ूरी दें। आपकी निजी Sync सूची आपके फ़ोन पर ही रहेगी।</string>
+    <string name="collections_error_unconfirmedChange">Silhouette इस बदलाव की पुष्टि नहीं कर सका। फिर से कोशिश करने से पहले, फिर से लोड करके देखें कि यह सेव हुआ था या नहीं।</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette मॉनिटरिंग में हुए बदलाव की पुष्टि नहीं कर सका। ऑनलाइन वापस आने पर इस सीरीज़ को फिर से जाँचें।</string>
+    <string name="downloads_settings_otherDataFooter">अन्य सर्वरों या अन्य प्रोफ़ाइलों के लिए, या Silhouette के अन्य वर्शन द्वारा सेव किया गया। यह इस प्रोफ़ाइल के डाउनलोड में नहीं दिखता।</string>
+    <string name="profiles_edit_allowancesError">Silhouette यह जाँच नहीं कर सका कि अलग-अलग टाइटल को अनुमति दी जा सकती है या नहीं।</string>
+    <string name="profiles_edit_photoError">कोई दूसरी फ़ोटो चुनें। Silhouette इस इमेज को पढ़ नहीं सका।</string>
+    <string name="profiles_edit_photoUnconfirmed">फ़ोटो सेव हो गई। Silhouette बाकी बदलावों की पुष्टि नहीं कर सका। फिर से कोशिश करने से पहले प्रोफ़ाइल जाँचें।</string>
+    <string name="profiles_edit_unconfirmed">फिर से कोशिश करने से पहले प्रोफ़ाइल जाँचें। Silhouette बदलाव की पुष्टि नहीं कर सका।</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette इस सर्वर को भूल नहीं सका। फिर से कोशिश करें।</string>
+    <string name="setup_recovery_stillAppUpdate">इस सर्वर के लिए अब भी Silhouette का नया वर्शन ज़रूरी है।</string>
+    <string name="setup_recovery_titleAppUpdate">Silhouette अपडेट करें</string>
+    <string name="update_appRequired">इस सर्वर का इस्तेमाल जारी रखने के लिए Silhouette अपडेट करें।</string>
+    <string name="update_serverRequired">Silhouette के इस वर्शन से इस सर्वर का इस्तेमाल करने से पहले सर्वर को अपडेट करना होगा।</string>
     <string name="cast_remote_error_connectionFailed">Cast से कनेक्ट नहीं हो सका।</string>
     <string name="cast_remote_error_notConnected">Cast कनेक्ट नहीं है।</string>
 </resources>

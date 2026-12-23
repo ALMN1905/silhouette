@@ -87,6 +87,17 @@
     <string name="siloSync_reviewDeviceTitle">Hozzáadja ezt az eszközt a Sync szolgáltatáshoz?</string>
     <string name="siloSync_showQR">Beállítás a Sync segítségével</string>
     <string name="sync_tabletScan">A telefonján nyissa meg a Syncet. Válassza egymás után a következőket: %1$s, %2$s, %3$s. Olvassa be ezt a kódot. Itt csak az Ön által jóváhagyott fiókok jelentkeznek be. A személyes Sync-lista a telefonján marad.</string>
+    <string name="collections_error_unconfirmedChange">A Silhouette nem tudta megerősíteni ezt a módosítást. Az újbóli próbálkozás előtt töltse újra, és ellenőrizze, hogy mentésre került-e.</string>
+    <string name="downloads_error_monitoringUncertain">A Silhouette nem tudta megerősíteni a figyelés módosítását. Ellenőrizze újra ezt a sorozatot, ha ismét online lesz.</string>
+    <string name="downloads_settings_otherDataFooter">Más szerverekhez vagy más profilokhoz, illetve a Silhouette más verzióival mentve. Ennél a profilnál nem jelenik meg a Letöltések között.</string>
+    <string name="profiles_edit_allowancesError">A Silhouette nem tudta ellenőrizni, hogy engedélyezhet-e egyes címeket.</string>
+    <string name="profiles_edit_photoError">Válasszon másik fotót. A Silhouette nem tudta beolvasni ezt a képet.</string>
+    <string name="profiles_edit_photoUnconfirmed">A fotó mentve. A Silhouette nem tudta megerősíteni a többi módosítást. Az újrapróbálkozás előtt ellenőrizze a profilt.</string>
+    <string name="profiles_edit_unconfirmed">Az újrapróbálkozás előtt ellenőrizze a profilt. A Silhouette nem tudta megerősíteni a módosítást.</string>
+    <string name="setup_recovery_stillAppUpdate">Ehhez a szerverhez továbbra is a Silhouette újabb verziója szükséges.</string>
+    <string name="setup_recovery_titleAppUpdate">A Silhouette frissítése</string>
+    <string name="update_appRequired">Frissítse a Silhouette-et, hogy továbbra is használhassa ezt a szervert.</string>
+    <string name="update_serverRequired">Ezt a szervert frissíteni kell, mielőtt a Silhouette ezen verziója használhatná.</string>
     <string name="cast_remote_error_connectionFailed">Nem sikerült létrehozni a Cast-kapcsolatot.</string>
     <string name="cast_remote_error_notConnected">A Cast nincs csatlakoztatva.</string>
 </resources>

@@ -90,6 +90,17 @@
     <string name="siloSync_reviewDeviceTitle">להוסיף את המכשיר הזה ל-Sync?</string>
     <string name="siloSync_showQR">הגדרה עם Sync</string>
     <string name="sync_tabletScan">בטלפון שלך, יש לפתוח את Sync. יש לבחור את ”%1$s”, אחר כך את ”%2$s” ואז את ”%3$s”. יש לסרוק את הקוד הזה. רק חשבונות שאישרת יתחברו כאן. רשימת Sync האישית שלך נשארת בטלפון.</string>
+    <string name="collections_error_unconfirmedChange">לא הייתה ל-Silhouette אפשרות לאשר את השינוי הזה. אפשר לרענן כדי לבדוק אם הוא נשמר לפני ניסיון נוסף.</string>
+    <string name="downloads_error_monitoringUncertain">ל-Silhouette לא הייתה אפשרות לאשר את השינוי במעקב. יש לבדוק שוב את הסדרה הזו כשהחיבור לאינטרנט יחזור.</string>
+    <string name="downloads_settings_otherDataFooter">נתונים שנשמרו עבור שרתים אחרים, פרופילים אחרים או על ידי גרסאות אחרות של Silhouette. הם לא מופיעים בהורדות של הפרופיל הזה.</string>
+    <string name="profiles_edit_allowancesError">לא ניתן היה לבדוק ב-Silhouette אם אפשר להתיר צפייה בתכנים בודדים.</string>
+    <string name="profiles_edit_photoError">יש לבחור תמונה אחרת. Silhouette לא הצליח לקרוא את התמונה הזו.</string>
+    <string name="profiles_edit_photoUnconfirmed">התמונה נשמרה. Silhouette לא הצליח לאשר את השינויים האחרים. יש לבדוק את הפרופיל לפני ניסיון נוסף.</string>
+    <string name="profiles_edit_unconfirmed">יש לבדוק את הפרופיל לפני ניסיון נוסף. Silhouette לא הצליח לאשר את השינוי.</string>
+    <string name="setup_recovery_stillAppUpdate">השרת הזה עדיין דורש גרסה חדשה יותר של Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">עדכון Silhouette</string>
+    <string name="update_appRequired">יש לעדכן את Silhouette כדי להמשיך להשתמש בשרת הזה.</string>
+    <string name="update_serverRequired">יש לעדכן את השרת הזה כדי שהגרסה הזו של Silhouette תוכל להשתמש בו.</string>
     <string name="cast_remote_error_connectionFailed">החיבור ל-Cast נכשל.</string>
     <string name="cast_remote_error_notConnected">אין חיבור ל-Cast.</string>
 </resources>

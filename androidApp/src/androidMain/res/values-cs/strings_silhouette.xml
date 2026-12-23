@@ -89,6 +89,18 @@
     <string name="siloSync_reviewDeviceTitle">Přidat toto zařízení do služby Sync?</string>
     <string name="siloSync_showQR">Nastavit pomocí Sync</string>
     <string name="sync_tabletScan">Na telefonu otevřete Sync. Vyberte „%1$s“, pak „%2$s“ a pak „%3$s“. Naskenujte tento kód. Přihlásí se zde jen účty, které schválíte. Váš osobní seznam Sync zůstane na telefonu.</string>
+    <string name="collections_error_unconfirmedChange">Aplikaci Silhouette se nepodařilo tuto změnu potvrdit. Než to zkusíte znovu, načtěte data znovu a ověřte, zda byla uložena.</string>
+    <string name="downloads_error_monitoringUncertain">Aplikaci Silhouette se nepodařilo potvrdit změnu sledování. Až budete znovu online, zkontrolujte tento seriál.</string>
+    <string name="downloads_settings_otherDataFooter">Data uložená pro jiné servery, jiné profily nebo jinými verzemi aplikace Silhouette. Ve Stahování pro tento profil se nezobrazují.</string>
+    <string name="profiles_edit_allowancesError">Aplikaci Silhouette se nepodařilo ověřit, zda můžete povolit jednotlivé tituly.</string>
+    <string name="profiles_edit_photoError">Vyberte jinou fotku. Aplikaci Silhouette se nepodařilo přečíst tento obrázek.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotka byla uložena. Aplikaci Silhouette se nepodařilo potvrdit ostatní změny. Před dalším pokusem zkontrolujte profil.</string>
+    <string name="profiles_edit_unconfirmed">Před dalším pokusem zkontrolujte profil. Aplikaci Silhouette se nepodařilo potvrdit změnu.</string>
+    <string name="setup_recovery_error_forgetFailed">Aplikaci Silhouette se nepodařilo tento server zapomenout. Zkuste to znovu.</string>
+    <string name="setup_recovery_stillAppUpdate">Tento server stále vyžaduje novější verzi aplikace Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Aktualizujte Silhouette</string>
+    <string name="update_appRequired">Chcete-li tento server dál používat, aktualizujte Silhouette.</string>
+    <string name="update_serverRequired">Tento server je nutné aktualizovat, aby ho tato verze Silhouette mohla používat.</string>
     <string name="cast_remote_error_connectionFailed">Připojení Cast selhalo.</string>
     <string name="cast_remote_error_notConnected">Cast není připojen.</string>
 </resources>

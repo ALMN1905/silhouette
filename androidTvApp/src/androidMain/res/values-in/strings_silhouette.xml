@@ -88,6 +88,18 @@
     <string name="siloSync_reviewDeviceTitle">Tambahkan perangkat ini ke Sync?</string>
     <string name="siloSync_showQR">Siapkan dengan Sync</string>
     <string name="sync_tabletScan">Di ponsel Anda, buka Sync. Pilih “%1$s”, lalu “%2$s”, lalu “%3$s”. Pindai kode ini. Hanya akun yang Anda setujui yang akan masuk di sini. Daftar Sync pribadi Anda tetap di ponsel Anda.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette tidak dapat mengonfirmasi perubahan ini. Muat ulang untuk memeriksa apakah perubahan sudah disimpan sebelum mencoba lagi.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette tidak dapat mengonfirmasi perubahan pemantauan. Periksa serial ini lagi setelah Anda kembali online.</string>
+    <string name="downloads_settings_otherDataFooter">Disimpan untuk server lain, profil lain, atau oleh versi Silhouette lain. Data ini tidak muncul di Unduhan untuk profil ini.</string>
+    <string name="profiles_edit_allowancesError">Silhouette tidak dapat memeriksa apakah Anda dapat mengizinkan judul satu per satu.</string>
+    <string name="profiles_edit_photoError">Pilih foto lain. Silhouette tidak dapat membaca gambar ini.</string>
+    <string name="profiles_edit_photoUnconfirmed">Foto sudah disimpan. Silhouette tidak dapat mengonfirmasi perubahan lainnya. Periksa profil sebelum mencoba lagi.</string>
+    <string name="profiles_edit_unconfirmed">Periksa profil sebelum mencoba lagi. Silhouette tidak dapat mengonfirmasi perubahan.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette tidak dapat melupakan server ini. Coba lagi.</string>
+    <string name="setup_recovery_stillAppUpdate">Server ini masih memerlukan versi Silhouette yang lebih baru.</string>
+    <string name="setup_recovery_titleAppUpdate">Perbarui Silhouette</string>
+    <string name="update_appRequired">Perbarui Silhouette untuk terus menggunakan server ini.</string>
+    <string name="update_serverRequired">Server ini perlu diperbarui sebelum versi Silhouette ini dapat menggunakannya.</string>
     <string name="cast_remote_error_connectionFailed">Koneksi Cast gagal.</string>
     <string name="cast_remote_error_notConnected">Cast tidak terhubung.</string>
 </resources>

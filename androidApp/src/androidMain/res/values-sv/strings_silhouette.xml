@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Vill du lägga till den här enheten i Sync?</string>
     <string name="siloSync_showQR">Konfigurera med Sync</string>
     <string name="sync_tabletScan">Öppna Sync på din telefon. Välj %1$s, sedan %2$s och sedan %3$s. Skanna den här koden. Bara konton som du godkänner loggas in här. Din personliga Sync-lista stannar på telefonen.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette kunde inte bekräfta ändringen. Läs in igen för att kontrollera om den sparades innan du försöker på nytt.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette kunde inte bekräfta ändringen av bevakningen. Kontrollera serien igen när du är online.</string>
+    <string name="downloads_settings_otherDataFooter">Sparad för andra servrar, andra profiler eller av andra versioner av Silhouette. Den visas inte under Nedladdningar för den här profilen.</string>
+    <string name="profiles_edit_allowancesError">Silhouette kunde inte kontrollera om du kan tillåta enskilda titlar.</string>
+    <string name="profiles_edit_photoError">Välj ett annat foto. Silhouette kunde inte läsa den här bilden.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotot sparades. Silhouette kunde inte bekräfta de andra ändringarna. Kontrollera profilen innan du försöker igen.</string>
+    <string name="profiles_edit_unconfirmed">Kontrollera profilen innan du försöker igen. Silhouette kunde inte bekräfta ändringen.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette kunde inte glömma den här servern. Försök igen.</string>
+    <string name="setup_recovery_stillAppUpdate">Servern kräver fortfarande en nyare version av Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Uppdatera Silhouette</string>
+    <string name="update_appRequired">Uppdatera Silhouette för att fortsätta använda den här servern.</string>
+    <string name="update_serverRequired">Den här servern måste uppdateras innan den här versionen av Silhouette kan använda den.</string>
     <string name="cast_remote_error_connectionFailed">Cast-anslutningen misslyckades.</string>
     <string name="cast_remote_error_notConnected">Cast är inte anslutet.</string>
 </resources>

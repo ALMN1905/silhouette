@@ -94,6 +94,18 @@
     <string name="siloSync_reviewDeviceTitle">Pridať toto zariadenie do služby Sync?</string>
     <string name="siloSync_showQR">Nastaviť pomocou aplikácie Sync</string>
     <string name="sync_tabletScan">V telefóne otvorte Sync. Vyberte sekciu %1$s, potom ponuku %2$s a potom možnosť %3$s. Naskenujte tento kód. Prihlásia sa tu iba účty, ktoré schválite. Váš osobný zoznam Sync zostane v telefóne.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette nedokázalo potvrdiť túto zmenu. Pred ďalším pokusom vyberte Znova načítať a skontrolujte, či sa uložila.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette nemohlo potvrdiť zmenu sledovania. Keď budete znova online, skontrolujte tento seriál.</string>
+    <string name="downloads_settings_otherDataFooter">Uložené pre iné servery, iné profily alebo inými verziami aplikácie Silhouette. Nezobrazujú sa v sekcii Stiahnuté pre tento profil.</string>
+    <string name="profiles_edit_allowancesError">Silhouette nemohlo overiť, či môžete povoliť jednotlivé tituly.</string>
+    <string name="profiles_edit_photoError">Vyberte inú fotku. Silhouette nemohlo prečítať tento obrázok.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotka sa uložila. Silhouette nemohlo potvrdiť ostatné zmeny. Pred ďalším pokusom skontrolujte profil.</string>
+    <string name="profiles_edit_unconfirmed">Pred ďalším pokusom skontrolujte profil. Silhouette nemohlo potvrdiť zmenu.</string>
+    <string name="setup_recovery_error_forgetFailed">Aplikácii Silhouette sa nepodarilo zabudnúť tento server. Skúste to znova.</string>
+    <string name="setup_recovery_stillAppUpdate">Tento server stále vyžaduje novšiu verziu aplikácie Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Aktualizujte aplikáciu Silhouette</string>
+    <string name="update_appRequired">Ak chcete tento server naďalej používať, aktualizujte aplikáciu Silhouette.</string>
+    <string name="update_serverRequired">Tento server je potrebné aktualizovať, aby ho mohla používať táto verzia aplikácie Silhouette.</string>
     <string name="cast_remote_error_connectionFailed">Pripojenie Cast zlyhalo.</string>
     <string name="cast_remote_error_notConnected">Spojenie Cast nie je aktívne.</string>
 </resources>

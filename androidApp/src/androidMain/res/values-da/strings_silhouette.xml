@@ -90,6 +90,18 @@
     <string name="siloSync_reviewDeviceTitle">Vil du tilføje denne enhed til Sync?</string>
     <string name="siloSync_showQR">Konfigurer med Sync</string>
     <string name="sync_tabletScan">Åbn Sync på din telefon. Vælg %1$s, derefter %2$s og derefter %3$s. Scan denne kode. Kun konti, du godkender, bliver logget ind her. Din personlige Sync-liste bliver på din telefon.</string>
+    <string name="collections_error_unconfirmedChange">Silhouette kunne ikke bekræfte denne ændring. Genindlæs for at tjekke, om den blev gemt, før du prøver igen.</string>
+    <string name="downloads_error_monitoringUncertain">Silhouette kunne ikke bekræfte ændringen af overvågningen. Tjek serien igen, når du er online igen.</string>
+    <string name="downloads_settings_otherDataFooter">Gemt for andre servere, andre profiler eller af andre versioner af Silhouette. De vises ikke i Downloads for denne profil.</string>
+    <string name="profiles_edit_allowancesError">Silhouette kunne ikke tjekke, om du kan tillade enkelte titler.</string>
+    <string name="profiles_edit_photoError">Vælg et andet foto. Silhouette kunne ikke læse dette billede.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotoet blev gemt. Silhouette kunne ikke bekræfte de andre ændringer. Tjek profilen, før du prøver igen.</string>
+    <string name="profiles_edit_unconfirmed">Tjek profilen, før du prøver igen. Silhouette kunne ikke bekræfte ændringen.</string>
+    <string name="setup_recovery_error_forgetFailed">Silhouette kunne ikke glemme denne server. Prøv igen.</string>
+    <string name="setup_recovery_stillAppUpdate">Denne server kræver stadig en nyere version af Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Opdater Silhouette</string>
+    <string name="update_appRequired">Opdater Silhouette for at blive ved med at bruge denne server.</string>
+    <string name="update_serverRequired">Denne server skal opdateres, før denne version af Silhouette kan bruge den.</string>
     <string name="cast_remote_error_connectionFailed">Cast-forbindelsen mislykkedes.</string>
     <string name="cast_remote_error_notConnected">Cast er ikke forbundet.</string>
 </resources>

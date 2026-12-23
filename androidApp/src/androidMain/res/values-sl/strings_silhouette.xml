@@ -94,6 +94,18 @@
     <string name="siloSync_reviewDeviceTitle">Želite dodati to napravo v storitev Sync?</string>
     <string name="siloSync_showQR">Nastavi z aplikacijo Sync</string>
     <string name="sync_tabletScan">V telefonu odprite Sync. Izberite „%1$s“, nato „%2$s“ in nato „%3$s“. Optično preberite to kodo. Tukaj se bodo prijavili samo računi, ki jih odobrite. Vaš osebni seznam Sync ostane v telefonu.</string>
+    <string name="collections_error_unconfirmedChange">Aplikacija Silhouette ni mogla potrditi te spremembe. Znova naložite, da preverite, ali je bila shranjena, preden poskusite znova.</string>
+    <string name="downloads_error_monitoringUncertain">Aplikacija Silhouette ni mogla potrditi spremembe spremljanja. Ko boste spet povezani, znova preverite to serijo.</string>
+    <string name="downloads_settings_otherDataFooter">Shranjeno za druge strežnike, druge profile ali z drugimi različicami aplikacije Silhouette. Ni prikazano v razdelku Prenosi za ta profil.</string>
+    <string name="profiles_edit_allowancesError">Aplikacija Silhouette ni mogla preveriti, ali lahko dovolite posamezne naslove.</string>
+    <string name="profiles_edit_photoError">Izberite drugo fotografijo. Aplikacija Silhouette te slike ni mogla prebrati.</string>
+    <string name="profiles_edit_photoUnconfirmed">Fotografija je bila shranjena. Aplikacija Silhouette ni mogla potrditi drugih sprememb. Pred ponovnim poskusom preverite profil.</string>
+    <string name="profiles_edit_unconfirmed">Pred ponovnim poskusom preverite profil. Aplikacija Silhouette ni mogla potrditi spremembe.</string>
+    <string name="setup_recovery_error_forgetFailed">Aplikacija Silhouette ni mogla pozabiti tega strežnika. Poskusite znova.</string>
+    <string name="setup_recovery_stillAppUpdate">Ta strežnik še vedno zahteva novejšo različico aplikacije Silhouette.</string>
+    <string name="setup_recovery_titleAppUpdate">Posodobite aplikacijo Silhouette</string>
+    <string name="update_appRequired">Posodobite aplikacijo Silhouette, če želite še naprej uporabljati ta strežnik.</string>
+    <string name="update_serverRequired">Ta strežnik je treba posodobiti, preden ga lahko uporablja ta različica aplikacije Silhouette.</string>
     <string name="cast_remote_error_connectionFailed">Povezava Cast ni uspela.</string>
     <string name="cast_remote_error_notConnected">Povezava Cast ni vzpostavljena.</string>
 </resources>

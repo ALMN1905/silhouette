@@ -487,7 +487,7 @@ private object ModeSwitchMediaButtonCallback : MediaSession.Callback {
             ?: return false
         return DisplayModeSwitchGuard.shouldIgnorePauseKey(
             event = key,
-            isPlaying = session.player.isPlaying,
+            playWhenReady = session.player.playWhenReady,
             controllerPackage = controllerInfo.packageName,
         )
     }
