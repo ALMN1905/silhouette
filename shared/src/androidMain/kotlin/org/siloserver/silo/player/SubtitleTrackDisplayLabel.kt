@@ -9,8 +9,6 @@ private val releaseNoiseTokens = Regex(
     pattern = """(?i)\b(2160p|1080p|720p|480p|uhd|hdr|dv|bluray|blu-ray|brrip|web[-_. ]?dl|webrip|hdtv|remux|x26[45]|h\.?26[45]|hevc|avc|aac|ac3|eac3|ddp|dts|atmos|proper|repack|amzn|nf|hmax|itunes|yts|rarbg)\b""",
 )
 private val providerSuffix = Regex("""\(([^)]+)\)\s*$""")
-// "Spanish (SDH)": a trailing flag in parentheses is a flag, not a provider.
-private val flagSuffix = Regex("""(?i)\(\s*(sdh|cc|forced|hearing[ -]?impaired|closed captions?)\s*\)\s*$""")
 private val forcedToken = Regex("""(?i)\bforced\b""")
 private val sdhToken = Regex("""(?i)\b(sdh|hearing[ -]?impaired|closed captions?)\b""")
 
@@ -46,7 +44,8 @@ fun formatSubtitleTrackDisplayLabel(
     isForced: Boolean,
     index: Int,
 ): String {
-    // English throughout: players match tracks by this label (D44).
+    // English throughout: players match tracks by this label (D44). For the
+    // same reason it says SDH only when the track's own label does.
     val label = subtitleTrackLabelParts(rawLabel, language, codecOrMime, isForced, Locale.US)
     val parts = buildList {
         label.languageName?.let { add(it) }
@@ -123,20 +122,16 @@ fun subtitleTrackLabelParts(
     codecOrMime: String?,
     isForced: Boolean,
     languageLocale: Locale,
+    isHearingImpaired: Boolean = false,
 ): SubtitleTrackLabelParts {
     val cleanRaw = rawLabel?.trim().takeUnless { it.isNullOrBlank() }
-    val suffixFlag = cleanRaw?.let { flagSuffix.find(it)?.groupValues?.getOrNull(1)?.lowercase(Locale.US) }
-    // Provider and flag parsing see the label without a trailing flag.
-    val unflagged = cleanRaw?.replace(flagSuffix, "")?.trim()
-    val labelWithoutProvider = unflagged?.replace(providerSuffix, "")?.trim()
+    val labelWithoutProvider = cleanRaw?.replace(providerSuffix, "")?.trim()
     val inferredLanguage = languageCodeFor(language) ?: inferLanguageCode(labelWithoutProvider)
     val languageName = languageDisplayName(inferredLanguage, languageLocale)
     // Server labels name the language in English ("English SDH").
     val languageNames = listOfNotNull(languageName, languageDisplayName(inferredLanguage)).distinct()
-    val forced = isForced || suffixFlag == "forced" ||
-        labelWithoutProvider?.let { forcedToken.containsMatchIn(it) } == true
-    val sdh = (suffixFlag != null && suffixFlag != "forced") ||
-        labelWithoutProvider?.let { sdhToken.containsMatchIn(it) } == true
+    val forced = isForced || labelWithoutProvider?.let { forcedToken.containsMatchIn(it) } == true
+    val sdh = isHearingImpaired || labelWithoutProvider?.let { sdhToken.containsMatchIn(it) } == true
     val aiKind = aiSubtitleKind(cleanRaw)
     val aiGenerated = aiKind != null
     return SubtitleTrackLabelParts(
@@ -156,9 +151,29 @@ fun subtitleTrackLabelParts(
             else -> null
         },
         format = subtitleFormatLabel(codecOrMime ?: labelWithoutProvider),
-        provider = providerDisplayName(unflagged).takeUnless { aiGenerated },
+        provider = providerDisplayName(cleanRaw).takeUnless { aiGenerated },
     )
 }
+
+// With a leading "for (the)", so "English for Hearing Impaired" leaves "English".
+private val sdhWords =
+    Regex("""(?i)(?<![\p{L}\p{N}])(?:for\s+(?:the\s+)?)?(?:sdh|hearing[ -]?impaired)(?![\p{L}\p{N}])""")
+private val emptyBrackets = Regex("""\(\s*\)|\[\s*]""")
+
+/**
+ * [title] without "SDH" or "hearing impaired", for a row that marks SDH on its
+ * own: "English (SDH)" reads "English". Null when nothing else is left. "CC"
+ * stays, since it names a different kind of track.
+ */
+fun titleWithoutSdhWords(title: String?): String? =
+    title
+        ?.replace(sdhWords, " ")
+        ?.replace(emptyBrackets, " ")
+        ?.replace(Regex("""\s+"""), " ")
+        // "speaker names (SDH)." must not become "speaker names ."
+        ?.replace(Regex(""" (?=\.)"""), "")
+        ?.trim(' ', '-', '·', ',', '/', '|', ':')
+        ?.takeIf { it.isNotEmpty() }
 
 private fun providerIdentifier(rawLabel: String?): String? =
     rawLabel?.let { providerSuffix.find(it)?.groupValues?.getOrNull(1) }
@@ -221,12 +236,23 @@ private fun meaningfulDescriptor(
         (forced && namesLower.any { semanticLower == "$it forced" }) ||
         (sdh && namesLower.any { semanticLower == "$it sdh" })
 
-    if (redundant) return null
-    // "Spanish [Latinoamericano]" next to a row that already says Spanish: keep the variant only.
-    val variant = namesLower.firstNotNullOfOrNull { name ->
-        Regex("""(?i)^${Regex.escape(name)}\s*[\[(]([^\])]+)[\])]\s*$""").find(normalized)?.groupValues?.get(1)
-    }?.trim()?.takeUnless { it.isBlank() }
-    return variant ?: normalized
+    return normalized.takeUnless { redundant }
+}
+
+/**
+ * Whether a subtitle's own [title] is a file or release name, which says
+ * nothing about the track: a sidecar's title is often its file name, and a
+ * download's is its release name with the provider behind it
+ * ("Show.S01E02.HDTV-GRP (opensubtitles)"). Length and brackets are no sign
+ * of one, so "Spanish [Latinoamericano] (Forced)" is a title.
+ */
+fun isSubtitleReleaseName(title: String): Boolean {
+    val name = title.replace(providerSuffix, "").trim()
+    return looksLikeReleaseName(title) ||
+        looksLikeReleaseName(name) ||
+        fileLikeSubtitleExtensions.containsMatchIn(title) ||
+        releaseNoiseTokens.containsMatchIn(name) ||
+        name.none(Char::isWhitespace) && name.count { it == '.' } >= 2
 }
 
 private fun isFileLikeSubtitleLabel(label: String): Boolean {

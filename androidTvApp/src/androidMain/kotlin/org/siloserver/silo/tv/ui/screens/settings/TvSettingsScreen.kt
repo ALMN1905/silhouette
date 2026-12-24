@@ -73,11 +73,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -152,7 +148,6 @@ import org.siloserver.silo.model.settings.SeekMedia
 import org.siloserver.silo.model.settings.SettingKeys
 import org.siloserver.silo.model.settings.SubtitleAppearance
 import org.siloserver.silo.model.settings.SubtitleBackgroundStylePreset
-import org.siloserver.silo.model.settings.SubtitleBrightness
 import org.siloserver.silo.model.settings.SubtitleDynamicRange
 import org.siloserver.silo.model.settings.SubtitleFontSizePreset
 import org.siloserver.silo.model.settings.SubtitlePositionPreset
@@ -206,6 +201,7 @@ fun TvSettingsScreen(
         TvSettingsCategory.entries.associateWith { FocusRequester() }
     }
     val detailFocusRequester = remember { FocusRequester() }
+    val detailPane = remember { TvSettingsPaneFocus() }
 
     var selectedCategory by rememberSaveable {
         mutableStateOf(
@@ -253,7 +249,9 @@ fun TvSettingsScreen(
     }
 
     LaunchedEffect(detailFocusRequest) {
-        if (detailFocusRequest > 0) {
+        if (detailFocusRequest > 0 && !detailPane.restore()) {
+            // Nothing to return to. The first row may have scrolled away.
+            detailPane.listState?.scrollToItem(0)
             requestFocusUntilObserved(
                 maxAttempts = TvContentInitialFocusMaxAttempts,
                 awaitAttempt = { withFrameNanos { } },
@@ -265,6 +263,7 @@ fun TvSettingsScreen(
 
     BackHandler {
         if (detailHasFocus) {
+            detailPane.save()
             categoryFocusRequesters.getValue(selectedCategory)
                 .claimFocusOrReport(target = "settings_category", action = "back_from_detail")
         } else {
@@ -289,6 +288,7 @@ fun TvSettingsScreen(
         selectedCategory = selectedCategory,
         categoryFocusRequesters = categoryFocusRequesters,
         detailFocusRequester = detailFocusRequester,
+        detailPane = detailPane,
         onDetailFocusChanged = { detailHasFocus = it },
         onRailCategoryFocusChanged = { categoryColumnHasFocus = it },
         onCategorySelected = { selectedCategory = it },
@@ -444,6 +444,7 @@ private fun SettingsSplitLayout(
     selectedCategory: TvSettingsCategory,
     categoryFocusRequesters: Map<TvSettingsCategory, FocusRequester>,
     detailFocusRequester: FocusRequester,
+    detailPane: TvSettingsPaneFocus,
     onDetailFocusChanged: (Boolean) -> Unit,
     onRailCategoryFocusChanged: (Boolean) -> Unit,
     onCategorySelected: (TvSettingsCategory) -> Unit,
@@ -519,7 +520,6 @@ private fun SettingsSplitLayout(
             visibleCategories = tvSettingsVisibleCategories(diagnosticsState.profileEligible),
             selectedCategory = selectedCategory,
             categoryFocusRequesters = categoryFocusRequesters,
-            detailFocusRequester = detailFocusRequester,
             onCategorySelected = onCategorySelected,
             onEnterCategory = onEnterCategory,
             onRailCategoryFocused = {
@@ -536,6 +536,7 @@ private fun SettingsSplitLayout(
             diagnosticsViewModel = diagnosticsViewModel,
             selectedCategory = selectedCategory,
             detailFocusRequester = detailFocusRequester,
+            detailPane = detailPane,
             onDetailFocusChanged = onDetailFocusChanged,
             onShowAudiobooksTabChanged = onShowAudiobooksTabChanged,
             onProfileLaunchBehaviorChanged = onProfileLaunchBehaviorChanged,
@@ -595,7 +596,10 @@ private fun SettingsSplitLayout(
                     exit = { direction ->
                         when (direction) {
                             FocusDirection.Up -> FocusRequester.Cancel
-                            FocusDirection.Left -> categoryFocusRequesters.getValue(selectedCategory)
+                            FocusDirection.Left -> {
+                                detailPane.save()
+                                categoryFocusRequesters.getValue(selectedCategory)
+                            }
                             else -> FocusRequester.Default
                         }
                     }
@@ -610,7 +614,6 @@ private fun SettingsRail(
     visibleCategories: List<TvSettingsCategory>,
     selectedCategory: TvSettingsCategory,
     categoryFocusRequesters: Map<TvSettingsCategory, FocusRequester>,
-    detailFocusRequester: FocusRequester,
     onCategorySelected: (TvSettingsCategory) -> Unit,
     onEnterCategory: (TvSettingsCategory) -> Unit,
     onRailCategoryFocused: () -> Unit,
@@ -650,7 +653,6 @@ private fun SettingsRail(
                     onCategorySelected(category)
                 },
                 focusRequester = categoryFocusRequesters.getValue(category),
-                rightFocusRequester = detailFocusRequester,
             )
         }
         Spacer(modifier = Modifier.weight(1f))
@@ -679,7 +681,6 @@ private fun SettingsRailCategoryRow(
     onClick: () -> Unit,
     onFocused: () -> Unit = {},
     focusRequester: FocusRequester? = null,
-    rightFocusRequester: FocusRequester? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
@@ -709,9 +710,7 @@ private fun SettingsRailCategoryRow(
         modifier = (focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
             .fillMaxWidth()
             .height(RailRowHeight)
-            .focusProperties {
-                right = rightFocusRequester ?: FocusRequester.Default
-            }
+            .entersSettingsPane(onClick)
             .onFocusChanged { if (it.isFocused) onFocused() },
     ) {
         Row(
@@ -813,6 +812,7 @@ private fun SettingsDetailPane(
     diagnosticsViewModel: TvDiagnosticsViewModel,
     selectedCategory: TvSettingsCategory,
     detailFocusRequester: FocusRequester,
+    detailPane: TvSettingsPaneFocus,
     onDetailFocusChanged: (Boolean) -> Unit,
     onShowAudiobooksTabChanged: (Boolean) -> Unit,
     onProfileLaunchBehaviorChanged: (ProfileLaunchBehavior) -> Unit,
@@ -869,6 +869,7 @@ private fun SettingsDetailPane(
     var focusedCaption by remember(selectedCategory) { mutableStateOf<String?>(null) }
 
     CompositionLocalProvider(
+        LocalTvSettingsPaneFocus provides detailPane,
         LocalSettingsDetailFocusReporter provides onDetailFocusChanged,
         LocalTvSettingsCaptionReporter provides { caption -> focusedCaption = caption },
     ) {
@@ -1093,11 +1094,7 @@ private fun TvGeneralSettingsPane(
         )
     }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = Spacing.xl),
-    ) {
+    TvSettingsPaneList {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_section_startup)) {
                 SettingsValueRow(
@@ -1256,11 +1253,7 @@ private fun TvAppearanceSettingsPane(
         ThemeMusicMode.Loop to stringResource(CommonR.string.settings_themeMusic_loop),
     )
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = Spacing.xl),
-    ) {
+    TvSettingsPaneList {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_section_home)) {
                 SettingsValueRow(
@@ -1477,12 +1470,7 @@ private fun TvPlaybackSettingsPane(
         mode to stringResource(introSkipModeLabel(mode))
     }
 
-    LazyColumn(
-        state = playbackList,
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = Spacing.xl),
-    ) {
+    TvSettingsPaneList(state = playbackList) {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_playback_videoQualitySection)) {
                 SettingsValueRow(
@@ -1767,11 +1755,7 @@ private fun TvPlaybackAdvancedPane(
     onTrueBlackBarsChanged: (Boolean) -> Unit,
     onAppPackedAudioPassthroughChanged: (Boolean) -> Unit,
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = Spacing.xl),
-    ) {
+    TvSettingsPaneList {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_playback_advanced)) {
                 SettingsActionRow(
@@ -2049,12 +2033,10 @@ private fun TvSubtitleSettingsPane(
         horizontalArrangement = Arrangement.spacedBy(18.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        LazyColumn(
+        TvSettingsPaneList(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(bottom = Spacing.xl),
         ) {
             item {
                 SettingsGroup(title = stringResource(CommonR.string.player_hud_tracks)) {
@@ -2119,7 +2101,6 @@ private fun TvSubtitleSettingsPane(
                             label = stringResource(CommonR.string.settings_subtitles_fontColor),
                             swatches = TvSubtitleAppearanceOptions.TEXT_COLOR_SWATCHES,
                             selectedHex = appearance.fontColor,
-                            onSelect = onSubtitleFontColorChanged,
                             onOpenPicker = { activePicker = SubtitlePicker.FontColor },
                             caption = TvSubtitleAppearanceOptions.fontColorLabel(appearance.fontColor, appearanceLabels),
                         )
@@ -2146,7 +2127,6 @@ private fun TvSubtitleSettingsPane(
                                 label = stringResource(CommonR.string.settings_subtitles_backgroundColor),
                                 swatches = TvSubtitleAppearanceOptions.BACKGROUND_COLOR_SWATCHES,
                                 selectedHex = appearance.backgroundColor,
-                                onSelect = onSubtitleBackgroundColorChanged,
                                 onOpenPicker = { activePicker = SubtitlePicker.BackgroundColor },
                                 caption = TvSubtitleAppearanceOptions.backgroundColorLabel(
                                     appearance.backgroundColor,
@@ -2164,7 +2144,6 @@ private fun TvSubtitleSettingsPane(
                                 label = stringResource(CommonR.string.settings_subtitles_outlineColor),
                                 swatches = TvSubtitleAppearanceOptions.OUTLINE_COLOR_SWATCHES,
                                 selectedHex = appearance.textOutlineColor,
-                                onSelect = onSubtitleTextOutlineColorChanged,
                                 onOpenPicker = { activePicker = SubtitlePicker.OutlineColor },
                                 caption = TvSubtitleAppearanceOptions.outlineColorLabel(
                                     appearance.textOutlineColor,
@@ -2182,16 +2161,17 @@ private fun TvSubtitleSettingsPane(
                         if (state.subtitleBrightnessSupported) {
                             TvSubtitleAppearanceOptions.BRIGHTNESS_RANGES.forEach { (range, label, _) ->
                                 val currentPercent = state.subtitleBrightness.forRange(range)
-                                TvSettingsBrightnessStepperRow(
+                                SettingsValueRow(
                                     label = stringResource(label),
-                                    percent = currentPercent,
-                                    onChange = { next -> onBrightnessChanged(range, next) },
-                                    onOpenPicker = {
+                                    value = stringResource(CommonR.string.settings_subtitles_percent, currentPercent),
+                                    onClick = {
                                         brightnessPreviewRange = range
                                         activePicker = SubtitlePicker.brightness(range)
                                     },
-                                    onFocused = { brightnessPreviewRange = range },
                                     caption = stringResource(CommonR.string.settings_subtitles_brightnessFooter),
+                                    modifier = Modifier.onFocusChanged {
+                                        if (it.isFocused) brightnessPreviewRange = range
+                                    },
                                 )
                             }
                             if (state.subtitleBrightnessSaveFailed) {
@@ -2485,11 +2465,7 @@ private fun TvAccountServerSettingsPane(
     firstFocusRequester: FocusRequester,
     onManageServers: () -> Unit,
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = Spacing.xl),
-    ) {
+    TvSettingsPaneList {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_activeServer_title)) {
                 SettingsInfoRow(
@@ -3212,9 +3188,9 @@ internal fun SettingsToggleRow(
 }
 
 /**
- * D-pad-friendly inline segmented pill row for 2–5 option controls on TV.
- * Pressing Left/Right moves across pills inline (releasing Left to the rail
- * when already on the first option); pressing OK cycles forward cleanly.
+ * Inline segmented pill row for 2–5 option controls on TV. OK cycles through
+ * the pills. Left and Right never change the value, so Left always returns to
+ * the category list, as on every other row.
  */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -3257,26 +3233,6 @@ private fun <T> TvSettingsSegmentedRow(
                 if (it.isFocused) {
                     reportDetailFocus(true)
                     reportCaption(latestCaption)
-                }
-            }
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || options.isEmpty()) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionLeft -> {
-                        if (selectedIndex > 0) {
-                            onSelect(options[selectedIndex - 1].first)
-                            true
-                        } else {
-                            false // Let focus return cleanly to the left category rail.
-                        }
-                    }
-                    Key.DirectionRight -> {
-                        if (selectedIndex < options.lastIndex) {
-                            onSelect(options[selectedIndex + 1].first)
-                        }
-                        true
-                    }
-                    else -> false
                 }
             },
     ) {
@@ -3350,17 +3306,13 @@ private fun <T> TvSettingsSegmentedRow(
     }
 }
 
-/**
- * Inline subtitle color swatch row on TV: Left/Right scrubs live across colors
- * against the docked preview; OK opens the full named color picker sheet.
- */
+/** Inline subtitle color swatch row on TV; OK opens the full named color picker sheet. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun TvSettingsColorSwatchRow(
     label: String,
     swatches: List<String>,
     selectedHex: String,
-    onSelect: (String) -> Unit,
     onOpenPicker: () -> Unit,
     caption: String? = null,
     modifier: Modifier = Modifier,
@@ -3370,7 +3322,6 @@ private fun TvSettingsColorSwatchRow(
     val reportDetailFocus = LocalSettingsDetailFocusReporter.current
     val reportCaption = LocalTvSettingsCaptionReporter.current
     val latestCaption by rememberUpdatedState(caption)
-    val selectedIndex = swatches.indexOfFirst { it.equals("#" + selectedHex.removePrefix("#"), ignoreCase = true) }.coerceAtLeast(0)
 
     val currentValue = caption ?: selectedHex
     Surface(
@@ -3389,26 +3340,6 @@ private fun TvSettingsColorSwatchRow(
                 if (it.isFocused) {
                     reportDetailFocus(true)
                     reportCaption(latestCaption)
-                }
-            }
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || swatches.isEmpty()) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionLeft -> {
-                        if (selectedIndex > 0) {
-                            onSelect(swatches[selectedIndex - 1])
-                            true
-                        } else {
-                            false
-                        }
-                    }
-                    Key.DirectionRight -> {
-                        if (selectedIndex < swatches.lastIndex) {
-                            onSelect(swatches[selectedIndex + 1])
-                        }
-                        true
-                    }
-                    else -> false
                 }
             },
     ) {
@@ -3450,119 +3381,6 @@ private fun TvSettingsColorSwatchRow(
                             .background(settingsHexColor(hex)),
                     )
                 }
-            }
-        }
-    }
-}
-
-/**
- * Lossless subtitle brightness stepper row on TV: Left/Right steps in 10%
- * increments (10%–100%), OK opens the full picker preserving off-grid values.
- */
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun TvSettingsBrightnessStepperRow(
-    label: String,
-    percent: Int,
-    onChange: (Int) -> Unit,
-    onOpenPicker: () -> Unit,
-    onFocused: () -> Unit,
-    caption: String? = null,
-    modifier: Modifier = Modifier,
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isFocused by interactionSource.collectIsFocusedAsState()
-    val reportDetailFocus = LocalSettingsDetailFocusReporter.current
-    val reportCaption = LocalTvSettingsCaptionReporter.current
-    val latestCaption by rememberUpdatedState(caption)
-    val foreground = if (isFocused) TheatreGlassColors.TvRowFocusedContent else TheatreGlassColors.PrimaryText
-
-    val currentValue = stringResource(CommonR.string.settings_subtitles_percent, percent)
-    Surface(
-        onClick = onOpenPicker,
-        interactionSource = interactionSource,
-        shape = ClickableSurfaceDefaults.shape(shape = RowShape),
-        colors = invertedRowColors(),
-        border = invertedRowBorder(),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.0f),
-        modifier = modifier
-            .widthIn(max = RowMaxWidth)
-            .fillMaxWidth()
-            .height(RowHeight)
-            .semantics(mergeDescendants = true) { stateDescription = currentValue }
-            .onFocusChanged {
-                if (it.isFocused) {
-                    reportDetailFocus(true)
-                    reportCaption(latestCaption)
-                    onFocused()
-                }
-            }
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionLeft -> {
-                        if (percent > SubtitleBrightness.MIN) {
-                            onChange((percent - 10).coerceAtLeast(SubtitleBrightness.MIN))
-                            true
-                        } else {
-                            false
-                        }
-                    }
-                    Key.DirectionRight -> {
-                        if (percent < SubtitleBrightness.MAX) {
-                            onChange((percent + 10).coerceAtMost(SubtitleBrightness.MAX))
-                        }
-                        true
-                    }
-                    else -> false
-                }
-            },
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                text = label,
-                style = SettingsRowTextStyle(),
-                color = foreground,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Row(
-                modifier = Modifier.clearAndSetSemantics { }
-                    .clip(RoundedCornerShape(7.dp))
-                    .background(
-                        if (isFocused) {
-                            TheatreGlassColors.TvRowFocusedContent.copy(alpha = 0.09f)
-                        } else {
-                            TheatreGlassColors.PillTrack
-                        },
-                    )
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = "−",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = foreground.copy(alpha = if (percent > SubtitleBrightness.MIN) 0.9f else 0.3f),
-                )
-                Text(
-                    text = stringResource(CommonR.string.settings_subtitles_percent, percent),
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp),
-                    fontWeight = FontWeight.SemiBold,
-                    color = foreground,
-                )
-                Text(
-                    text = "+",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = foreground.copy(alpha = if (percent < SubtitleBrightness.MAX) 0.9f else 0.3f),
-                )
             }
         }
     }

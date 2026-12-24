@@ -1,5 +1,6 @@
 package org.siloserver.silo.tv.ui.screens.player
 
+import org.siloserver.silo.common.player.audioFormatShortName
 import android.content.res.Resources
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -9,9 +10,11 @@ import org.siloserver.silo.common.i18n.LocaleFormat
 import org.siloserver.silo.model.playback.PlayerSubtitleInfo
 import org.siloserver.silo.player.aiSubtitleKind
 import org.siloserver.silo.player.aiSubtitleSourceLabel
-import org.siloserver.silo.player.subtitleTrackLabelParts
+import org.siloserver.silo.player.titleWithoutSdhWords
 import org.siloserver.silo.player.trackLanguageDisplayName
+import org.siloserver.silo.player.isSubtitleReleaseName
 import org.siloserver.silo.player.trackLanguageEnglishName
+import org.siloserver.silo.playback.subtitleLabelIndicatesHearingImpaired
 import java.util.Locale
 
 /**
@@ -34,36 +37,28 @@ internal fun subtitleChoiceLabel(row: PlayerSubtitleInfo, position: Int, resourc
     // that Locale(code) alone cannot; fall back to the uppercased raw code.
     val language = row.language?.trim()?.takeIf { it.isNotBlank() }
         ?.let { trackLanguageDisplayName(it, LocaleFormat.interfaceLocale()) ?: it.uppercase(Locale.US) }
-    val codecOrExtension = row.codec?.trim()?.takeIf { it.isNotBlank() }
-        ?: row.url.substringBefore('?').substringBefore('#').substringAfterLast('.', "")
-    val format = subtitleFormatShortName(codecOrExtension)
-    // The parsing the phone uses: descriptor, provider and the SDH / Forced
-    // flags come out apart, so a title like "Spanish [Latinoamericano] (SDH)"
-    // keeps its text and shows SDH as a badge instead of being dropped.
-    val rawLabel = row.catalogLabel ?: row.label
-    val parts = subtitleTrackLabelParts(
-        rawLabel = rawLabel,
-        language = row.language,
-        codecOrMime = codecOrExtension,
-        isForced = row.forced == true,
-        languageLocale = LocaleFormat.interfaceLocale(),
+    val format = subtitleFormatShortName(
+        row.codec?.trim()?.takeIf { it.isNotBlank() }
+            ?: row.url.substringBefore('?').substringBefore('#').substringAfterLast('.', ""),
     )
     // An AI track names how it was made instead of its release-style title,
     // keeping the server label only when there is no language to show.
+    val rawLabel = row.catalogLabel ?: row.label
     val aiKind = aiSubtitleKind(rawLabel)
     val title = when {
-        aiKind == null -> parts.descriptor?.takeUnless { it.lowercase(Locale.US) in GENERIC_SUBTITLE_LABELS }
+        aiKind == null -> meaningfulSubtitleRowTitle(row, language, format)
         language == null -> aiSubtitleSourceLabel(rawLabel)
         else -> null
     }
+    val sdh = (row.hearingImpaired == true || subtitleLabelIndicatesHearingImpaired(rawLabel)) &&
+        !subtitleLabelIndicatesHearingImpaired(title)
     val base = language ?: title ?: resources.getString(CommonR.string.options_track, LocaleFormat.integer(position + 1))
     val detail = buildList {
         aiKind?.let { add(it.displayName) }
         if (title != null && title != base) add(title)
-        if (parts.sdh) add(resources.getString(CommonR.string.detail_trackSdh))
+        if (sdh) add(resources.getString(CommonR.string.detail_trackSdh))
         if (format != null) add(format)
-        parts.provider?.let { add(it) }
-        if (parts.forced) add(resources.getString(CommonR.string.detail_trackForced))
+        if (row.forced == true) add(resources.getString(CommonR.string.detail_trackForced))
         if (row.isDefault == true) add(resources.getString(CommonR.string.detail_trackDefault))
         when (row.catalogSource ?: row.source) {
             "external" -> add(resources.getString(CommonR.string.detail_trackExternal))
@@ -89,7 +84,33 @@ internal fun subtitleFormatShortName(codec: String?): String? =
         else -> normalized.uppercase(Locale.US)
     }
 
+/**
+ * A row label worth showing next to language+format, without the SDH words the
+ * row's own mark shows: not blank, not a generic
+ * runtime artifact label, not codec junk, not redundant with language, and
+ * never a release/show filename.
+ */
+private fun meaningfulSubtitleRowTitle(
+    row: PlayerSubtitleInfo,
+    language: String?,
+    format: String?,
+): String? {
+    val label = titleWithoutSdhWords(row.catalogLabel ?: row.label) ?: return null
+    val lowered = label.lowercase(Locale.US)
+    // The track's own title: a label shortened for display can lose what marks a file name.
+    if (isSubtitleReleaseName((row.catalogLabel ?: row.label).orEmpty())) return null
+    if (lowered in GENERIC_SUBTITLE_LABELS) return null
+    if (language != null && lowered == language.lowercase(Locale.US)) return null
+    // Server labels name the language in English, whatever the interface shows.
+    if (lowered == trackLanguageEnglishName(row.language)?.lowercase(Locale.US)) return null
+    if (row.language != null && lowered == row.language!!.lowercase(Locale.US)) return null
+    if (format != null && lowered == format.lowercase(Locale.US)) return null
+    if (row.codec != null && lowered == row.codec!!.lowercase(Locale.US)) return null
+    return label
+}
+
 private val GENERIC_SUBTITLE_LABELS = setOf("server subtitle", "subtitle", "subtitles")
+
 /**
  * Human labels for audio track rows ("English DTS 5.1", "Japanese AAC
  * Stereo") — the audio twin of [subtitleChoiceLabel]. Media3 labels echo
@@ -194,26 +215,6 @@ internal fun meaningfulAudioTrackTitle(
 private val AUDIO_FILENAME_SUFFIXES = listOf(
     ".aac", ".ac3", ".eac3", ".dts", ".dtshd", ".flac", ".m4a", ".mp3", ".opus", ".wav",
 )
-
-/** Media3 audio mimes / codec ids → the short names users know. */
-internal fun audioFormatShortName(codecOrMime: String?): String? =
-    when (codecOrMime?.trim()?.lowercase(Locale.US)?.substringAfterLast('/')) {
-        null, "" -> null
-        "mp4a-latm", "aac", "mp4a" -> "AAC"
-        "ac3" -> "AC3"
-        "eac3" -> "E-AC3"
-        "eac3-joc" -> "Atmos"
-        "true-hd", "truehd" -> "TrueHD"
-        "vnd.dts", "dts" -> "DTS"
-        "vnd.dts.hd", "dts.hd" -> "DTS-HD"
-        "vnd.dts.uhd;profile=p2", "dts.uhd" -> "DTS:X"
-        "opus" -> "Opus"
-        "flac" -> "FLAC"
-        "mpeg", "mp3", "mpeg-l2" -> "MP3"
-        "vorbis" -> "Vorbis"
-        "raw", "pcm", "wav" -> "PCM"
-        else -> codecOrMime.substringAfterLast('/').uppercase(Locale.US).take(12)
-    }
 
 /** Channel count → familiar layout name. */
 private val AUDIO_LAYOUT_TOKENS = mapOf(1 to "Mono", 2 to "Stereo")
