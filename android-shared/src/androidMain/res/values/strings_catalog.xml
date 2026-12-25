@@ -4895,6 +4895,8 @@
     <string name="player_hud_audioOffload">Hardware offload</string>
     <!-- Android TV: player Audio panel; value of the Mode row when the encoded sound is sent unchanged to the receiver or TV. -->
     <string name="player_hud_audioPassthrough">Passthrough</string>
+    <!-- Player Audio menu, note under the "Turn off audio passthrough" switch. -->
+    <string name="player_hud_audioPassthroughNextPlayback">Passthrough changes apply from the next playback.</string>
     <!-- Android TV: player Audio panel; row label and picker title for choosing the audio track (language and format). -->
     <string name="player_hud_audioTrack">Audio track</string>
     <!-- Android TV: player Video panel; section heading for things the player does on its own (skip intros, auto-play next, sleep timer). -->

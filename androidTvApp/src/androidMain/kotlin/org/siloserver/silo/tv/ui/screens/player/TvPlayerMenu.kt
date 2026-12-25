@@ -11,17 +11,16 @@ internal enum class TvPlayerMenu { Info, Audio, Subtitles, Playback }
 internal enum class TvPlaybackDetail { Chapters, Info, Stats }
 
 /**
- * The menu buttons on the transport row, in order. Audio needs something to
- * change: another track, or a delay the output can apply. Subtitles needs a
- * track, or a way to find or make one. Playback is always there.
+ * The menu buttons on the transport row, in order. Audio is always there: with
+ * one track and no delay (passthrough), it still holds the passthrough switch.
+ * Subtitles needs a track, or a way to find or make one. Playback is always
+ * there.
  */
 internal fun tvPlayerMenuControls(
-    audioTrackCount: Int,
-    audioDelayAvailable: Boolean,
     hasSubtitleTracks: Boolean,
     canFindSubtitles: Boolean,
 ): List<TvPlayerMenu> = buildList {
-    if (audioTrackCount > 1 || audioDelayAvailable) add(TvPlayerMenu.Audio)
+    add(TvPlayerMenu.Audio)
     if (hasSubtitleTracks || canFindSubtitles) add(TvPlayerMenu.Subtitles)
     add(TvPlayerMenu.Playback)
 }

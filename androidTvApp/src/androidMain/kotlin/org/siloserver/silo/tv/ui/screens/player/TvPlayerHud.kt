@@ -904,8 +904,8 @@ private fun HudMenuSection(
 }
 
 /**
- * Audio: the title's tracks, one press to switch (which closes the HUD), and
- * the delay when the output decodes to PCM.
+ * Audio: the title's tracks, one press to switch (which closes the HUD), the
+ * delay when the output decodes to PCM, Dialogue boost and the passthrough switch.
  */
 @Composable
 private fun HudAudioMenu(
@@ -967,8 +967,8 @@ private fun HudAudioMenu(
             // is nothing to delay.
             value = if (audioDelayEnabled) delayLabel(audioDelayMs) else stringResource(CommonR.string.player_hud_unavailable),
             enabled = enabled && audioDelayEnabled,
-            entryFocusRequester = entryFocusRequester.takeIf { !hasChoice },
-            modifier = if (!hasChoice) entryModifier else Modifier,
+            entryFocusRequester = entryFocusRequester.takeIf { !hasChoice && audioDelayEnabled },
+            modifier = if (!hasChoice && audioDelayEnabled) entryModifier else Modifier,
             onActivate = {
                 onPresentPicker(
                     delayPicker(
@@ -993,6 +993,10 @@ private fun HudAudioMenu(
     }
     val boost: org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor = koinInject()
     val boostDb by boost.gainDb.collectAsState()
+    val passthrough: org.siloserver.silo.common.player.audio.AudioPassthroughPreference = koinInject()
+    val passthroughDisabled by passthrough.passthroughDisabled.collectAsState()
+    // With one track under passthrough the switch is the only row that takes focus.
+    val switchIsEntry = !hasChoice && !audioDelayEnabled
     HudMenuSection(header = boostTitle) {
         HudFocusedSettingRow(
             label = boostTitle,
@@ -1016,6 +1020,16 @@ private fun HudAudioMenu(
                 )
             },
         )
+        HudFocusedSettingRow(
+            label = stringResource(CommonR.string.settings_audioPassthrough_off_title),
+            value = onOffLabel(passthroughDisabled),
+            enabled = enabled,
+            showsChevron = false,
+            entryFocusRequester = entryFocusRequester.takeIf { switchIsEntry },
+            modifier = if (switchIsEntry) entryModifier else Modifier,
+            onActivate = { passthrough.setPassthroughDisabled(!passthroughDisabled) },
+        )
+        HudNote(stringResource(CommonR.string.player_hud_audioPassthroughNextPlayback))
     }
 }
 

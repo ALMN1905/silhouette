@@ -923,9 +923,7 @@ fun TvPlayerScreen(
         if (state.mediaFileId != null) viewModel.probeSubtitleCapabilities()
     }
 
-    // The menu buttons beside the timeline. Audio is gated on the catalog,
-    // not on what this stream delivered: a transcode collapses the tracks to
-    // one. A Watch Party leaves the subtitle and audio menus as they are.
+    // The menu buttons beside the timeline. A Watch Party leaves the subtitle and audio menus as they are.
     val canSearchSubtitles = state.mediaFileId != null && subtitleSearch.providerAvailable == true
     val canMakeSubtitles = state.mediaFileId != null &&
         (aiTranslate.status.enabled || aiTranslate.status.transcribeEnabled)
@@ -933,11 +931,6 @@ fun TvPlayerScreen(
         planClaimsPassthrough = state.playbackPlan?.claims?.audio?.passthrough,
     )
     val playerMenus = tvPlayerMenuControls(
-        audioTrackCount = (
-            state.fileVersions.firstOrNull { it.fileId == (state.selectedFileId ?: state.mediaFileId) }
-                ?: state.fileVersions.firstOrNull()
-            )?.audioTracks.orEmpty().size,
-        audioDelayAvailable = audioDelayAvailable,
         hasSubtitleTracks = subtitlePresentation.rows.any { row -> row.identity != SubtitleIdentity.Off },
         canFindSubtitles = canSearchSubtitles || canMakeSubtitles,
     )
