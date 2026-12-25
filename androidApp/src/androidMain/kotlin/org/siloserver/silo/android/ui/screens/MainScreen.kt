@@ -69,6 +69,7 @@ import org.siloserver.silo.android.ui.navigation.SiloBottomNavBar
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import org.siloserver.silo.android.ui.navigation.Route
+import org.siloserver.silo.android.ui.navigation.SoloPlayer
 import org.siloserver.silo.android.ui.navigation.routeAfterSignOut
 import org.siloserver.silo.android.ui.navigation.Tab
 import org.siloserver.silo.android.ui.navigation.tabForRoute
@@ -136,6 +137,7 @@ fun MainScreen(
     currentTab: Tab,
 ) {
     val context = LocalContext.current
+    val soloPlayer: SoloPlayer = koinInject()
     val headerViewModel = koinViewModel<MainHeaderViewModel>()
     val headerState by headerViewModel.uiState.collectAsState()
     val siloCastController: SiloCastController = koinInject()
@@ -159,7 +161,8 @@ fun MainScreen(
         if (launchedRemotely) {
             navController.navigate(Route.SiloCastRemote.route) { launchSingleTop = true }
         } else {
-            navController.navigate(
+            soloPlayer.open(
+                context,
                 Route.Player(
                     contentId = contentId,
                     fileId = fileId,
@@ -309,7 +312,6 @@ fun MainScreen(
     val shuffleFeatureStore: org.siloserver.silo.model.feature.ShuffleFeatureStore = koinInject()
     val ratingSourcesStore: org.siloserver.silo.model.feature.RatingSourcesStore = koinInject()
     val signOutTeardown: org.siloserver.silo.android.auth.SignOutTeardown = koinInject()
-    val switchProfile = org.siloserver.silo.android.ui.navigation.LocalProfileSwitch.current
     val switchTab = org.siloserver.silo.android.ui.navigation.LocalTabSwitch.current
     val reachabilityState by reachabilityMonitor.state.collectAsState()
     val requestsEnabled by requestsFeatureStore.isEnabled.collectAsState()
@@ -362,10 +364,13 @@ fun MainScreen(
             profileId = activeEntry?.profileId ?: headerState.activeProfile?.id,
         )
     }
-    val visibleTabs = remember(mediaCapabilities, downloadRecords, activeScopeLocalBytes) {
+    val monitoredSeries by koinInject<org.siloserver.silo.common.downloads.SeriesMonitors>().monitors.collectAsState(initial = emptyList())
+    val visibleTabs = remember(mediaCapabilities, downloadRecords, activeScopeLocalBytes, monitoredSeries.size) {
         val hasAnyDownload = shouldShowDownloadsTab(
             serverRecordCount = downloadRecords.size,
             activeScopeLocalBytes = activeScopeLocalBytes,
+            // A series that only waits for its next episode has no download yet.
+            monitoredSeriesCount = monitoredSeries.size,
         )
         visibleMobileTabs(
             capabilities = mediaCapabilities,
@@ -459,18 +464,6 @@ fun MainScreen(
         }
     }
 
-    /**
-     * Profile-menu "Switch Profile": pushes pending settings while this
-     * profile is still active, then leaves the shell and drops the per-profile
-     * caches (see [org.siloserver.silo.android.auth.ProfileSwitchTeardown]).
-     * Runs in the navigation host's scope ([org.siloserver.silo.android.ui.navigation.LocalProfileSwitch]).
-     */
-    fun switchProfileFromMenu() = switchProfile()
-
-    /** Profile-menu "Change account": every saved server's accounts, over the shell so Back returns. */
-    fun changeAccountFromMenu() {
-        navController.navigate(Route.ChangeAccount().route) { launchSingleTop = true }
-    }
     val requestsMenuAction: (() -> Unit)? = if (requestsEnabled) {
         { navController.navigate(Route.Requests.route) }
     } else {
@@ -653,14 +646,13 @@ fun MainScreen(
                             onRequestsClick = requestsMenuAction,
                             onWatchPartyClick = watchPartyMenuAction,
                             onSettingsClick = { navController.navigate(Route.Settings.route) },
-                            onSwitchProfileClick = ::switchProfileFromMenu,
-                            onChangeAccountClick = ::changeAccountFromMenu,
                             onSignOutClick = ::signOutFromProfileMenu,
                         )
                     }
                     Tab.Libraries -> CompositionLocalProvider(LocalManagement provides null) {
                         val shuffleLauncher = org.siloserver.silo.android.ui.screens.shuffle.rememberShuffleLauncher { shuffle ->
-                            navController.navigate(
+                            soloPlayer.open(
+                                context,
                                 org.siloserver.silo.android.ui.screens.shuffle.shufflePlayerRoute(
                                     shuffle,
                                     libraryId = shuffle.scope.id.toIntOrNull(),
@@ -698,8 +690,6 @@ fun MainScreen(
                             onRequestsClick = requestsMenuAction,
                             onWatchPartyClick = watchPartyMenuAction,
                             onSettingsClick = { navController.navigate(Route.Settings.route) },
-                            onSwitchProfileClick = ::switchProfileFromMenu,
-                            onChangeAccountClick = ::changeAccountFromMenu,
                             onSignOutClick = ::signOutFromProfileMenu,
                         )
                     }
@@ -727,8 +717,6 @@ fun MainScreen(
                                     onRequestsClick = requestsMenuAction,
                                     onWatchPartyClick = watchPartyMenuAction,
                                     onSettingsClick = { navController.navigate(Route.Settings.route) },
-                                    onSwitchProfileClick = ::switchProfileFromMenu,
-                                    onChangeAccountClick = ::changeAccountFromMenu,
                                     onSignOutClick = ::signOutFromProfileMenu,
                                 )
                             },
@@ -758,7 +746,8 @@ fun MainScreen(
                                     } else {
                                         // Downloads are explicitly local/offline;
                                         // bypass playVideo's active-cast redirect.
-                                        navController.navigate(
+                                        soloPlayer.open(
+                                            context,
                                             Route.Player(
                                                 contentId = item.contentId,
                                                 fileId = item.fileId,
@@ -770,6 +759,7 @@ fun MainScreen(
                             onReadEbook = { contentId, fileId ->
                                 navController.navigate(Route.BookReader(contentId, fileId).route)
                             },
+                            onMonitoredClick = { navController.navigate(Route.MonitoredSeries.route) },
                             contentTopPadding = tabContentTop,
                         )
                     }
@@ -788,8 +778,6 @@ fun MainScreen(
                     onRequestsClick = requestsMenuAction,
                     onWatchPartyClick = watchPartyMenuAction,
                     onSettingsClick = { navController.navigate(Route.Settings.route) },
-                    onSwitchProfileClick = ::switchProfileFromMenu,
-                    onChangeAccountClick = ::changeAccountFromMenu,
                     onSignOutClick = ::signOutFromProfileMenu,
                     sectionMenu = { if (forYou != null) ForYouSectionMenu(forYou) },
                     leadingContent = {

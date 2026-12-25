@@ -1,18 +1,22 @@
 package org.siloserver.silo.common.player
 
 import android.content.Context
+import android.os.Looper
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import androidx.media3.session.MediaController
+import androidx.media3.session.MediaSession
 import androidx.test.core.app.ApplicationProvider
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.siloserver.silo.common.player.audio.AudioPassthroughPreference
 import org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor
@@ -149,6 +153,29 @@ class SessionPlayerScreenExitTest {
     }
 
     @Test
+    fun `a screen reads the shared player only while its own stream is on it`() {
+        fun Media3VideoPlaybackBackend.reads(contentId: String) =
+            sessionPlayer.holdsOwnStream(activeMountInstanceId, contentId)
+        val first = screen()
+        first.mountTitle("x")
+        assertTrue(first.reads("x"))
+        // Rotating recreates the screen around the player it left playing.
+        assertTrue(screen().reads("x"))
+
+        // The first screen stays composed behind a second one, whose title plays on.
+        val second = screen()
+        second.mountTitle("y")
+        assertFalse(first.reads("x"))
+        assertFalse(screen().reads("x"))
+        assertTrue(second.reads("y"))
+
+        // Swiping the app away empties the player.
+        sessionPlayer.clearMediaItems()
+        assertFalse(second.reads("y"))
+        assertFalse(screen().reads("y"))
+    }
+
+    @Test
     fun `an item no video screen mounted is left to its owner`() {
         val replaced = screen()
         replaced.mountTitle("x")
@@ -157,5 +184,34 @@ class SessionPlayerScreenExitTest {
 
         assertFalse(replaced.exit())
         assertTrue(sessionPlayer.playWhenReady)
+    }
+
+    /** What a headset's Play or the system's media controls send. */
+    private fun pressPlayOutside() {
+        val session = MediaSession.Builder(context, sessionPlayer).build()
+        val connecting = MediaController.Builder(context, session.token).buildAsync()
+        shadowOf(Looper.getMainLooper()).idle()
+        val controller = connecting.get()
+        try {
+            controller.play()
+            shadowOf(Looper.getMainLooper()).idle()
+        } finally {
+            controller.release()
+            session.release()
+        }
+    }
+
+    @Test
+    fun `Play from outside starts nothing behind an error and Retry still mounts`() {
+        val failed = screen()
+        failed.mountTitle("x")
+
+        clearFailedSessionStream(sessionPlayer, failed.activeMountInstanceId)
+        pressPlayOutside()
+        assertNull(sessionPlayer.currentMediaItem)
+        assertFalse(sessionPlayer.isPlaying)
+
+        failed.mountTitle("x")
+        assertPlaying(failed)
     }
 }

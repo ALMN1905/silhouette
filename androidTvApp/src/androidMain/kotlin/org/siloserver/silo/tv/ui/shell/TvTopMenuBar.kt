@@ -51,11 +51,13 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -368,6 +370,7 @@ fun TvTopMenuBar(
         }
     }
 
+    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     // Dwell-to-preview (tvOS `TVTopMenuBar` per-tab dwell timer): focus resting
     // on a library-type tab opens its cascade panel in preview; moving focus
     // re-keys this effect (auto-cancelling the pending delay). The first open
@@ -413,6 +416,10 @@ fun TvTopMenuBar(
             delay(if (openPanel == null) TopMenuInitialPreviewDelayMillis else TopMenuPanelSwitchDelayMillis)
             onDwell(TvTopMenuPanel.Root(TvRootDestination.ForYou))
         } else if (focus == TvTopMenuFocus.Profile) {
+            // While one page replaces another, Compose parks focus on the screen's
+            // top left control. Mirrored, that is the avatar, and its menu would
+            // open over the new page. Only a move along the bar may preview it.
+            if (mirrored && !isMenuFocused) return@LaunchedEffect
             delay(TopMenuInitialPreviewDelayMillis)
             onProfileDwell()
         } else if (focus != null) {

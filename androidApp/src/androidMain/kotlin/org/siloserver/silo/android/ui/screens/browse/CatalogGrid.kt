@@ -2,6 +2,8 @@ package org.siloserver.silo.android.ui.screens.browse
 
 import org.siloserver.silo.android.ui.navigation.LocalBottomNavPageMovedItself
 import org.siloserver.silo.android.ui.navigation.ReportBottomNavPageTop
+import org.siloserver.silo.android.ui.components.posterGridMinWidth
+import org.siloserver.silo.android.ui.components.stillRowCardWidth
 import org.siloserver.silo.android.ui.components.sharedArtworkAspectRatio
 import org.siloserver.silo.viewmodel.DetailSeeds
 import androidx.compose.foundation.interaction.DragInteraction
@@ -47,7 +49,6 @@ import org.siloserver.silo.android.ui.components.ReportTabHeaderScrim
 import org.siloserver.silo.android.ui.components.cardCaption
 import org.siloserver.silo.android.ui.components.rememberBrowseItemCardActions
 import org.siloserver.silo.android.ui.navigation.LocalHeroSourceHandoff
-import org.siloserver.silo.common.cards.LocalCardPresentation
 import org.siloserver.silo.common.cards.LocalEpisodeSpoilerPrefs
 import org.siloserver.silo.common.diagnostics.DiagnosticsKeyAnomalyLogger
 import org.siloserver.silo.common.diagnostics.DiagnosticsKeyCollection
@@ -109,16 +110,10 @@ fun CatalogGrid(
     // Titles not read yet take the shape the loaded ones have: square in an
     // audiobook library, so rows keep their height as covers fill in.
     val placeholderAspectRatio = remember(uniqueItems) { sharedArtworkAspectRatio(uniqueItems.map { it.type }) }
-    // The session density picks the base cell; the server-driven poster-size
-    // preference multiplies it, shifting the adaptive column count.
-    val cardWidth = if (backdropCards) {
-        // The Home row's card width: a wide card's badges keep their size, so a
-        // narrower one makes them collide. One column on an upright phone, more
-        // on wider screens.
-        280.dp * LocalCardPresentation.current.posterSize.posterScale
-    } else {
-        viewDensity.minCardWidth * LocalCardPresentation.current.posterSize.posterScale
-    }
+    // Wide cards take the Home row's width: their badges keep their size, so a
+    // narrower one makes them collide. Posters follow the window and the
+    // poster-size preference.
+    val cardWidth = if (backdropCards) stillRowCardWidth() else posterGridMinWidth(viewDensity.minCardWidth)
     val diagnosticsKeySnapshot = remember(items) {
         DiagnosticsListSnapshot.fromKeys(items.map { it.contentId })
     }
@@ -360,9 +355,8 @@ private fun CatalogGridCard(
         title = caption.title,
         posterUrl = item.posterUrl,
         posterThumbhash = item.posterThumbhash,
-        year = item.year,
-        subtitle = caption.line ?: cardSubtitle?.invoke(item),
-        subtitleMaxLines = if (caption.line != null) 1 else Int.MAX_VALUE,
+        subtitle = caption.episode ?: cardSubtitle?.invoke(item) ?: caption.years,
+        subtitleMaxLines = if (caption.episode != null) 1 else Int.MAX_VALUE,
         type = item.type,
         userState = userState,
         onClick = {

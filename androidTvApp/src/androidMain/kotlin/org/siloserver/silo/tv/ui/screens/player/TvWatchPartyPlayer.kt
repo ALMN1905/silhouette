@@ -1,5 +1,6 @@
 package org.siloserver.silo.tv.ui.screens.player
 
+import org.siloserver.silo.common.player.timelineOffsetMs
 import org.siloserver.silo.common.player.video.MarkerSkipTarget
 import android.os.Handler
 import android.os.Looper
@@ -65,6 +66,8 @@ data class TvRoomRefusal(
     val message: String,
     /** When set, the error screen shows this catalog string for [message]. */
     @androidx.annotation.StringRes val messageRes: Int? = null,
+    /** False when the server said that trying again cannot help. */
+    val retryable: Boolean = true,
 )
 
 /** The room playback-control port, mapped onto the TV player's ViewModel. */
@@ -209,11 +212,16 @@ internal class TvWatchPartyScreenController(
         departed = true
     }
 
-    /** Publish what the player is actually doing. */
+    /**
+     * Publish what the player is actually doing. [player] is the
+     * MediaController, which reports the title's time; the sample is the
+     * stream's.
+     */
     fun sample(player: Player) {
+        val offsetMs = player.currentMediaItem?.timelineOffsetMs ?: 0L
         viewModel.onRoomPlayerSample(
-            positionMs = player.currentPosition,
-            bufferedPositionMs = player.bufferedPosition,
+            positionMs = player.currentPosition - offsetMs,
+            bufferedPositionMs = player.bufferedPosition - offsetMs,
             playWhenReady = player.playWhenReady,
             isPlaying = player.isPlaying,
             playbackState = player.playbackState,

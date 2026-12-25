@@ -57,6 +57,7 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import org.siloserver.silo.android.ui.navigation.OnTabReselected
 import org.siloserver.silo.android.ui.navigation.ReportBottomNavPageTop
+import org.siloserver.silo.android.ui.navigation.SmallVideoEndedEffect
 import org.siloserver.silo.android.ui.components.TabContentTop
 import org.siloserver.silo.android.ui.components.TopBarRemoteControl
 import dev.chrisbanes.haze.hazeSource
@@ -100,6 +101,7 @@ import org.siloserver.silo.network.ApiResult
 import org.siloserver.silo.network.IdentityTransitionBarrier
 import org.siloserver.silo.repository.CatalogRepository
 import org.koin.compose.koinInject
+import org.siloserver.silo.android.ui.screens.profiles.LocalProfileOpeningCover
 import org.koin.compose.viewmodel.koinViewModel
 import org.siloserver.silo.common.i18n.text
 
@@ -142,16 +144,17 @@ fun HomeScreen(
     onRequestsClick: (() -> Unit)?,
     onWatchPartyClick: (() -> Unit)?,
     onSettingsClick: () -> Unit,
-    onSwitchProfileClick: () -> Unit,
-    onChangeAccountClick: () -> Unit,
     onSignOutClick: (removeServer: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsState()
+    val profileCover = LocalProfileOpeningCover.current
+    LaunchedEffect(state.initialLoadFinished) { if (state.initialLoadFinished) profileCover?.onHomeLoaded() }
     androidx.lifecycle.compose.LifecycleResumeEffect(viewModel) {
         viewModel.onShown(refreshOnResume = true)
         onPauseOrDispose { viewModel.onHidden() }
     }
+    SmallVideoEndedEffect(viewModel::refreshFromRealtime)
     val serverRegistry: ServerRegistry = koinInject()
     val activeServerId by serverRegistry.activeServerId.collectAsState()
     val activeEntry by serverRegistry.activeEntry.collectAsState()
@@ -487,8 +490,6 @@ fun HomeScreen(
             onRequestsClick = onRequestsClick,
             onWatchPartyClick = onWatchPartyClick,
             onSettingsClick = onSettingsClick,
-            onSwitchProfileClick = onSwitchProfileClick,
-            onChangeAccountClick = onChangeAccountClick,
             onSignOutClick = onSignOutClick,
         )
 
