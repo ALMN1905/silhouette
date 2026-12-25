@@ -996,8 +996,13 @@ private fun HudAudioMenu(
     HudMenuSection(header = boostTitle) {
         HudFocusedSettingRow(
             label = boostTitle,
-            value = boostLabels[boostSteps.indexOf(boostDb).coerceAtLeast(0)],
-            enabled = enabled,
+            // The boost is PCM processing too, so it follows the delay row.
+            value = if (audioDelayEnabled) {
+                boostLabels[boostSteps.indexOf(boostDb).coerceAtLeast(0)]
+            } else {
+                stringResource(CommonR.string.player_hud_unavailable)
+            },
+            enabled = enabled && audioDelayEnabled,
             onActivate = {
                 onPresentPicker(
                     HudPickerPresentation(
