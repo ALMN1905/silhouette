@@ -202,7 +202,8 @@ fun PlayerSettingsSheet(
                             onClick = { routeOrdinal = SettingsRoute.Sync.ordinal },
                             separator = true,
                         )
-                        DialogueBoostStepperRow()
+                        // The boost is PCM processing too, so it follows Audio delay.
+                        DialogueBoostStepperRow(enabled = audioDelayEnabled)
                     }
 
                     PlayerSectionHeader(stringResource(CommonR.string.player_settings_sectionSession))
@@ -403,7 +404,7 @@ internal fun formatDelayMs(ms: Int): String = when {
 /** Dialogue boost: raises only the centre channel; device-local, applies at once. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-private fun DialogueBoostStepperRow() {
+private fun DialogueBoostStepperRow(enabled: Boolean) {
     val processor: org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor =
         org.koin.compose.koinInject()
     val gainDb by processor.gainDb.collectAsState()
@@ -411,8 +412,15 @@ private fun DialogueBoostStepperRow() {
     val index = steps.indexOf(gainDb).coerceAtLeast(0)
     PlayerStepperRow(
         label = stringResource(CommonR.string.settings_dialogueBoost_title),
-        detail = stringResource(CommonR.string.settings_dialogueBoost_footer),
+        detail = stringResource(
+            if (enabled) {
+                CommonR.string.settings_dialogueBoost_footer
+            } else {
+                CommonR.string.player_settings_audioDelayPassthrough
+            },
+        ),
         separator = true,
+        enabled = enabled,
         value = if (gainDb == 0) {
             stringResource(CommonR.string.settings_dialogueBoost_off)
         } else {
