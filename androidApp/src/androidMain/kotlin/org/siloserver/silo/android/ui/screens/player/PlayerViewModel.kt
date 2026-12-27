@@ -4828,6 +4828,7 @@ class PlayerViewModel(
             nowMs = nowMs,
         )
         _uiState.update { it.copy(position = targetSec) }
+        supersedeStartPosition(targetSec)
         if (startsBurst && canSeekAtOnce(targetSec)) {
             quickSkipAccumulator.commitNow()?.let { commit -> executeSeekTarget(commit.targetPositionMs / 1_000.0) }
         }
@@ -4909,11 +4910,19 @@ class PlayerViewModel(
         if (activeSeekId == null) activeSeekId = ++seekSequence
     }
 
+    /** A seek made since the mount replaces the position the mount was opened at. */
+    private fun supersedeStartPosition(targetSourceSec: Double) {
+        startPositionRecoveryJob?.cancel()
+        // Not yet known whether the file can seek: a recovery, if one is needed, goes to the new target.
+        pendingStartPositionSourceSec = pendingStartPositionSourceSec?.let { targetSourceSec }
+    }
+
     private fun executeSeekTarget(
         targetSourceSec: Double,
         immediate: Boolean = false,
         mountedSeekableSourceRange: ClosedRange<Double>? = null,
     ) {
+        supersedeStartPosition(targetSourceSec)
         // A room moves its members itself once a new stream is mounted.
         if (!inRoom) mobileSubtitleTransactions.moveTo(targetSourceSec)
         val state = _uiState.value

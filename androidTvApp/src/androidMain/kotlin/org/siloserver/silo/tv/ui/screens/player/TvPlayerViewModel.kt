@@ -5512,6 +5512,7 @@ class TvPlayerViewModel(
         val targetSec = pending.targetPositionMs / 1_000.0
         armSeekPresentation(pending.committedPositionMs ?: quickSkipOriginMs, pending.targetPositionMs, nowMs)
         _uiState.update { it.copy(position = targetSec) }
+        supersedeStartPosition(targetSec)
         if (startsBurst && canSeekAtOnce(targetSec)) {
             quickSkipAccumulator.commitNow()?.let { commit -> executeSeekTarget(commit.targetPositionMs / 1_000.0) }
         }
@@ -5572,6 +5573,13 @@ class TvPlayerViewModel(
         if (activeSeekId == null) activeSeekId = ++seekSequence
     }
 
+    /** A seek made since the mount replaces the position the mount was opened at. */
+    private fun supersedeStartPosition(targetSourceSec: Double) {
+        startPositionRecoveryJob?.cancel()
+        // Not yet known whether the file can seek: a recovery, if one is needed, goes to the new target.
+        pendingStartPositionSourceSec = pendingStartPositionSourceSec?.let { targetSourceSec }
+    }
+
     /**
      * Commits a settled seek target (source time) onto the active transport.
      *
@@ -5587,6 +5595,7 @@ class TvPlayerViewModel(
     private fun executeSeekTarget(targetSourceSec: Double) {
         // The newest seek replaces one still held for a mount.
         pendingNativeSeekAfterMount = null
+        supersedeStartPosition(targetSourceSec)
         // A room moves its members itself once a new stream is mounted.
         if (roomId == null) subtitleTransactions.moveTo(targetSourceSec)
         val state = _uiState.value
