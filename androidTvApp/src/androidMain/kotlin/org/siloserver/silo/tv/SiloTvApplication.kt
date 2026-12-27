@@ -40,7 +40,7 @@ class SiloTvApplication : Application(), Configuration.Provider, SingletonImageL
         DiagnosticsStartup.installCrashCapture(this)
         // Before any request: every HTTP client sends this as its User-Agent.
         org.siloserver.silo.network.SiloUserAgent.install(
-            product = "Silo-Android-TV",
+            product = "Silhouette-Android-TV",
             version = BuildConfig.VERSION_NAME,
             build = org.siloserver.silo.common.network.normalizedClientBuildNumber(BuildConfig.BUILD_NUMBER),
             channel = BuildConfig.RELEASE_CHANNEL,

@@ -104,6 +104,8 @@
     <string name="setup_recovery_titleAppUpdate">Atnaujinkite „Silhouette“</string>
     <string name="update_appRequired">Atnaujinkite „Silhouette“, kad galėtumėte toliau naudotis šiuo serveriu.</string>
     <string name="update_serverRequired">Šį serverį reikia atnaujinti, kad ši „Silhouette“ versija galėtų juo naudotis.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Paskyra su jūsų el. pašto adresu jau yra. Prisijunkite prie jos per „Silhouette“ telefone arba žiniatinklyje, prisijungimo nustatymuose susiekite „%1$s“ ir bandykite dar kartą.</string>
+    <string name="profiles_error_passwordReset">Reikia iš naujo nustatyti jūsų slaptažodį. Nustatykite naują „Silhouette“ mobiliojoje programoje arba svetainėje ir grįžkite.</string>
     <string name="cast_remote_error_connectionFailed">Nepavyko užmegzti „Remote Control“ ryšio.</string>
     <string name="cast_remote_error_notConnected">„Remote Control“ neprijungtas.</string>
     <string name="cast_remote_error_unavailable">„Remote Control“ nepasiekiamas.</string>
@@ -112,4 +114,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Išlaikyti „Remote Control“ ryšį</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Ataskaita pašalinta iš šio įrenginio, kai paskirties vieta priėmė jos kopiją.</string>
 </resources>

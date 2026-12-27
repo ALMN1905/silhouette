@@ -98,6 +98,8 @@
     <string name="setup_recovery_titleAppUpdate">Perbarui Silhouette</string>
     <string name="update_appRequired">Perbarui Silhouette untuk terus menggunakan server ini.</string>
     <string name="update_serverRequired">Server ini perlu diperbarui sebelum versi Silhouette ini dapat menggunakannya.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Akun dengan email Anda sudah ada. Masuk ke akun itu dengan Silhouette di ponsel Anda atau di web, hubungkan %1$s di pengaturan Masuk, lalu coba lagi.</string>
+    <string name="profiles_error_passwordReset">Kata sandi Anda perlu direset. Gunakan aplikasi seluler atau situs web Silhouette untuk mengatur kata sandi baru, lalu kembali.</string>
     <string name="cast_remote_error_connectionFailed">Koneksi Remote Control gagal.</string>
     <string name="cast_remote_error_notConnected">Remote Control tidak terhubung.</string>
     <string name="cast_remote_error_unavailable">Remote Control tidak tersedia.</string>
@@ -106,4 +108,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Jaga Remote Control tetap terhubung</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Laporan dihapus dari perangkat ini setelah tujuan menerima salinannya.</string>
 </resources>

@@ -98,6 +98,8 @@
     <string name="setup_recovery_titleAppUpdate">更新Silhouette</string>
     <string name="update_appRequired">请更新Silhouette以继续使用此服务器。</string>
     <string name="update_serverRequired">此服务器需要更新后，此版本的Silhouette才能使用它。</string>
+    <string name="tvSignIn_error_networkEmailInUse">使用你的电子邮件的账户已存在。请在手机或网页上用Silhouette登录该账户，在登录设置中关联%1$s，然后重试。</string>
+    <string name="profiles_error_passwordReset">你的密码需要重置。请使用Silhouette手机应用或网站设置新密码，然后再回来。</string>
     <string name="cast_remote_error_connectionFailed">Remote Control连接失败。</string>
     <string name="cast_remote_error_notConnected">Remote Control未连接。</string>
     <string name="cast_remote_error_unavailable">Remote Control不可用。</string>
@@ -106,4 +108,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">保持Remote Control连接</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">目标已接收副本，因此报告已从此设备中移除。</string>
 </resources>

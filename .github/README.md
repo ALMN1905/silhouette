@@ -17,11 +17,12 @@ right away. Android asks you to confirm each install.
 
 ## What differs from upstream
 
-- Android TV player: an Audio button in the transport bar, OK pauses on the first press, Dialogue boost, a switch to
-  turn off audio passthrough, and Next Episode plays the next episode directly.
-- Phone player: a Next Episode button.
-- Android TV menus: one tab per library, a long-press card menu on a library's Recommended rows, and navigation and
-  layout fixes.
+- Android TV player: OK pauses on the first press, Next Episode plays the next episode directly, Dialogue boost, and
+  a switch to turn off audio passthrough.
+- Phone player: Dialogue boost. The passthrough switch is in the phone's settings.
+- ASS dialogue can follow the subtitle Position setting.
+- Playback recovers on files that cannot seek.
+- Android TV menus: one tab per library, saved accounts can be removed, and navigation and layout fixes.
 - Audio bitrate in the audio pickers; the Version button is hidden when there is one version.
 - Its own name and icon, and no start-up animation.
 

@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Ενημέρωση του Silhouette</string>
     <string name="update_appRequired">Ενημερώστε το Silhouette για να συνεχίσετε να χρησιμοποιείτε αυτόν τον διακομιστή.</string>
     <string name="update_serverRequired">Αυτός ο διακομιστής πρέπει να ενημερωθεί για να μπορεί να τον χρησιμοποιήσει αυτή η έκδοση του Silhouette.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Υπάρχει ήδη λογαριασμός με το email σας. Συνδεθείτε σε αυτόν με το Silhouette στο τηλέφωνό σας ή στον ιστό, συνδέστε τον πάροχο %1$s στην ενότητα «Σύνδεση» των Ρυθμίσεων και, στη συνέχεια, δοκιμάστε ξανά.</string>
+    <string name="profiles_error_passwordReset">Πρέπει να γίνει επαναφορά του κωδικού πρόσβασής σας. Χρησιμοποιήστε την εφαρμογή Silhouette για κινητά ή τον ιστότοπο για να ορίσετε νέο και, στη συνέχεια, επιστρέψτε.</string>
     <string name="cast_remote_error_connectionFailed">Η σύνδεση του Remote Control απέτυχε.</string>
     <string name="cast_remote_error_notConnected">Το Remote Control δεν είναι συνδεδεμένο.</string>
     <string name="cast_remote_error_unavailable">Το Remote Control δεν είναι διαθέσιμο.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Διατήρηση της σύνδεσης του Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Η αναφορά αφαιρέθηκε από αυτή τη συσκευή αφού ο προορισμός αποδέχτηκε ένα αντίγραφο.</string>
 </resources>

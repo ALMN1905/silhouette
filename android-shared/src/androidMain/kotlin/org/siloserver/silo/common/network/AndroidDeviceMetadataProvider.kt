@@ -53,9 +53,9 @@ class AndroidDeviceMetadataProvider(
 
     private fun clientNameFor(platform: String): String =
         when (platform) {
-            "android-tv" -> "Silo Android TV"
-            "android" -> "Silo Android"
-            else -> "Silo Android"
+            "android-tv" -> "Silhouette Android TV"
+            "android" -> "Silhouette Android"
+            else -> "Silhouette Android"
         }
 
     /**

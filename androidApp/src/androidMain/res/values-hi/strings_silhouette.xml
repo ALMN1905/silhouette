@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Silhouette अपडेट करें</string>
     <string name="update_appRequired">इस सर्वर का इस्तेमाल जारी रखने के लिए Silhouette अपडेट करें।</string>
     <string name="update_serverRequired">Silhouette के इस वर्शन से इस सर्वर का इस्तेमाल करने से पहले सर्वर को अपडेट करना होगा।</string>
+    <string name="tvSignIn_error_networkEmailInUse">आपके ईमेल वाला खाता पहले से मौजूद है। अपने फ़ोन या वेब पर Silhouette में उस खाते से साइन इन करें, साइन इन सेटिंग में %1$s कनेक्ट करें और फिर दोबारा कोशिश करें।</string>
+    <string name="profiles_error_passwordReset">आपका पासवर्ड रीसेट करना होगा। नया पासवर्ड सेट करने के लिए Silhouette मोबाइल ऐप या वेबसाइट इस्तेमाल करें, फिर वापस आएँ।</string>
     <string name="cast_remote_error_connectionFailed">Remote Control कनेक्ट नहीं हो सका।</string>
     <string name="cast_remote_error_notConnected">Remote Control कनेक्ट नहीं है।</string>
     <string name="cast_remote_error_unavailable">Remote Control उपलब्ध नहीं है।</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Remote Control कनेक्ट रखें</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">डेस्टिनेशन ने कॉपी स्वीकार कर ली, इसके बाद रिपोर्ट इस डिवाइस से हटा दी गई।</string>
 </resources>

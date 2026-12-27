@@ -98,6 +98,8 @@
     <string name="setup_recovery_titleAppUpdate">Kemas kini Silhouette</string>
     <string name="update_appRequired">Kemas kini Silhouette untuk terus menggunakan pelayan ini.</string>
     <string name="update_serverRequired">Pelayan ini perlu dikemas kini sebelum versi Silhouette ini boleh menggunakannya.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Akaun dengan e-mel anda sudah wujud. Log masuk ke akaun itu dengan Silhouette pada telefon anda atau di web, sambungkan %1$s dalam Tetapan log masuk, kemudian cuba lagi.</string>
+    <string name="profiles_error_passwordReset">Kata laluan anda perlu ditetapkan semula. Gunakan apl mudah alih atau laman web Silhouette untuk menetapkan kata laluan baharu, kemudian kembali.</string>
     <string name="cast_remote_error_connectionFailed">Sambungan Remote Control gagal.</string>
     <string name="cast_remote_error_notConnected">Remote Control tidak disambungkan.</string>
     <string name="cast_remote_error_unavailable">Remote Control tidak tersedia.</string>
@@ -106,4 +108,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Pastikan Remote Control kekal bersambung</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Laporan telah dialih keluar daripada peranti ini selepas destinasi menerima salinan.</string>
 </resources>

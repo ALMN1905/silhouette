@@ -78,7 +78,7 @@ import org.siloserver.silo.tv.ui.theme.Spacing
 /**
  * Merged **Support & About** pane for Android TV: combines Diagnostics (when
  * the active profile is eligible) with About (`Version`, `Acknowledgements`,
- * `Privacy policy`, `Source code`).
+ * `Source code`).
  *
  * Removes the old `"Feature State"` card (showing a concise inline status
  * banner only when unavailable/disabled/offline), hides empty Pending Reports
@@ -130,7 +130,6 @@ internal fun TvDiagnosticsSettingsPane(
     val captureOwnsFirstFocus = state.profileEligible && !pendingOwnsFirstFocus
     val aboutOwnsFirstFocus = !state.profileEligible
 
-    val privacyPolicyTitle = stringResource(CommonR.string.settings_about_privacyPolicy)
     val sourceCodeTitle = stringResource(CommonR.string.settings_about_sourceCode)
 
     TvSettingsPaneList(
@@ -287,11 +286,6 @@ internal fun TvDiagnosticsSettingsPane(
                     focusRequester = if (aboutOwnsFirstFocus) firstFocusRequester else null,
                 )
                 SettingsActionRow(
-                    label = privacyPolicyTitle,
-                    onClick = { qrModal = privacyPolicyTitle to SettingsAcknowledgements.PRIVACY_POLICY_URL },
-                    caption = SettingsAcknowledgements.PRIVACY_POLICY_URL,
-                )
-                SettingsActionRow(
                     label = sourceCodeTitle,
                     onClick = { qrModal = sourceCodeTitle to SettingsAcknowledgements.SOURCE_CODE_URL },
                     caption = SettingsAcknowledgements.SOURCE_CODE_URL,
@@ -365,8 +359,8 @@ internal fun TvDiagnosticsSettingsPane(
 }
 
 /**
- * Displays a scannable QR code + plain URL for web links on TV (Privacy policy,
- * Source code), since Android TV boxes rarely have a comfortable browser.
+ * Displays a scannable QR code + plain URL for web links on TV (Source code),
+ * since Android TV boxes rarely have a comfortable browser.
  */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -401,10 +395,7 @@ internal fun TvUrlQrDialog(
             ) {
                 Text(text = title, style = TvPlayerType.DialogTitle)
                 Text(
-                    text = stringResource(
-                        if (url == SettingsAcknowledgements.SOURCE_CODE_URL) CommonR.string.settings_about_sourceCodeScan
-                        else CommonR.string.diagnostics_privacyPolicy_scan,
-                    ),
+                    text = stringResource(CommonR.string.settings_about_sourceCodeScan),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -424,15 +415,6 @@ internal fun TvUrlQrDialog(
             }
         }
     }
-}
-
-@Composable
-internal fun TvPrivacyPolicyDialog(onDismiss: () -> Unit) {
-    TvUrlQrDialog(
-        title = stringResource(CommonR.string.diagnostics_privacyPolicy_title),
-        url = PRIVACY_POLICY_URL,
-        onDismiss = onDismiss,
-    )
 }
 
 /**

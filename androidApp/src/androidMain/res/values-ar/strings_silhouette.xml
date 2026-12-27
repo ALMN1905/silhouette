@@ -108,6 +108,8 @@
     <string name="setup_recovery_titleAppUpdate">تحديث Silhouette</string>
     <string name="update_appRequired">حدّث Silhouette لمواصلة استخدام هذا الخادم.</string>
     <string name="update_serverRequired">يجب تحديث هذا الخادم قبل أن يتمكن هذا الإصدار من Silhouette من استخدامه.</string>
+    <string name="tvSignIn_error_networkEmailInUse">يوجد حساب ببريدك الإلكتروني بالفعل. سجّل الدخول إليه باستخدام Silhouette على هاتفك أو على الويب، واربط %1$s في إعدادات تسجيل الدخول، ثم حاول مرة أخرى.</string>
+    <string name="profiles_error_passwordReset">يجب إعادة تعيين كلمة المرور. استخدم تطبيق Silhouette للهاتف أو موقع الويب لتعيين كلمة مرور جديدة، ثم عُد.</string>
     <string name="cast_remote_error_connectionFailed">فشل اتصال Remote Control.</string>
     <string name="cast_remote_error_notConnected">Remote Control غير متصل.</string>
     <string name="cast_remote_error_unavailable">Remote Control غير متاح.</string>
@@ -116,4 +118,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">إبقاء Remote Control متصلًا</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">أُزيل التقرير من هذا الجهاز بعد أن قبلت الوجهة نسخة منه.</string>
 </resources>

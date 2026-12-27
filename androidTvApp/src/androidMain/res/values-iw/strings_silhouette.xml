@@ -99,6 +99,8 @@
     <string name="setup_recovery_titleAppUpdate">עדכון Silhouette</string>
     <string name="update_appRequired">יש לעדכן את Silhouette כדי להמשיך להשתמש בשרת הזה.</string>
     <string name="update_serverRequired">יש לעדכן את השרת הזה כדי שהגרסה הזו של Silhouette תוכל להשתמש בו.</string>
+    <string name="tvSignIn_error_networkEmailInUse">כבר קיים חשבון עם כתובת האימייל שלך. יש להתחבר אליו עם Silhouette בטלפון או באינטרנט, לקשר את %1$s בהגדרות ההתחברות, ואז לנסות שוב.</string>
+    <string name="profiles_error_passwordReset">יש לאפס את הסיסמה שלך. אפשר להגדיר סיסמה חדשה באפליקציית Silhouette לנייד או באתר של Silhouette, ואז לחזור לכאן.</string>
     <string name="cast_remote_error_connectionFailed">החיבור ל-Remote Control נכשל.</string>
     <string name="cast_remote_error_notConnected">אין חיבור ל-Remote Control.</string>
     <string name="cast_remote_error_unavailable">התכונה Remote Control לא זמינה.</string>
@@ -107,4 +109,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">שמירה על החיבור של Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">הדוח הוסר מהמכשיר הזה אחרי שהיעד קיבל עותק.</string>
 </resources>

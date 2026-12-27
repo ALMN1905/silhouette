@@ -101,6 +101,8 @@
     <string name="setup_recovery_titleAppUpdate">Mettre à jour Silhouette</string>
     <string name="update_appRequired">Mettez à jour Silhouette pour continuer à utiliser ce serveur.</string>
     <string name="update_serverRequired">Ce serveur doit être mis à jour pour que cette version de Silhouette puisse l’utiliser.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Un compte avec votre adresse e-mail existe déjà. Connectez-vous-y avec Silhouette sur votre téléphone ou sur le web, associez %1$s dans les paramètres de connexion, puis réessayez.</string>
+    <string name="profiles_error_passwordReset">Votre mot de passe doit être réinitialisé. Utilisez l’app mobile ou le site web Silhouette pour en définir un nouveau, puis revenez.</string>
     <string name="cast_remote_error_connectionFailed">Échec de la connexion Remote Control.</string>
     <string name="cast_remote_error_notConnected">Remote Control n’est pas connecté.</string>
     <string name="cast_remote_error_unavailable">Remote Control n’est pas disponible.</string>
@@ -109,4 +111,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Garder Remote Control connecté</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Le rapport a été supprimé de cet appareil une fois qu’une copie a été acceptée par la destination.</string>
 </resources>

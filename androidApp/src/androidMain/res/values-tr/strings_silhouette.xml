@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Silhouette’ü güncelleyin</string>
     <string name="update_appRequired">Bu sunucuyu kullanmaya devam etmek için Silhouette’ü güncelleyin.</string>
     <string name="update_serverRequired">Silhouette’ün bu sürümünün kullanabilmesi için bu sunucunun güncellenmesi gerekiyor.</string>
+    <string name="tvSignIn_error_networkEmailInUse">E-posta adresinizle bir hesap zaten var. Telefonunuzdaki Silhouette’ten veya web’den bu hesapta oturum açın, Oturum açma ayarlarında %1$s hesabını bağlayın, sonra tekrar deneyin.</string>
+    <string name="profiles_error_passwordReset">Parolanızın sıfırlanması gerekiyor. Yeni bir parola belirlemek için Silhouette mobil uygulamasını veya web sitesini kullanın, ardından geri dönün.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control bağlantısı kurulamadı.</string>
     <string name="cast_remote_error_notConnected">Remote Control bağlı değil.</string>
     <string name="cast_remote_error_unavailable">Remote Control kullanılamıyor.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Remote Control bağlı kalsın</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Hedef bir kopyayı kabul ettikten sonra rapor bu cihazdan kaldırıldı.</string>
 </resources>

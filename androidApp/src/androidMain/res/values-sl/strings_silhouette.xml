@@ -104,6 +104,8 @@
     <string name="setup_recovery_titleAppUpdate">Posodobite aplikacijo Silhouette</string>
     <string name="update_appRequired">Posodobite aplikacijo Silhouette, če želite še naprej uporabljati ta strežnik.</string>
     <string name="update_serverRequired">Ta strežnik je treba posodobiti, preden ga lahko uporablja ta različica aplikacije Silhouette.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Račun z vašim e-poštnim naslovom že obstaja. Prijavite se vanj z aplikacijo Silhouette na telefonu ali v spletu, v nastavitvah prijave povežite ponudnika %1$s in poskusite znova.</string>
+    <string name="profiles_error_passwordReset">Vaše geslo je treba ponastaviti. Novo geslo nastavite v mobilni aplikaciji ali na spletnem mestu Silhouette, nato se vrnite.</string>
     <string name="cast_remote_error_connectionFailed">Povezava Remote Control ni uspela.</string>
     <string name="cast_remote_error_notConnected">Povezava Remote Control ni vzpostavljena.</string>
     <string name="cast_remote_error_unavailable">Remote Control ni na voljo.</string>
@@ -112,4 +114,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Ohranite povezavo Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Poročilo je bilo odstranjeno iz te naprave, ko je cilj sprejel kopijo.</string>
 </resources>

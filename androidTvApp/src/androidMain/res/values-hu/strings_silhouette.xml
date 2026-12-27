@@ -96,6 +96,7 @@
     <string name="setup_recovery_titleAppUpdate">A Silhouette frissítése</string>
     <string name="update_appRequired">Frissítse a Silhouette-et, hogy továbbra is használhassa ezt a szervert.</string>
     <string name="update_serverRequired">Ezt a szervert frissíteni kell, mielőtt a Silhouette ezen verziója használhatná.</string>
+    <string name="profiles_error_passwordReset">A jelszót vissza kell állítani. Adjon meg újat a Silhouette mobilalkalmazásban vagy webhelyen, majd térjen vissza.</string>
     <string name="cast_remote_error_connectionFailed">Nem sikerült létrehozni a Remote Control-kapcsolatot.</string>
     <string name="cast_remote_error_notConnected">A Remote Control nincs csatlakoztatva.</string>
     <string name="cast_remote_error_unavailable">A Remote Control nem érhető el.</string>
@@ -104,4 +105,6 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">A Remote Control-kapcsolat fenntartása</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">A jelentés törlődött erről az eszközről, miután a célhely átvett róla egy példányt.</string>
+    <string name="account_invite_cleartextBody">Az új jelszót a Silhouette titkosítás nélkül küldi el ide: %1$s. Ezt csak megbízható hálózaton tegye.</string>
 </resources>

@@ -129,7 +129,6 @@ fun Modifier.theatreGlassCanvas(): Modifier = drawBehind {
 
 /** Shared legal, source, and Acknowledgements credit entries for Phone, Tablet, and TV. */
 object SettingsAcknowledgements {
-    const val PRIVACY_POLICY_URL = "https://siloserver.org/privacy"
     const val SOURCE_CODE_URL = "https://github.com/ALMN1905/silhouette"
 
     data class ServiceCredit(

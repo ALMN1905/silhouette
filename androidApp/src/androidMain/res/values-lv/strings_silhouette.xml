@@ -102,6 +102,8 @@
     <string name="setup_recovery_titleAppUpdate">Atjauniniet Silhouette</string>
     <string name="update_appRequired">Atjauniniet Silhouette, lai turpinātu izmantot šo serveri.</string>
     <string name="update_serverRequired">Šis serveris ir jāatjaunina, lai šī Silhouette versija varētu to izmantot.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Konts ar jūsu e-pasta adresi jau pastāv. Pierakstieties tajā ar Silhouette lietotni tālrunī vai tīmeklī, iestatījumu sadaļā „Pierakstīšanās” savienojiet %1$s un mēģiniet vēlreiz.</string>
+    <string name="profiles_error_passwordReset">Jūsu parole ir jāatiestata. Izmantojiet Silhouette mobilo lietotni vai vietni, lai iestatītu jaunu paroli, un pēc tam atgriezieties.</string>
     <string name="cast_remote_error_connectionFailed">Neizdevās izveidot Remote Control savienojumu.</string>
     <string name="cast_remote_error_notConnected">Remote Control savienojums nav izveidots.</string>
     <string name="cast_remote_error_unavailable">Remote Control nav pieejams.</string>
@@ -110,4 +112,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Uzturēt Remote Control savienojumu</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Ziņojums tika noņemts no šīs ierīces pēc tam, kad galamērķis pieņēma tā kopiju.</string>
 </resources>
