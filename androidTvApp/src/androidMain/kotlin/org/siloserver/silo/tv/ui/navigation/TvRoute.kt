@@ -334,6 +334,7 @@ sealed class TvRoute(val route: String) {
     /**
      * A Home row's full page ([libraryId] null) or a library row's, opened
      * from the row's "Explore all" card and titled with the row's title.
+     * [isCollection] marks a row of one collection's titles.
      */
     data class SectionBrowse(
         val sectionId: String,
@@ -342,13 +343,17 @@ sealed class TvRoute(val route: String) {
         val mediaScope: String? = null,
         /** The row shows wide episode cards (Continue Watching, Next Up); its page does too. */
         val backdropCards: Boolean = false,
+        val isCollection: Boolean = false,
     ) : TvRoute(
         "section/${sectionId.routeEncode()}?title=${title.routeEncode()}" +
             "&libraryId=${libraryId?.toString().orEmpty()}&mediaScope=${mediaScope.orEmpty().routeEncode()}" +
-            "&backdrop=${if (backdropCards) "1" else ""}",
+            "&backdrop=${if (backdropCards) "1" else ""}" +
+            "&collection=$isCollection",
     ) {
         companion object {
-            const val ROUTE = "section/{sectionId}?title={title}&libraryId={libraryId}&mediaScope={mediaScope}&backdrop={backdrop}"
+            const val ROUTE =
+                "section/{sectionId}?title={title}&libraryId={libraryId}&mediaScope={mediaScope}&backdrop={backdrop}&collection={collection}"
+            const val ARG_COLLECTION = "collection"
             const val ARG_SECTION_ID = "sectionId"
             const val ARG_TITLE = "title"
             const val ARG_LIBRARY_ID = "libraryId"

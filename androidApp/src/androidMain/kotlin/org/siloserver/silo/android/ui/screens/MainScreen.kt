@@ -635,6 +635,13 @@ fun MainScreen(
                                         backdropCards = section.usesBackdropCards(),
                                     ).route,
                                 )
+                                navController.navigate(
+                                    Route.SectionBrowse(
+                                        section.id,
+                                        context.sectionTitle(section),
+                                        isCollection = section.listsCollection,
+                                    ).route,
+                                )
                             },
                             onCollectionClick = { card ->
                                 sectionCollectionCardRoute(card)?.let { navController.navigate(it) }
@@ -680,6 +687,7 @@ fun MainScreen(
                                         libraryId,
                                         mediaScope,
                                         section.usesBackdropCards(),
+                                        section.listsCollection,
                                     ).route,
                                 )
                             },

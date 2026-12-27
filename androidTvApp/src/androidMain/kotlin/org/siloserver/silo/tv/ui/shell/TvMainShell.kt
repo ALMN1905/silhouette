@@ -229,6 +229,7 @@ fun TvMainShell(
         libraryId: Int?,
         mediaScope: String?,
         backdropCards: Boolean,
+        isCollection: Boolean,
     ) -> Unit,
     /** Runs the sign-out the user chose in [TvSignOutDialog]. */
     onSignOut: (removeServer: Boolean) -> Unit,
@@ -631,6 +632,7 @@ fun TvMainShell(
             null,
             null,
             section.tvHomeRowStyle() == org.siloserver.silo.tv.ui.components.TvRowStyle.Backdrop,
+            section.listsCollection,
         )
     }
     val openLibrarySection: (org.siloserver.silo.model.section.ResolvedSection, Int, String?) -> Unit =
@@ -643,6 +645,7 @@ fun TvMainShell(
                 libraryId,
                 mediaScope,
                 section.tvHomeRowStyle() == org.siloserver.silo.tv.ui.components.TvRowStyle.Backdrop,
+                section.listsCollection,
             )
         }
     var contentUpFallback by remember { mutableStateOf<((Boolean) -> Boolean)?>(null) }
@@ -1428,13 +1431,6 @@ fun TvMainShell(
                         onItemClick = openHomeItemDetail,
                         onItemDetailSelection = openHomeItemDetailSelection,
                         onPlayItem = onPlayItem,
-                        onSeeAll = {
-                            navigateToSecondary(TvMainRoute.Browse.route)
-                            moveFocusToContent(TvMainRoute.Browse.route)
-                        },
-                        onOpenForYou = {
-                            openForYou(null)
-                        },
                         onExploreSection = openHomeSection,
                         onCollectionClick = openHomeCollection,
                         homeCollectionLibraryIds = homeCollectionLibraryIds,
@@ -1459,13 +1455,6 @@ fun TvMainShell(
                         onItemClick = openHomeItemDetail,
                         onItemDetailSelection = openHomeItemDetailSelection,
                         onPlayItem = onPlayItem,
-                        onSeeAll = {
-                            navigateToSecondary(TvMainRoute.Browse.route)
-                            moveFocusToContent(TvMainRoute.Browse.route)
-                        },
-                        onOpenForYou = {
-                            openForYou(null)
-                        },
                         onExploreSection = openHomeSection,
                         onCollectionClick = openHomeCollection,
                         homeCollectionLibraryIds = homeCollectionLibraryIds,
