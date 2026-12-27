@@ -100,6 +100,8 @@
     <string name="setup_recovery_stillAppUpdate">Ovaj poslužitelj i dalje zahtijeva noviju verziju aplikacije Silhouette.</string>
     <string name="setup_recovery_titleAppUpdate">Ažurirajte Silhouette</string>
     <string name="update_appRequired">Ažurirajte Silhouette da biste nastavili koristiti ovaj poslužitelj.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Račun s vašom e-adresom već postoji. Prijavite se u njega u aplikaciji Silhouette na telefonu ili na webu, povežite %1$s u postavkama prijave, a zatim pokušajte ponovno.</string>
+    <string name="profiles_error_passwordReset">Vašu lozinku treba poništiti. Postavite novu u mobilnoj aplikaciji Silhouette ili na web-mjestu, a zatim se vratite.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control: povezivanje nije uspjelo.</string>
     <string name="cast_remote_error_notConnected">Remote Control nije povezan.</string>
     <string name="cast_remote_error_unavailable">Remote Control nije dostupan.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Neka Remote Control ostane povezan</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Izvješće je uklonjeno s ovog uređaja nakon što je odredište prihvatilo kopiju.</string>
 </resources>

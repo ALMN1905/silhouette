@@ -659,7 +659,7 @@ private fun SettingsRail(
             modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
         )
         SettingsAccountRow(
-            name = state.profileName ?: state.user?.username ?: "Silo",
+            name = state.profileName ?: state.user?.username ?: "Silhouette",
             subtitle = accountSubtitle(state),
             avatar = state.profileAvatar,
             onClick = onSwitchProfile,

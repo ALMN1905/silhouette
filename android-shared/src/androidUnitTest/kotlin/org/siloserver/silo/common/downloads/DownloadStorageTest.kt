@@ -177,7 +177,7 @@ class DownloadStorageTest {
             PublicDownloadCollection.Downloads,
             listOf("_", "profile_name"),
         )
-        assertEquals("Download/Silo/\\_/profile\\_name/%", pattern)
+        assertEquals("Download/Silhouette/\\_/profile\\_name/%", pattern)
     }
 
     private companion object {

@@ -99,6 +99,8 @@
     <string name="setup_recovery_titleAppUpdate">Värskendage Silhouette</string>
     <string name="update_appRequired">Selle serveri kasutamise jätkamiseks värskendage Silhouette rakendust.</string>
     <string name="update_serverRequired">Seda serverit tuleb värskendada, enne kui see Silhouette versioon saab seda kasutada.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Teie e-posti aadressiga konto on juba olemas. Logige sellesse telefonis või veebis Silhouette kaudu sisse, siduge sisselogimise seadetes teenus %1$s ja proovige seejärel uuesti.</string>
+    <string name="profiles_error_passwordReset">Teie parool tuleb lähtestada. Määrake uus parool Silhouette mobiilirakenduses või veebisaidil ja tulge siis tagasi.</string>
     <string name="cast_remote_error_connectionFailed">Remote Controli ühendus ebaõnnestus.</string>
     <string name="cast_remote_error_notConnected">Remote Control pole ühendatud.</string>
     <string name="cast_remote_error_unavailable">Remote Control pole saadaval.</string>
@@ -107,4 +109,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Hoidke Remote Control ühendatud</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Aruanne eemaldati sellest seadmest pärast seda, kui sihtkoht oli koopia vastu võtnud.</string>
 </resources>

@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Актуализиране на Silhouette</string>
     <string name="update_appRequired">Актуализирайте Silhouette, за да продължите да използвате този сървър.</string>
     <string name="update_serverRequired">Този сървър трябва да се актуализира, преди тази версия на Silhouette да може да го използва.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Вече има акаунт с вашия имейл. Влезте в него със Silhouette на телефона си или в уеб, свържете %1$s в настройките за вход, след което опитайте отново.</string>
+    <string name="profiles_error_passwordReset">Паролата ви трябва да бъде нулирана. Задайте нова чрез мобилното приложение или уебсайта на Silhouette, след което се върнете.</string>
     <string name="cast_remote_error_connectionFailed">Неуспешна връзка чрез Remote Control.</string>
     <string name="cast_remote_error_notConnected">Няма връзка чрез Remote Control.</string>
     <string name="cast_remote_error_unavailable">Функцията Remote Control не е налична.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Поддържане на връзката чрез Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Отчетът беше премахнат от това устройство, след като получателят прие копие.</string>
 </resources>

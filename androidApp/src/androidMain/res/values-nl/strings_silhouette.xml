@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Silhouette bijwerken</string>
     <string name="update_appRequired">Werk Silhouette bij om deze server te blijven gebruiken.</string>
     <string name="update_serverRequired">Deze server moet worden bijgewerkt voordat deze versie van Silhouette hem kan gebruiken.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Er bestaat al een account met je e-mailadres. Log daarop in met Silhouette op je telefoon of op het web, koppel %1$s in de inloginstellingen en probeer het daarna opnieuw.</string>
+    <string name="profiles_error_passwordReset">Je wachtwoord moet opnieuw worden ingesteld. Stel een nieuw wachtwoord in via de mobiele Silhouette-app of de website en kom dan terug.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control-verbinding is mislukt.</string>
     <string name="cast_remote_error_notConnected">Remote Control is niet verbonden.</string>
     <string name="cast_remote_error_unavailable">Remote Control is niet beschikbaar.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Remote Control verbonden houden</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Het rapport is van dit apparaat verwijderd nadat de bestemming een kopie had ontvangen.</string>
 </resources>

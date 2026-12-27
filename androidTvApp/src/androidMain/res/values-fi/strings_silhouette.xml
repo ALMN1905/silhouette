@@ -99,6 +99,7 @@
     <string name="setup_recovery_titleAppUpdate">Päivitä Silhouette</string>
     <string name="update_appRequired">Päivitä Silhouette, jotta voit jatkaa tämän palvelimen käyttöä.</string>
     <string name="update_serverRequired">Tämä palvelin on päivitettävä, ennen kuin tämä Silhouette-versio voi käyttää sitä.</string>
+    <string name="profiles_error_passwordReset">Salasanasi on nollattava. Aseta uusi salasana Silhouetten mobiilisovelluksessa tai verkkosivustolla ja palaa sitten takaisin.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control -yhteys epäonnistui.</string>
     <string name="cast_remote_error_notConnected">Remote Control -yhteyttä ei ole muodostettu.</string>
     <string name="cast_remote_error_unavailable">Remote Control ei ole käytettävissä.</string>
@@ -107,4 +108,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Pidä Remote Control yhdistettynä</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Raportti poistettiin tästä laitteesta, kun kohde oli vastaanottanut kopion.</string>
 </resources>

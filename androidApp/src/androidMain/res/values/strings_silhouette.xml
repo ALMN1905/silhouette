@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Update Silhouette</string>
     <string name="update_appRequired">Update Silhouette to keep using this server.</string>
     <string name="update_serverRequired">This server needs to be updated before this version of Silhouette can use it.</string>
+    <string name="tvSignIn_error_networkEmailInUse">An account with your email already exists. Sign in to it with Silhouette on your phone or on the web, connect %1$s in Sign-in settings, then try again.</string>
+    <string name="profiles_error_passwordReset">Your password needs to be reset. Use the Silhouette mobile app or website to set a new one, then come back.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control connection failed.</string>
     <string name="cast_remote_error_notConnected">Remote Control is not connected.</string>
     <string name="cast_remote_error_unavailable">Remote Control is unavailable.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Keep Remote Control connected</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">The report was removed from this device after the destination accepted a copy.</string>
 </resources>

@@ -100,6 +100,8 @@
     <string name="setup_recovery_titleAppUpdate">Cập nhật Silhouette</string>
     <string name="update_appRequired">Cập nhật Silhouette để tiếp tục dùng máy chủ này.</string>
     <string name="update_serverRequired">Máy chủ này cần được cập nhật trước khi phiên bản Silhouette này có thể sử dụng.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Đã có tài khoản dùng email của bạn. Đăng nhập vào tài khoản đó bằng Silhouette trên điện thoại hoặc trên web, kết nối %1$s trong Cài đặt đăng nhập, rồi thử lại.</string>
+    <string name="profiles_error_passwordReset">Mật khẩu của bạn cần được đặt lại. Dùng ứng dụng Silhouette trên điện thoại hoặc trang web để đặt mật khẩu mới, rồi quay lại.</string>
     <string name="cast_remote_error_connectionFailed">Kết nối Remote Control không thành công.</string>
     <string name="cast_remote_error_notConnected">Remote Control chưa kết nối.</string>
     <string name="cast_remote_error_unavailable">Remote Control không khả dụng.</string>
@@ -108,4 +110,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Giữ kết nối Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Báo cáo đã được xóa khỏi thiết bị này sau khi nơi nhận chấp nhận một bản sao.</string>
 </resources>

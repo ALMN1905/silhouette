@@ -98,6 +98,8 @@
     <string name="setup_recovery_titleAppUpdate">Silhouette 업데이트</string>
     <string name="update_appRequired">이 서버를 계속 사용하려면 Silhouette를 업데이트하세요.</string>
     <string name="update_serverRequired">이 버전의 Silhouette에서 사용하려면 먼저 이 서버를 업데이트해야 해요.</string>
+    <string name="tvSignIn_error_networkEmailInUse">이 이메일을 사용하는 계정이 이미 있어요. 휴대폰이나 웹의 Silhouette에서 해당 계정으로 로그인하고 로그인 설정에서 %1$s 계정을 연결한 다음 다시 시도해 주세요.</string>
+    <string name="profiles_error_passwordReset">비밀번호를 재설정해야 해요. Silhouette 모바일 앱이나 웹사이트에서 새 비밀번호를 설정한 다음 다시 돌아오세요.</string>
     <string name="cast_remote_error_connectionFailed">Remote Control 연결에 실패했어요.</string>
     <string name="cast_remote_error_notConnected">Remote Control이 연결되어 있지 않아요.</string>
     <string name="cast_remote_error_unavailable">Remote Control을 사용할 수 없어요.</string>
@@ -106,4 +108,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Remote Control 연결 유지</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">전송 대상에서 사본을 받은 후 이 기기에서 보고서를 제거했어요.</string>
 </resources>

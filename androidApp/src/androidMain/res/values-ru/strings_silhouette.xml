@@ -103,6 +103,8 @@
     <string name="setup_recovery_titleAppUpdate">Обновите Silhouette</string>
     <string name="update_appRequired">Обновите Silhouette, чтобы продолжить пользоваться этим сервером.</string>
     <string name="update_serverRequired">Этот сервер нужно обновить, прежде чем эта версия Silhouette сможет с ним работать.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Аккаунт с вашим адресом эл. почты уже существует. Войдите в него в Silhouette на телефоне или в веб-версии, подключите %1$s в настройках входа и повторите попытку.</string>
+    <string name="profiles_error_passwordReset">Ваш пароль нужно сбросить. Задайте новый в мобильном приложении Silhouette или на сайте, затем вернитесь сюда.</string>
     <string name="cast_remote_error_connectionFailed">Не удалось установить подключение Remote Control.</string>
     <string name="cast_remote_error_notConnected">Нет подключения Remote Control.</string>
     <string name="cast_remote_error_unavailable">Функция Remote Control недоступна.</string>
@@ -111,4 +113,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Сохранять подключение Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Отчёт удалён с этого устройства после того, как получатель принял копию.</string>
 </resources>

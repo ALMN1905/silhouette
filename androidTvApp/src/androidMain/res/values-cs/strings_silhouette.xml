@@ -99,6 +99,8 @@
     <string name="setup_recovery_titleAppUpdate">Aktualizujte Silhouette</string>
     <string name="update_appRequired">Chcete-li tento server dál používat, aktualizujte Silhouette.</string>
     <string name="update_serverRequired">Tento server je nutné aktualizovat, aby ho tato verze Silhouette mohla používat.</string>
+    <string name="tvSignIn_error_networkEmailInUse">Účet s vaším e-mailem už existuje. Přihlaste se k němu v aplikaci Silhouette v telefonu nebo na webu, v nastavení přihlášení propojte poskytovatele %1$s a zkuste to znovu.</string>
+    <string name="profiles_error_passwordReset">Vaše heslo je potřeba obnovit. Nastavte nové v mobilní aplikaci Silhouette nebo na webu a pak se vraťte.</string>
     <string name="cast_remote_error_connectionFailed">Připojení Remote Control selhalo.</string>
     <string name="cast_remote_error_notConnected">Remote Control není připojeno.</string>
     <string name="cast_remote_error_unavailable">Remote Control není k dispozici.</string>
@@ -107,4 +109,5 @@
     <string name="detail_remoteControl">Remote Control</string>
     <string name="remote_battery_title">Udržení připojení Remote Control</string>
     <string name="topBar_remote_title">Remote Control</string>
+    <string name="diagnostics_report_sentBody">Hlášení bylo z tohoto zařízení odebráno poté, co cíl přijal jeho kopii.</string>
 </resources>

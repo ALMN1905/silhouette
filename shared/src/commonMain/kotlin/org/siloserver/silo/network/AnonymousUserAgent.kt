@@ -10,7 +10,7 @@ import io.ktor.http.HttpHeaders
  * address that has not proven it is that server, and the hosted diagnostics
  * collector, get this instead.
  */
-const val ANONYMOUS_USER_AGENT = "Silo-Android"
+const val ANONYMOUS_USER_AGENT = "Silhouette-Android"
 
 internal fun HttpRequestBuilder.useAnonymousUserAgent() {
     headers[HttpHeaders.UserAgent] = ANONYMOUS_USER_AGENT
