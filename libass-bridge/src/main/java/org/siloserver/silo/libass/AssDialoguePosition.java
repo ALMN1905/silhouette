@@ -8,7 +8,8 @@ import java.util.regex.Pattern;
 
 /**
  * Moves the dialogue of an ASS/SSA script to the user's subtitle position.
- * Dialogue is what uses a bottom-centre style: that style gets the margin of the
+ * Dialogue is what uses a bottom-centre style, unless the style's name says it
+ * holds cards, signs or titles: that style gets the margin of the
  * position (and a top alignment for Top), and a dialogue line loses its own
  * vertical margin so the style's applies. Lines that place themselves with
  * {@code \pos}, {@code \move} or another alignment are left alone, as are all
@@ -41,6 +42,11 @@ final class AssDialoguePosition {
     private static final String BYTE_ORDER_MARK = "\u00ef\u00bb\u00bf";
     // Tags that place a line somewhere other than bottom centre.
     private static final Pattern PLACES_ITSELF = Pattern.compile("\\\\(pos|move|an?(?!2)[1-9])");
+
+    // ASS has no field that says a style is dialogue; scripts name these others
+    // by habit ("Cart" for the Spanish "cartel").
+    private static final Pattern NOT_DIALOGUE =
+            Pattern.compile("^(cart|sign|title)", Pattern.CASE_INSENSITIVE);
 
     private AssDialoguePosition() {
     }
@@ -93,7 +99,8 @@ final class AssDialoguePosition {
             } else if (inStyles && line.startsWith("Style:")) {
                 String[] fields = line.substring(6, line.length() - ending.length()).split(",", -1);
                 if (alignmentField < fields.length && marginVField < fields.length
-                        && number(fields[alignmentField]) == BOTTOM_CENTRE) {
+                        && number(fields[alignmentField]) == BOTTOM_CENTRE
+                        && !NOT_DIALOGUE.matcher(styleName(fields[0])).find()) {
                     dialogueStyles.add(styleName(fields[0]));
                     String target = Integer.toString(
                             Math.round(Math.abs(margin) * scriptHeight(playResX, playResY)));

@@ -35,6 +35,13 @@ public class AssDialoguePositionTest {
     }
 
     @Test
+    public void leavesCardSignAndTitleStylesAlone() {
+        byte[] script = bytes(HEADER + "Style: Cart_TitleSeries,2,20,1\r\nStyle: SIGNS,2,20,1\r\n"
+                + "Style: Title,2,20,1\r\n");
+        assertSame(script, AssDialoguePosition.apply(script, 0.18f, AssDialoguePosition.newStyleSet()));
+    }
+
+    @Test
     public void movesDialogueToTheTopInBothNumberings() {
         assertEquals(HEADER + "Style: Default,8,60,1\r\n", apply(HEADER + "Style: Default,2,20,1\r\n", -0.06f));
         String ssa = HEADER.replace("[V4+ Styles]", "[V4 Styles]");
