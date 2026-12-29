@@ -322,8 +322,8 @@ class SubtitleManager(
      * bold, underline and colours its author gave it ([keepAuthoredTextStyle]).
      * ASS/SSA is rendered by libass and deliberately preserves the script's
      * authored typesetting, animation, positioning, and embedded fonts,
-     * matching the Apple player; Lower Third alone raises its bottom dialogue
-     * ([assDialogueLift]).
+     * matching the Apple player; on request its dialogue follows Position
+     * ([assDialoguePlacement]).
      *
      * Bitmap cues (PGS/DVB) take Position and Size only, and not through this
      * view-level API at all — see [remapBitmapCue].
@@ -771,12 +771,15 @@ internal const val SUBTITLE_BOTTOM_SCREEN_FRACTION = 0.06f
 internal const val SUBTITLE_LOWER_THIRD_SCREEN_FRACTION = 0.18f
 
 /**
- * How far up the script's height libass dialogue is raised for [position]; 0
- * keeps the authored margins. Only Lower Third moves it: Bottom is where ASS
- * dialogue already sits, and Top would need the alignment rewritten too.
+ * Where libass dialogue goes for [position]: a share of the script's height and
+ * whether it is measured from the top. The script is drawn over the picture, so
+ * Bottom and Top stay inside it.
  */
-internal fun assDialogueLift(position: SubtitlePositionPreset): Float =
-    if (position == SubtitlePositionPreset.LowerThird) SUBTITLE_LOWER_THIRD_SCREEN_FRACTION else 0f
+internal fun assDialoguePlacement(position: SubtitlePositionPreset): Pair<Float, Boolean> = when (position) {
+    SubtitlePositionPreset.Bottom -> SUBTITLE_BOTTOM_SCREEN_FRACTION to false
+    SubtitlePositionPreset.LowerThird -> SUBTITLE_LOWER_THIRD_SCREEN_FRACTION to false
+    SubtitlePositionPreset.Top -> SUBTITLE_BOTTOM_SCREEN_FRACTION to true
+}
 
 /**
  * Re-places a text cue that carries the parser's DEFAULT vertical placement, so
