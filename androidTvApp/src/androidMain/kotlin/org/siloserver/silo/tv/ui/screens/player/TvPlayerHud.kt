@@ -998,16 +998,19 @@ private fun HudAudioMenu(
     val passthroughDisabled by passthrough.passthroughDisabled.collectAsState()
     // With one track under passthrough the switch is the only row that takes focus.
     val switchIsEntry = !hasChoice && !audioDelayEnabled
+    val playingTrack = catalogAudio.getOrNull(entryOrdinal)
+    val noCentre = org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor
+        .lacksCentre(playingTrack?.channelLayout, playingTrack?.channels)
     HudMenuSection(header = boostTitle) {
         HudFocusedSettingRow(
             label = boostTitle,
             // The boost is PCM processing too, so it follows the delay row.
-            value = if (audioDelayEnabled) {
+            value = if (audioDelayEnabled && !noCentre) {
                 boostLabels[boostSteps.indexOf(boostDb).coerceAtLeast(0)]
             } else {
                 stringResource(CommonR.string.player_hud_unavailable)
             },
-            enabled = enabled && audioDelayEnabled,
+            enabled = enabled && audioDelayEnabled && !noCentre,
             onActivate = {
                 onPresentPicker(
                     HudPickerPresentation(
@@ -1021,6 +1024,7 @@ private fun HudAudioMenu(
                 )
             },
         )
+        if (noCentre && audioDelayEnabled) HudNote(stringResource(CommonR.string.settings_dialogueBoost_noCentre))
         HudFocusedSettingRow(
             label = stringResource(CommonR.string.settings_audioPassthrough_off_title),
             value = onOffLabel(passthroughDisabled),

@@ -980,6 +980,10 @@ fun PlayerOverlay(
             audioDelayEnabled = viewModel.audioOutputPath.collectAsState().value.allowsAudioDelay(
                 planClaimsPassthrough = state.playbackPlan?.claims?.audio?.passthrough,
             ),
+            boostHasCentre = state.audioTracks.getOrNull(state.selectedAudioIndex).let {
+                !org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor
+                    .lacksCentre(it?.channelLayout, it?.channels)
+            },
             onSetAudioDelay = viewModel::onSetAudioDelay,
             subtitleDelayMs = viewModel.subtitleDelayMs.collectAsState().value,
             subtitleDelaySavedToProfile = viewModel.subtitleDelaySavedToProfile.collectAsState().value,

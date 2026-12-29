@@ -934,6 +934,7 @@ fun TvPlayerScreen(
     val audioDelayAvailable = audioOutputPath.allowsAudioDelay(
         planClaimsPassthrough = state.playbackPlan?.claims?.audio?.passthrough,
     )
+    TvBoostTrackLayout(state)
     val playerMenus = tvPlayerMenuControls(
         hasSubtitleTracks = subtitlePresentation.rows.any { row -> row.identity != SubtitleIdentity.Off },
         canFindSubtitles = canSearchSubtitles || canMakeSubtitles,
@@ -5516,4 +5517,21 @@ private fun TvPlayerViewModel.UiState.playingAudioLanguage(): String? {
     val file = fileVersions.firstOrNull { it.fileId == (selectedFileId ?: mediaFileId) }
     val ordinal = desiredAudioOrdinal ?: playbackPlan?.selectedTracks?.audioIndex ?: 0
     return file?.audioTracks?.getOrNull(ordinal)?.language ?: audioTracks.firstOrNull { it.isSelected }?.language
+}
+
+/** Gives Dialogue boost the layout of the track that plays; see [CenterBoostTrackLayoutEffect]. */
+@Composable
+private fun TvBoostTrackLayout(state: TvPlayerViewModel.UiState) {
+    val version = state.fileVersions.firstOrNull { it.fileId == (state.selectedFileId ?: state.mediaFileId) }
+        ?: state.fileVersions.firstOrNull()
+    val tracks = version?.audioTracks.orEmpty()
+    val ordinal = org.siloserver.silo.tv.ui.screens.detail.TvPlaybackFormatting.effectiveAudioOrdinal(
+        tracks = tracks,
+        planOrdinal = state.desiredAudioOrdinal ?: state.playbackPlan?.selectedTracks?.audioIndex,
+        version = version,
+    )
+    org.siloserver.silo.common.player.audio.CenterBoostTrackLayoutEffect(
+        processor = org.koin.compose.koinInject(),
+        layout = tracks.getOrNull(ordinal ?: 0)?.channelLayout,
+    )
 }

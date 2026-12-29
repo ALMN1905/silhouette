@@ -51,6 +51,26 @@ class CenterBoostAudioProcessorTest {
     }
 
     @Test
+    fun `a track without a centre is not boosted`() {
+        val p = CenterBoostAudioProcessor()
+        p.setGainDb(6)
+        p.setTrackLayout("2.1")
+        assertEquals(listOf(1000, 1000, 1000), p.run(3, frames(3, 1000, 1000, 1000)))
+    }
+
+    @Test
+    fun `the layout decides, and the channel count when it cannot`() {
+        assertTrue(CenterBoostAudioProcessor.hasCentre("3.0", 3))
+        assertFalse(CenterBoostAudioProcessor.hasCentre("3.0(back)", 3))
+        assertFalse(CenterBoostAudioProcessor.hasCentre(null, 3))
+        assertFalse(CenterBoostAudioProcessor.hasCentre(null, 5))
+        assertTrue(CenterBoostAudioProcessor.hasCentre(null, 6))
+        // A 7.1 track the server converted to 5.1.
+        assertTrue(CenterBoostAudioProcessor.hasCentre("7.1", 6))
+        assertFalse(CenterBoostAudioProcessor.lacksCentre("stereo", 2))
+    }
+
+    @Test
     fun `stereo stays out of the chain`() {
         val p = CenterBoostAudioProcessor()
         p.setGainDb(9)
@@ -62,6 +82,7 @@ class CenterBoostAudioProcessorTest {
     fun `a frame split across buffers keeps its channels`() {
         val p = CenterBoostAudioProcessor()
         p.setGainDb(6)
+        p.setTrackLayout("3.0")
         p.configure(AudioFormat(48_000, 3, C.ENCODING_PCM_16BIT))
         p.flush(StreamMetadata.DEFAULT)
         assertTrue(p.isActive)

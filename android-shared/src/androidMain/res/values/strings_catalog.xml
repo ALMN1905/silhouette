@@ -10735,4 +10735,6 @@
     <string name="web_profiles_allowedTitles_titlesFailed">Couldn\'t load the allowed titles.</string>
     <!-- Web Requests page, Yours tab: why a request was declined. {reason}: the text the admin or server gave. -->
     <string name="web_requests_hub_reason">Reason: %1$s</string>
+    <!-- Player, under Dialogue boost when the playing track has no centre channel to raise. -->
+    <string name="settings_dialogueBoost_noCentre">No centre channel on this track.</string>
 </resources>

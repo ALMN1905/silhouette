@@ -1089,6 +1089,10 @@ fun PlayerScreen(
         }
     }
     // A download has no planned route to reopen; it decodes from its next start.
+    org.siloserver.silo.common.player.audio.CenterBoostTrackLayoutEffect(
+        processor = org.koin.compose.koinInject(),
+        layout = uiState.audioTracks.getOrNull(uiState.selectedAudioIndex)?.channelLayout,
+    )
     DecodedAudioRemountEffect(
         backend = videoBackend,
         presetsApplied = decodedAudioForSpeed && presetsDecodedAudioForSpeed && uiState.playbackPlan != null,

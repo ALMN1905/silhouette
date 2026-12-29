@@ -94,6 +94,7 @@ fun PlayerSettingsSheet(
     onOpenPlaybackStats: () -> Unit = {},
     audioDelayMs: Int = 0,
     audioDelayEnabled: Boolean = true,
+    boostHasCentre: Boolean = true,
     onSetAudioDelay: (Int) -> Unit = {},
     subtitleDelayMs: Int = 0,
     subtitleDelaySavedToProfile: Boolean = true,
@@ -204,7 +205,7 @@ fun PlayerSettingsSheet(
                             separator = true,
                         )
                         // The boost is PCM processing too, so it follows Audio delay.
-                        DialogueBoostStepperRow(enabled = audioDelayEnabled)
+                        DialogueBoostStepperRow(audioProcessed = audioDelayEnabled, hasCentre = boostHasCentre)
                     }
 
                     PlayerSectionHeader(stringResource(CommonR.string.player_settings_sectionSession))
@@ -403,7 +404,8 @@ internal fun formatDelayMs(ms: Int): String = when {
 /** Dialogue boost: raises only the centre channel; device-local, applies at once. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-private fun DialogueBoostStepperRow(enabled: Boolean) {
+private fun DialogueBoostStepperRow(audioProcessed: Boolean, hasCentre: Boolean) {
+    val enabled = audioProcessed && hasCentre
     val processor: org.siloserver.silo.common.player.audio.CenterBoostAudioProcessor =
         org.koin.compose.koinInject()
     val gainDb by processor.gainDb.collectAsState()
@@ -412,10 +414,10 @@ private fun DialogueBoostStepperRow(enabled: Boolean) {
     PlayerStepperRow(
         label = stringResource(CommonR.string.settings_dialogueBoost_title),
         detail = stringResource(
-            if (enabled) {
-                CommonR.string.settings_dialogueBoost_footer
-            } else {
-                CommonR.string.player_settings_audioDelayPassthrough
+            when {
+                !audioProcessed -> CommonR.string.player_settings_audioDelayPassthrough
+                !hasCentre -> CommonR.string.settings_dialogueBoost_noCentre
+                else -> CommonR.string.settings_dialogueBoost_footer
             },
         ),
         separator = true,

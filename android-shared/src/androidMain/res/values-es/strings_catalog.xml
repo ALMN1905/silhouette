@@ -5714,4 +5714,9 @@
     </plurals>
     <string name="web_profiles_allowedTitles_titlesFailed">No se pudieron cargar los títulos permitidos.</string>
     <string name="web_requests_hub_reason">Motivo: %1$s</string>
+    <string name="settings_dialogueBoost_title">Realce de diálogos</string>
+    <string name="settings_dialogueBoost_off">Desactivado</string>
+    <string name="settings_dialogueBoost_value">+%1$d dB</string>
+    <string name="settings_dialogueBoost_footer">Sube las voces en el audio surround. No cambia las pistas estéreo ni el audio en passthrough.</string>
+    <string name="settings_dialogueBoost_noCentre">Esta pista no tiene canal central.</string>
 </resources>
