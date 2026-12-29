@@ -69,6 +69,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusDirection
@@ -1811,6 +1812,8 @@ private fun TvPlaybackAdvancedPane(
     onTrueBlackBarsChanged: (Boolean) -> Unit,
     onAppPackedAudioPassthroughChanged: (Boolean) -> Unit,
 ) {
+    val passthroughPreference: org.siloserver.silo.common.player.audio.AudioPassthroughPreference = koinInject()
+    val passthroughOff by passthroughPreference.passthroughDisabled.collectAsState()
     TvSettingsPaneList {
         item {
             SettingsGroup(title = stringResource(CommonR.string.settings_playback_advanced)) {
@@ -1858,7 +1861,16 @@ private fun TvPlaybackAdvancedPane(
                     label = stringResource(CommonR.string.settings_audio_directHdAudio),
                     checked = state.appPackedAudioPassthrough,
                     onCheckedChange = onAppPackedAudioPassthroughChanged,
-                    caption = stringResource(CommonR.string.settings_audio_directHdAudioFooter),
+                    // Turning passthrough off decodes TrueHD and DTS-HD too, so this has no effect then.
+                    enabled = !passthroughOff,
+                    modifier = Modifier.alpha(if (passthroughOff) 0.4f else 1f),
+                    caption = stringResource(
+                        if (passthroughOff) {
+                            CommonR.string.settings_audioPassthrough_off_overridesDirectHd
+                        } else {
+                            CommonR.string.settings_audio_directHdAudioFooter
+                        },
+                    ),
                 )
             }
         }

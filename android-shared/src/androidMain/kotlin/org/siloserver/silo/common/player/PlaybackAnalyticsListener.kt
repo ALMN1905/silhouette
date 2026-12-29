@@ -168,6 +168,7 @@ class PlaybackAnalyticsListener : AnalyticsListener {
         _audioOutput.value = AudioOutput(
             path, audioTrackConfig.tunneling, trackNumber = ++audioTracksInitialized,
             trueHdPassthrough = path == AudioOutputPath.Passthrough && audioTrackConfig.encoding == C.ENCODING_DOLBY_TRUEHD,
+            inputMimeType = audioInputFormat?.sampleMimeType,
         )
     }
 
@@ -308,6 +309,8 @@ data class AudioOutput(
     val tunneled: Boolean,
     val trackNumber: Long = 0L,
     val trueHdPassthrough: Boolean = false,
+    /** The track's format as the player read it, before any decoding. */
+    val inputMimeType: String? = null,
 )
 
 @UnstableApi

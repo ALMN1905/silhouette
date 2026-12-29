@@ -206,6 +206,7 @@ fun PlayerSettingsSheet(
                         )
                         // The boost is PCM processing too, so it follows Audio delay.
                         DialogueBoostStepperRow(audioProcessed = audioDelayEnabled, hasCentre = boostHasCentre)
+                        AudioPassthroughSwitchRow()
                     }
 
                     PlayerSectionHeader(stringResource(CommonR.string.player_settings_sectionSession))
@@ -399,6 +400,21 @@ internal fun formatDelayMs(ms: Int): String = when {
     ms == 0 -> "0 ms"
     ms > 0 -> "+$ms ms"
     else -> "−${-ms} ms"
+}
+
+/** Decodes encoded audio in the app instead of passing it through; device-local. */
+@Composable
+private fun AudioPassthroughSwitchRow() {
+    val preference: org.siloserver.silo.common.player.audio.AudioPassthroughPreference =
+        org.koin.compose.koinInject()
+    val disabled by preference.passthroughDisabled.collectAsState()
+    PlayerSwitchRow(
+        label = stringResource(CommonR.string.settings_audioPassthrough_off_title),
+        detail = stringResource(CommonR.string.player_hud_audioPassthroughNextPlayback),
+        checked = disabled,
+        onCheckedChange = preference::setPassthroughDisabled,
+        separator = true,
+    )
 }
 
 /** Dialogue boost: raises only the centre channel; device-local, applies at once. */

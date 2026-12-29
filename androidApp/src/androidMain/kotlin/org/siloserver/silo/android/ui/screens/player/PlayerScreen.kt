@@ -1099,6 +1099,11 @@ fun PlayerScreen(
         audioOutput = viewModel.audioOutput,
         remount = viewModel::remountForDecodedAudio,
     )
+    org.siloserver.silo.common.player.PassthroughFallbackNotice(
+        preference = org.koin.compose.koinInject(),
+        audioOutput = viewModel.audioOutput,
+        mediaKey = { viewModel.uiState.value.mediaFileId },
+    )
 
     // Mirror the user's preferred playback speed onto the live MediaController,
     // with hold-to-2x as a transient override that never writes the setting.

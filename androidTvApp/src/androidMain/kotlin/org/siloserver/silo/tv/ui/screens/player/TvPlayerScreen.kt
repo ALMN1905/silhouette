@@ -3583,6 +3583,11 @@ private fun TvPlayerCommandEffects(
         audioOutput = viewModel.audioOutput,
         remount = viewModel::remountForDecodedAudio,
     )
+    org.siloserver.silo.common.player.PassthroughFallbackNotice(
+        preference = org.koin.compose.koinInject(),
+        audioOutput = viewModel.audioOutput,
+        mediaKey = { viewModel.uiState.value.mediaFileId },
+    )
 }
 
 /**

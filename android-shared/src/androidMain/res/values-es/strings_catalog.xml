@@ -5719,4 +5719,6 @@
     <string name="settings_dialogueBoost_value">+%1$d dB</string>
     <string name="settings_dialogueBoost_footer">Sube las voces en el audio surround. No cambia las pistas estéreo ni el audio en passthrough.</string>
     <string name="settings_dialogueBoost_noCentre">Esta pista no tiene canal central.</string>
+    <string name="player_audioPassthrough_cannotDecode">Este dispositivo no puede decodificar este formato de audio, así que sigue en passthrough.</string>
+    <string name="settings_audioPassthrough_off_overridesDirectHd">No tiene efecto mientras \"Desactivar el passthrough de audio\" está activado.</string>
 </resources>
