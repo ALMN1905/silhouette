@@ -136,6 +136,8 @@ class SiloPlaybackService : MediaSessionService() {
     private var positionJob: Job? = null
     private var audioSyncJob: Job? = null
     private var subtitleSyncJob: Job? = null
+    /** The mounted video's ASS tracks were built for an earlier dialogue position. */
+    private var assTracksStale = false
     private var subtitleSyncCoordinator: SubtitleSyncReprepareCoordinator? = null
     private var subtitleSyncPlayerListener: Player.Listener? = null
 
@@ -278,11 +280,13 @@ class SiloPlaybackService : MediaSessionService() {
         val syncListener = object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 syncCoordinator.onMediaItemTransition()
+                assTracksStale = false
                 updateMediaButtons()
             }
 
             override fun onTracksChanged(tracks: Tracks) {
                 syncCoordinator.onTracksChanged()
+                reloadStaleAss()
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -293,17 +297,20 @@ class SiloPlaybackService : MediaSessionService() {
         player.addListener(syncListener)
 
         subtitleSyncJob = scope.launch {
-            // ASS keeps its own margins, so the Lower Third switch rewrites them as
-            // a track loads; a change while one is rendering reloads it in place.
+            // ASS keeps its own margins, so the "follows Position" switch rewrites
+            // them as tracks load; see reloadStaleAss for a later change.
             launch {
                 combine(
                     playerSettingsStore.effectiveSubtitleAppearanceFlow,
                     playerSettingsStore.assFollowsPositionFlow,
-                ) { appearance, follows -> if (follows) assDialogueLift(appearance.position) else 0f }
+                ) { appearance, follows -> if (follows) assDialoguePlacement(appearance.position) else 0f to false }
                     .distinctUntilChanged()
-                    .collect { lift ->
-                        if (libassBridge.setDialogueLift(lift) && libassBridge.isRenderingSelectedTrack()) {
-                            activePlayer?.let { reparseCurrentMediaItemAtCurrentPosition(it, "ASS dialogue position") }
+                    .collect { (fraction, fromTop) ->
+                        if (libassBridge.setDialoguePlacement(fraction, fromTop)) {
+                            val p = activePlayer
+                            assTracksStale = p != null && p.mediaItemCount > 0 &&
+                                p.playbackState != Player.STATE_IDLE
+                            reloadStaleAss()
                         }
                     }
             }
@@ -329,6 +336,18 @@ class SiloPlaybackService : MediaSessionService() {
                 emptyList()
             },
         )
+    }
+
+    /**
+     * Tracks inside a video are built with their styles when it loads, selected
+     * or not, so after a change of position an ASS track that is selected later
+     * needs the reload too.
+     */
+    private fun reloadStaleAss() {
+        if (!assTracksStale || !libassBridge.isRenderingSelectedTrack()) return
+        val player = activePlayer ?: return
+        assTracksStale = false
+        reparseCurrentMediaItemAtCurrentPosition(player, "ASS dialogue position")
     }
 
     private fun reparseCurrentMediaItemAtCurrentPosition(player: Player, reason: String) {

@@ -229,8 +229,8 @@ interface PlayerSettingsStore {
     val deviceOverrideKeysFlow: Flow<Set<String>>
         get() = flowOf(emptySet())
     /**
-     * Whether the Lower Third position also moves the bottom dialogue of ASS
-     * subtitles. Stored on this device only and off by default: ASS otherwise
+     * Whether the Position setting also moves the dialogue of ASS subtitles.
+     * Stored on this device only and off by default: ASS otherwise
      * keeps the script's own placement.
      */
     val assFollowsPositionFlow: Flow<Boolean>

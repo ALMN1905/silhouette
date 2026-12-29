@@ -1,6 +1,7 @@
 package org.siloserver.silo.libass;
 
 import androidx.media3.common.ParserException;
+import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.text.SubtitleParser;
@@ -66,6 +67,17 @@ final class SafeAssMatroskaExtractor extends AssMatroskaExtractor {
             ))
     );
 
+    private static final int ID_BLOCK_GROUP = 0xA0;
+    private static final int ID_BLOCK = 0xA1;
+
+    /** The dialogue styles of a track by id, or null when its lines stay as they are. */
+    interface DialogueStyles {
+        Set<String> of(String trackId);
+    }
+
+    private DialogueStyles dialogueStyles;
+    private long blockTrackNumber = -1;
+
     private final AssFontSession fontSession;
     private final long mediaGeneration;
 
@@ -84,6 +96,10 @@ final class SafeAssMatroskaExtractor extends AssMatroskaExtractor {
         super(subtitleParserFactory, assHandler, flags);
         this.fontSession = Objects.requireNonNull(fontSession, "fontSession");
         this.mediaGeneration = mediaGeneration;
+    }
+
+    void setDialogueStyles(DialogueStyles styles) {
+        dialogueStyles = styles;
     }
 
     @Override
@@ -130,6 +146,7 @@ final class SafeAssMatroskaExtractor extends AssMatroskaExtractor {
     @Override
     protected void binaryElement(int id, int contentSize, ExtractorInput input) {
         if (id != ID_FILE_DATA) {
+            if (id == ID_BLOCK) blockTrackNumber = peekTrackNumber(input);
             super.binaryElement(id, contentSize, input);
             return;
         }
@@ -193,7 +210,38 @@ final class SafeAssMatroskaExtractor extends AssMatroskaExtractor {
             }
             return;
         }
+        // A subtitle line is complete here and not yet handed on.
+        if (id == ID_BLOCK_GROUP) moveDialogueLine();
         super.endMasterElement(id);
+    }
+
+    private void moveDialogueLine() {
+        if (dialogueStyles == null) return;
+        Set<String> styles = dialogueStyles.of(Long.toString(blockTrackNumber));
+        if (styles == null) return;
+        ParsableByteArray sample = getSubtitleSample$lib_ass_media_release();
+        AssDialoguePosition.clearSampleMargin(sample.getData(), sample.limit(), styles);
+    }
+
+    /** The track number a block starts with, read without consuming it. */
+    static long peekTrackNumber(ExtractorInput input) {
+        try {
+            byte[] number = new byte[8];
+            input.resetPeekPosition();
+            input.peekFully(number, 0, 1);
+            int length = Integer.numberOfLeadingZeros(number[0] & 0xFF) - 23;
+            if (length > 8) length = 1;
+            input.peekFully(number, 1, length - 1);
+            input.resetPeekPosition();
+            long value = number[0] & (0xFF >> length);
+            for (int index = 1; index < length; index++) {
+                value = (value << 8) | (number[index] & 0xFF);
+            }
+            return value;
+        } catch (IOException error) {
+            sneakyThrow(error);
+            return -1;
+        }
     }
 
     private void clearSafeAttachment() {

@@ -39,6 +39,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
@@ -81,10 +83,12 @@ public final class LibassBridge {
     private ExoPlayer initializedPlayer;
     private Player.Listener activeMediaLifecycleListener;
     private AssHandler activeAssListener;
-    /** Share of the script height that bottom dialogue is raised to; 0 keeps the authored margins. */
-    private volatile float dialogueLift;
     /** The initialized player's selected ASS/SSA track, which may not have loaded yet, or null. */
     private Format selectedAssFormat;
+    /** Where ASS dialogue goes, as {@link AssDialoguePosition} reads a margin; 0 keeps the script as authored. */
+    private volatile float dialogueMargin;
+    /** The dialogue styles of each track inside a video, by track id, for the lines that no parser sees. */
+    private final Map<String, Set<String>> dialogueStyles = new ConcurrentHashMap<>();
     /** Colour scale for the overlay, 0.1..1; kept so a later overlay starts dimmed. */
     private float brightness = 1f;
     /** The colour filter for {@link #brightness}; null at full brightness. */
@@ -259,19 +263,21 @@ public final class LibassBridge {
     }
 
     /**
-     * The native track takes its styles from the format's header (embedded
-     * tracks) or from the file the parser reads (sidecar files), so the
+     * The native track takes its styles from the format's header (tracks inside
+     * a video) or from the file the parser reads (separate files), so the
      * dialogue position is applied to both.
      */
     private SubtitleParser createAssParser(ManagedHandler current, Format format) {
-        float lift = dialogueLift;
-        if (lift <= 0f || !MimeTypes.TEXT_SSA.equals(format.sampleMimeType)) {
+        float margin = dialogueMargin;
+        if (margin == 0f || !MimeTypes.TEXT_SSA.equals(format.sampleMimeType)) {
             return current.assFactory.create(format);
         }
+        Set<String> styles = AssDialoguePosition.newStyleSet();
         List<byte[]> header = new ArrayList<>();
         for (byte[] part : format.initializationData) {
-            header.add(AssDialoguePosition.raise(part, lift));
+            header.add(AssDialoguePosition.apply(part, margin, styles));
         }
+        if (format.id != null && !styles.isEmpty()) dialogueStyles.put(format.id, styles);
         SubtitleParser parser = current.assFactory.create(
                 format.buildUpon().setInitializationData(header).build());
         return new SubtitleParser() {
@@ -284,8 +290,8 @@ public final class LibassBridge {
                     androidx.media3.common.util.Consumer<CuesWithTiming> output
             ) {
                 byte[] part = Arrays.copyOfRange(data, offset, offset + length);
-                byte[] raised = AssDialoguePosition.raise(part, lift);
-                parser.parse(raised, 0, raised.length, outputOptions, output);
+                byte[] moved = AssDialoguePosition.apply(part, margin, AssDialoguePosition.newStyleSet());
+                parser.parse(moved, 0, moved.length, outputOptions, output);
             }
 
             @Override
@@ -455,15 +461,21 @@ public final class LibassBridge {
     }
 
     /**
-     * Raises the dialogue of ASS tracks loaded from now on to {@code fraction}
-     * of the picture height; 0 keeps the script as authored. See
-     * {@link AssDialoguePosition}. Returns whether the value changed, so the
-     * caller can reload a track that is already rendering.
+     * Moves the dialogue of ASS tracks loaded from now on to {@code fraction}
+     * of the picture height, from the top if {@code fromTop}; 0 keeps the
+     * script as authored. See {@link AssDialoguePosition}. Returns whether the
+     * value changed, so the caller can reload tracks built with the old one.
      */
-    public boolean setDialogueLift(float fraction) {
-        if (fraction == dialogueLift) return false;
-        dialogueLift = fraction;
+    public boolean setDialoguePlacement(float fraction, boolean fromTop) {
+        float margin = fromTop ? -fraction : fraction;
+        if (margin == dialogueMargin) return false;
+        dialogueMargin = margin;
         return true;
+    }
+
+    /** The dialogue styles of one track inside a video, or null when its lines stay as they are. */
+    private Set<String> dialogueStylesOf(String trackId) {
+        return dialogueMargin == 0f ? null : dialogueStyles.get(trackId);
     }
 
     /**
@@ -704,13 +716,15 @@ public final class LibassBridge {
                     && !(extractor instanceof AssMatroskaExtractor)) {
                 // Flags 0 is what the two-argument constructor passed before
                 // ass-media 0.5 made them a Kotlin default Java cannot omit.
-                extractors[index] = new SafeAssMatroskaExtractor(
+                SafeAssMatroskaExtractor matroska = new SafeAssMatroskaExtractor(
                         combinedParserFactory,
                         current.handler,
                         current.fontSession,
                         generation,
                         0
                 );
+                matroska.setDialogueStyles(this::dialogueStylesOf);
+                extractors[index] = matroska;
             }
         }
         return extractors;

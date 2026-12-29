@@ -52,6 +52,7 @@ public final class SafeAssMatroskaExtractorTest {
     private static final class FakeExtractorInput implements ExtractorInput {
         private final byte[] bytes;
         private int position = 0;
+        private int peekOffset = 0;
         int readFullyCalls = 0;
         int skipFullyCalls = 0;
         IOException failReadWith = null;
@@ -113,7 +114,8 @@ public final class SafeAssMatroskaExtractorTest {
 
         @Override
         public void peekFully(byte[] target, int offset, int length) {
-            throw new UnsupportedOperationException();
+            System.arraycopy(bytes, position + peekOffset, target, offset, length);
+            peekOffset += length;
         }
 
         @Override
@@ -128,6 +130,7 @@ public final class SafeAssMatroskaExtractorTest {
 
         @Override
         public void resetPeekPosition() {
+            peekOffset = 0;
         }
 
         @Override
@@ -163,6 +166,15 @@ public final class SafeAssMatroskaExtractorTest {
                 generation,
                 0
         );
+    }
+
+    @Test
+    public void readsABlocksTrackNumberWithoutConsumingIt() {
+        FakeExtractorInput oneByte = new FakeExtractorInput(new byte[] {(byte) 0x85, 0, 1});
+        assertEquals(5, SafeAssMatroskaExtractor.peekTrackNumber(oneByte));
+        FakeExtractorInput twoBytes = new FakeExtractorInput(new byte[] {0x40, (byte) 0x81, 0});
+        assertEquals(129, SafeAssMatroskaExtractor.peekTrackNumber(twoBytes));
+        assertEquals(0, oneByte.getPosition() + twoBytes.getPosition());
     }
 
     @Test
