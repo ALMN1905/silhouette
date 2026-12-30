@@ -1816,7 +1816,7 @@ private fun TvDetailContent(
                                         recordReturn(TvDetailReturnRail.Similar, clickedContentId)
                                         onSimilarItemDetail(clickedContentId)
                                     },
-                                    restoreFocusIndex = similarRestoreIndex,
+                                    restoreFocusIndex = { similarRestoreIndex },
                                     // Only while a return is pending, so ordinary
                                     // re-entry stops being forced at the return
                                     // target and goes back to the row restorer's
